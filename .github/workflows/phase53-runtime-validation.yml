@@ -72,7 +72,7 @@ jobs:
           cp "$WORKDIR/config/config.toml" "$LOG_DIR/config-used.toml"
 
           START_NS=$(date +%s%N)
-          (cd "$WORKDIR" && "$BIN" run > "$LOG_DIR/server.log" 2>&1) &
+          (cd "$WORKDIR" && "$BIN" "$WORKDIR/config/config.toml" > "$LOG_DIR/server.log" 2>&1) &
           SERVER_PID=$!
 
           READY=0
