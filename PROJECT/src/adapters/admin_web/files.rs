@@ -2439,7 +2439,7 @@ pub(super) async fn admin_files_preview_handler(
 
     // PREVIEW_LOG_V1: 在後台 console 留下預覽請求紀錄（path/ext/大小），
     // 搭配前端 preview-log 端點，方便從 Pterodactyl 日誌排查預覽問題。
-    let size = tokio::fs::metadata(&full_path).await.map(|m| m.len()).unwrap_or(0);
+    let _size = tokio::fs::metadata(&full_path).await.map(|m| m.len()).unwrap_or(0);
     tracing::info!("files preview requested");
 
     // NO_LIBREOFFICE_PREVIEW_V1 / PREVIEW_ENGINES_V1
