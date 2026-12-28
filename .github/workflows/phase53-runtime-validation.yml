@@ -111,41 +111,51 @@ jobs:
           } | tee "$LOG_DIR/perf.log"
 
           if [ "$READY" -eq 1 ]; then
-            echo "=== HTTP SECURITY & CONTRACT CHECKS ===" | tee "$LOG_DIR/http-checks.log"
+            echo "=== DEEP PUBLIC? & CONTRACT CHECKS ===" | tee "$LOG_DIR/http-checks.log"
             {
+              echo -n "GET /admin/api/blacklist/status => "
+              curl -s -w " [HTTP %{http_code}]\n" http://127.0.0.1:18999/admin/api/blacklist/status
+              echo -n "GET /admin/mock Location => "
+              curl -sI http://127.0.0.1:18999/admin/mock | grep -iE "^(HTTP/|location:)" | tr '\r\n' ' '
+              echo ""
+              echo -n "GET /.well-known/openid-configuration => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/.well-known/openid-configuration
+              echo -n "GET /admin/oidc/.well-known/openid-configuration => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/.well-known/openid-configuration
+              echo -n "GET /admin/oidc/authorize => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/authorize
+              echo -n "POST /admin/oidc/token => "
+              curl -s -o /dev/null -w "%{http_code}\n" -X POST http://127.0.0.1:18999/admin/oidc/token
+              echo -n "GET /admin/oidc/userinfo => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/userinfo
+              echo -n "GET /admin/oidc/jwks => "
+              curl -s -w " [HTTP %{http_code}]\n" http://127.0.0.1:18999/admin/oidc/jwks
+              echo -n "GET /admin/api/geo-restrict/access-status => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/geo-restrict/access-status
+              echo -n "POST /admin/api/passkey/login/start (empty) => "
+              curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Content-Type: application/json" -d '{}' http://127.0.0.1:18999/admin/api/passkey/login/start
               echo -n "GET /admin/api/waf/stats (unauth) => "
               curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/waf/stats
-              echo -n "GET /admin/api/status (unauth) => "
-              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/status
-              echo -n "GET /admin/api/files/download (unauth) => "
+              echo -n "GET /admin/api/files/download (traversal unauth) => "
               curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:18999/admin/api/files/download?path=../../etc/passwd"
-              echo -n "GET /admin/api/blacklist/status (public?) => "
-              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/blacklist/status
-              echo -n "GET /admin/oidc/authorize (public?) => "
-              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/authorize
-              echo -n "POST /admin/oidc/token (public?) => "
-              curl -s -o /dev/null -w "%{http_code}\n" -X POST http://127.0.0.1:18999/admin/oidc/token
-              echo -n "GET /admin/oidc/userinfo (public?) => "
-              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/userinfo
-              echo -n "GET /admin/oidc/jwks (public?) => "
-              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/jwks
-              echo -n "GET /admin/mock (public?) => "
-              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/mock
-              echo "=== SECURITY HEADERS ==="
-              curl -sI http://127.0.0.1:18999/admin | grep -iE "^(content-security-policy|x-frame-options|x-content-type-options|referrer-policy|cross-origin|permissions-policy|strict-transport-security):"
             } 2>&1 | tee -a "$LOG_DIR/http-checks.log"
 
             python3 - <<'PY' | tee "$LOG_DIR/latency.log"
-          import time, urllib.request
-          lat = []
-          for _ in range(50):
+          import concurrent.futures, time, urllib.request
+          URL = "http://127.0.0.1:18999/admin/api/blacklist/status"
+          def hit(_):
               t0 = time.perf_counter()
-              with urllib.request.urlopen("http://127.0.0.1:18999/admin/api/blacklist/status") as r:
+              with urllib.request.urlopen(URL, timeout=5) as r:
                   r.read()
-              lat.append((time.perf_counter() - t0) * 1000)
-          lat.sort()
-          print(f"n=50 p50={lat[24]:.2f}ms p95={lat[47]:.2f}ms p99={lat[49]:.2f}ms")
+              return (time.perf_counter() - t0) * 1000
+          for conc, n in [(1, 50), (10, 100), (25, 100), (50, 100)]:
+              with concurrent.futures.ThreadPoolExecutor(max_workers=conc) as ex:
+                  lat = sorted(ex.map(hit, range(n)))
+              print(f"c={conc:2d} n={n} p50={lat[int(n*0.50)]:.2f}ms p95={lat[int(n*0.95)]:.2f}ms p99={lat[n-1]:.2f}ms")
           PY
+            if kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "rss_after_load_kb=$(ps -o rss= -p "$SERVER_PID" | tr -d ' ')" | tee -a "$LOG_DIR/perf.log"
+            fi
           fi
 
           kill "$SERVER_PID" 2>/dev/null || true
