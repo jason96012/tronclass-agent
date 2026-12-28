@@ -95,7 +95,7 @@ jobs:
           for f in timetable.js logs.js activity.js files.js health.js; do
             node --check "$f"
             echo "SYNTAX OK: $f"
-          done 2>&1 | tee ../../../../../../reports/phase5.3.1/js-syntax.log
+          done 2>&1 | tee "$GITHUB_WORKSPACE/reports/phase5.3.1/js-syntax.log"
 
       - name: Static security audit (Phase 5.2 rules)
         id: security
