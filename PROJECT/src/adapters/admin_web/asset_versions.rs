@@ -382,11 +382,11 @@ pub(super) fn rewrite_asset_versions(input: &str) -> Cow<'_, str> {
         return Cow::Borrowed(input);
     }
     ASSET_URL_RE.replace_all(input, |caps: &regex::Captures<'_>| {
-        let path = &caps[1];
+        let path = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
         // P0 修復：目錄前綴（如 '/admin/static/workspace/pages/'）不得附加 ?sv=，
         // 否則 JS 再拼接檔名會變成 'pages/?sv=bXXXXradar.js' 造成全站資源載入失敗。
         if path.ends_with('/') {
-            return caps[0].to_string();
+            return caps.get(0).map(|m| m.as_str()).unwrap_or_default().to_string();
         }
         format!("{path}?sv={}", *BUILD_ID)
     })
