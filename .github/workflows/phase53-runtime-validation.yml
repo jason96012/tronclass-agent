@@ -36,7 +36,7 @@ jobs:
       - name: Install cargo-audit
         run: cargo install --locked cargo-audit
 
-      - name: Run cargo audit
+      - name: Run cargo audit & dependency tree
         id: audit
         working-directory: PROJECT
         run: |
@@ -44,33 +44,41 @@ jobs:
           cargo audit --json > ../reports/phase5.3.1-runtime/cargo-audit.json 2> ../reports/phase5.3.1-runtime/cargo-audit.stderr
           AUDIT_RC=$?
           echo "exit_code=${AUDIT_RC}" >> "$GITHUB_OUTPUT"
-          cargo audit 2>&1 | tee ../reports/phase5.3.1-runtime/cargo-audit.log
+          python3 - <<'PY' > ../reports/phase5.3.1-runtime/audit-summary.md
+          import json
+          with open("../reports/phase5.3.1-runtime/cargo-audit.json") as f:
+              data = json.load(f)
+          vulns = data.get("vulnerabilities", {}).get("list", [])
+          print(f"**Vulnerabilities: {len(vulns)}**")
+          print("| Crate | Version | ID | Patched | Title |")
+          print("|---|---|---|---|---|")
+          for v in vulns:
+              p = v.get("package", {})
+              a = v.get("advisory", {})
+              patched = ", ".join(v.get("versions", {}).get("patched", [])) or "none"
+              print(f"| `{p.get('name')}` | `{p.get('version')}` | `{a.get('id')}` | `{patched}` | {a.get('title')} |")
+          PY
+          echo "=== cargo tree ===" > ../reports/phase5.3.1-runtime/cargo-tree.log
+          cargo tree -i rustls-webpki >> ../reports/phase5.3.1-runtime/cargo-tree.log 2>&1 || true
+          cargo tree -i lru >> ../reports/phase5.3.1-runtime/cargo-tree.log 2>&1 || true
           exit 0
 
-      - name: Post runtime & audit summary to PR #1
+      - name: Post full audit table to PR #1
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "### Phase 5.3.1 Runtime & Audit Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
-            echo "- cargo-audit exit_code: \`${{ steps.audit.outputs.exit_code }}\`"
-            if [ -f reports/phase5.3.1-runtime/cargo-audit.log ]; then
-              echo ""
-              echo "<details><summary>cargo audit summary (last 80 lines)</summary>"
-              echo '```text'
-              tail -n 80 reports/phase5.3.1-runtime/cargo-audit.log
-              echo '```'
-              echo "</details>"
-            fi
+            echo "### Phase 5.3.1 Audit Detail Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
+            cat reports/phase5.3.1-runtime/audit-summary.md || true
+            echo ""
+            echo "<details><summary>cargo tree (rustls-webpki / lru)</summary>"
+            echo '```text'
+            head -n 120 reports/phase5.3.1-runtime/cargo-tree.log || true
+            echo '```'
+            echo "</details>"
           } > /tmp/runtime-summary.md
           gh pr comment 1 --body-file /tmp/runtime-summary.md || true
-
-      - name: Generate SHA256SUMS
-        if: always()
-        run: |
-          cd reports/phase5.3.1-runtime
-          find . -type f -not -name 'SHA256SUMS.txt' | sort | xargs -r sha256sum > SHA256SUMS.txt
 
       - name: Upload runtime & audit artifacts
         if: always()
