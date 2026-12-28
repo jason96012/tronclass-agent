@@ -158,6 +158,19 @@ jobs:
             fi
           fi
 
+          echo "=== P0 Workspace Static Asset HTTP Regression ===" >> "$LOG_DIR/runtime.log"
+          NAV_BODY="$(curl -sS -w '\n%{http_code}|%{content_type}' http://127.0.0.1:18999/admin/static/workspace/navigation.js)"
+          NAV_META="$(echo "$NAV_BODY" | tail -n1)"
+          echo "navigation.js=${NAV_META}" >> "$LOG_DIR/runtime.log"
+          echo "$NAV_BODY" | grep -q "pages/?sv=" && { echo "P0_FAIL: pages/?sv= found in navigation.js" | tee -a "$LOG_DIR/runtime.log"; exit 1; } || echo "navigation.js_no_bad_prefix=PASS" >> "$LOG_DIR/runtime.log"
+          BOOT_META="$(curl -sS -o /dev/null -w '%{http_code}|%{content_type}' http://127.0.0.1:18999/admin/static/workspace/navigation-boot.js)"
+          echo "navigation-boot.js=${BOOT_META}" >> "$LOG_DIR/runtime.log"
+          for p in radar.js timetable.js homework.js credits.js bulletins.js; do
+            PMETA="$(curl -sS -o /dev/null -w '%{http_code}|%{content_type}' "http://127.0.0.1:18999/admin/static/workspace/pages/${p}")"
+            echo "pages/${p}=${PMETA}" >> "$LOG_DIR/runtime.log"
+          done
+          echo "=== End P0 Regression ===" >> "$LOG_DIR/runtime.log"
+
           kill "$SERVER_PID" 2>/dev/null || true
           wait "$SERVER_PID" 2>/dev/null || true
           rm -rf "$WORKDIR"
