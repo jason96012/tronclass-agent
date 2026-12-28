@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 env:
   CARGO_BUILD_JOBS: "2"
@@ -59,30 +60,35 @@ jobs:
           } | tee reports/phase5.3.1/env.log
 
       - name: cargo check --no-default-features
+        id: check
         working-directory: PROJECT
         run: |
           set -o pipefail
           cargo check --no-default-features 2>&1 | tee ../reports/phase5.3.1/cargo-check.log
 
       - name: cargo build
+        id: build
         working-directory: PROJECT
         run: |
           set -o pipefail
           cargo build 2>&1 | tee ../reports/phase5.3.1/cargo-build.log
 
       - name: cargo test
+        id: test
         working-directory: PROJECT
         run: |
           set -o pipefail
           cargo test 2>&1 | tee ../reports/phase5.3.1/cargo-test.log
 
       - name: cargo clippy
+        id: clippy
         working-directory: PROJECT
         run: |
           set -o pipefail
           cargo clippy --all-targets 2>&1 | tee ../reports/phase5.3.1/cargo-clippy.log
 
       - name: Frontend JS syntax check (F-52-02)
+        id: js
         working-directory: PROJECT/src/adapters/admin_web/static/workspace/pages
         run: |
           set -o pipefail
@@ -92,6 +98,7 @@ jobs:
           done 2>&1 | tee ../../../../../../reports/phase5.3.1/js-syntax.log
 
       - name: Static security audit (Phase 5.2 rules)
+        id: security
         working-directory: PROJECT
         run: |
           set -o pipefail
@@ -99,6 +106,30 @@ jobs:
             python3 tools/phase52_static_audit.py
             python3 tools/phase52_rules.py
           } 2>&1 | tee ../reports/phase5.3.1/static-security.log
+
+      - name: Post summary to PR #1 (readable via api.github.com)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Phase 5.3.1 Validation Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
+            echo "- check: \`${{ steps.check.outcome }}\`"
+            echo "- build: \`${{ steps.build.outcome }}\`"
+            echo "- test: \`${{ steps.test.outcome }}\`"
+            echo "- clippy: \`${{ steps.clippy.outcome }}\`"
+            echo "- js: \`${{ steps.js.outcome }}\`"
+            echo "- security: \`${{ steps.security.outcome }}\`"
+            if [ -f reports/phase5.3.1/cargo-test.log ] && [ "${{ steps.test.outcome }}" != "success" ]; then
+              echo ""
+              echo "<details><summary>cargo test tail (last 80 lines)</summary>"
+              echo '```text'
+              tail -n 80 reports/phase5.3.1/cargo-test.log
+              echo '```'
+              echo "</details>"
+            fi
+          } > /tmp/pr-summary.md
+          gh pr comment 1 --body-file /tmp/pr-summary.md || true
 
       - name: Generate SHA256SUMS for logs
         if: always()
@@ -119,4 +150,5 @@ jobs:
             BUILD_REPORT.md
             PERFORMANCE_REPORT.md
             DEPENDENCY_AUDIT.md
+            PROGRESS.md
           retention-days: 14
