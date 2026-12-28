@@ -69,6 +69,8 @@ jobs:
           txt = open(p).read()
           txt = txt.replace("enabled = false\nchannel_secret", "enabled = true\nchannel_secret")
           txt = txt.replace("webhook_port = 8080", "webhook_port = 18999")
+          if "[adapters.admin_web]" not in txt:
+              txt += '\n[adapters.admin_web]\nenabled = true\n'
           open(p, "w").write(txt)
           PY
 
@@ -84,8 +86,8 @@ jobs:
 
           READY=0
           for i in $(seq 1 60); do
-            CODE=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18999/admin 2>/dev/null || echo "000")
-            if [ "$CODE" != "000" ]; then
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18999/admin/api/blacklist/status 2>/dev/null || echo "000")
+            if [ "$CODE" = "200" ]; then
               READY=1
               break
             fi
