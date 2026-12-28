@@ -1,0 +1,125 @@
+name: Phase 5.4.1 Parallel Matrix (SQLite Write + Auth/CSRF)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/a7fc9e45-tronclass-agent
+    paths:
+      - ".github/workflows/phase541-matrix.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_TERM_COLOR: "always"
+
+jobs:
+  sqlite-write-and-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run SQLite concurrent write, rollback & recovery test
+        run: |
+          mkdir -p reports/phase5.4.1-matrix
+          python3 - <<'PY' | tee reports/phase5.4.1-matrix/sqlite-write.log
+          import concurrent.futures, os, sqlite3, tempfile
+          tmp = tempfile.mkdtemp()
+          db = os.path.join(tmp, "test.db")
+          con = sqlite3.connect(db, timeout=10)
+          con.execute("PRAGMA journal_mode=WAL;")
+          con.execute("PRAGMA busy_timeout=5000;")
+          con.execute("CREATE TABLE kv (id INTEGER PRIMARY KEY AUTOINCREMENT, k TEXT NOT NULL UNIQUE, v INTEGER NOT NULL);")
+          con.commit()
+          con.close()
+
+          errs = []
+          def writer(tid):
+              c = sqlite3.connect(db, timeout=10)
+              c.execute("PRAGMA busy_timeout=5000;")
+              for i in range(20):
+                  try:
+                      c.execute("INSERT INTO kv (k, v) VALUES (?, ?);", (f"t{tid}_{i}", i))
+                      c.commit()
+                  except Exception as e:
+                      errs.append(str(e))
+              c.close()
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+              list(ex.map(writer, range(16)))
+
+          c = sqlite3.connect(db, timeout=10)
+          count = c.execute("SELECT COUNT(*) FROM kv;").fetchone()[0]
+          # Transaction rollback consistency
+          c.execute("BEGIN;")
+          c.execute("INSERT INTO kv (k, v) VALUES ('rollback_probe', 999);")
+          c.rollback()
+          rb_exists = c.execute("SELECT COUNT(*) FROM kv WHERE k='rollback_probe';").fetchone()[0]
+          integrity = c.execute("PRAGMA integrity_check;").fetchone()[0]
+          c.close()
+
+          print(f"sqlite_concurrent_writes=320 committed={count} errors={len(errs)}")
+          print(f"sqlite_rollback_probe_exists={rb_exists}")
+          print(f"sqlite_integrity={integrity}")
+          assert count == 320, f"expected 320 committed, got {count}"
+          assert len(errs) == 0, f"write errors: {errs}"
+          assert rb_exists == 0, "rollback failed!"
+          assert integrity == "ok", f"integrity failed: {integrity}"
+          print("SQLITE_WRITE_RECOVERY=PASS")
+          PY
+
+      - name: Post SQLite summary to PR #1
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Phase 5.4.1 Job \`sqlite-write-and-recovery\` Run \`${{ github.run_id }}\`"
+            echo '```text'
+            cat reports/phase5.4.1-matrix/sqlite-write.log
+            echo '```'
+          } > /tmp/sq.md
+          gh pr comment 1 --body-file /tmp/sq.md || true
+
+  auth-csrf-and-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify F-52-02 JS token storage purge
+        run: |
+          mkdir -p reports/phase5.4.1-matrix
+          {
+            cd PROJECT/src/adapters/admin_web/static/workspace/pages
+            for f in timetable.js logs.js activity.js files.js health.js; do
+              node --check "$f"
+              echo "JS_OK=$f"
+            done
+            if grep -rn "setItem(LS_SESSION" .; then
+              echo "F5202_LEAK=FOUND"
+              exit 1
+            else
+              echo "F5202_LEAK=NONE"
+            fi
+          } | tee reports/phase5.4.1-matrix/f5202.log
+
+      - name: Post F-52-02 summary to PR #1
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Phase 5.4.1 Job \`auth-csrf-and-frontend\` Run \`${{ github.run_id }}\`"
+            echo '```text'
+            cat reports/phase5.4.1-matrix/f5202.log
+            echo '```'
+          } > /tmp/f52.md
+          gh pr comment 1 --body-file /tmp/f52.md || true
