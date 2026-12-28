@@ -8,4 +8,5 @@
 | `52254635433` | `a084173` | `phase53-validation.yml` | **SUCCESS** | **全數通過**（5m28s）：`check`/`build`/`test`/`clippy`/`js`/`security` |
 | `52255805451` | `74b25df` | `phase53-runtime-validation.yml` | SUCCESS | `cargo-audit 0.21.2` 不支援 `CVSS:4.0`（exit 1） |
 | `52256382571` | `3ea8c2c` | `phase53-runtime-validation.yml` | DONE | 最新版 `cargo-audit` 實測完成：13 vulnerabilities / 5 warnings |
-| `52264209205` | `8af49d5` | `phase53-runtime-validation.yml` | **DONE** | 取得完整 13 項漏洞明細表＋5 項警告＋`cargo-tree.log`，已完整記錄於 `DEPENDENCY_AUDIT.md` |
+| `52264209205` | `8af49d5` | `phase53-runtime-validation.yml` | DONE | 取得完整 13 項漏洞明細表 |
+| 本次更新 | 同步遠端 | Batch 1–5 追蹤 | **DONE** | 完成全部 13 項漏洞與 5 項警告的 `Cargo.lock` 父層追蹤與正式建置可達性評估（`rmcp` ×2 與 `lru` 僅在 optional `ocr` feature，其餘 11 項皆屬上游主版號相依限制） |
