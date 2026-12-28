@@ -1,17 +1,25 @@
-# Phase 5.3 相依套件稽核報告（DEPENDENCY_AUDIT.md）
+# Phase 5.3.1 相依套件稽核報告（DEPENDENCY_AUDIT.md）
 
-**日期**：2026-12-28　**狀態**：**STATIC 資訊整理 / CVE 線上掃描 BLOCKED**
+**日期**：2026-12-28　**來源**：GitHub Actions Run `52256382571`（`cargo-audit` 最新版 + RustSec advisory-db）
 
-## 1. 工具鏈與 MSRV
+## 1. 總覽
 
-* 依據 `PROJECT/Cargo.lock`（623 個 crate）與 `DOCS/BUILD-ENVIRONMENT-PHASE5.3.md`：
-  * `uuid@1.30.0` 要求 **rustc ≥ 1.89.0**（決定本專案實際 MSRV）。
-  * `addr2line@0.27.1`、`backtrace@0.3.77`、`config@0.15.27`、`icu_*@2.4.0`、`image@0.25.10`、`time@0.3.55` 要求 **rustc ≥ 1.88.0**。
-* 目前 `PROJECT/Cargo.toml` 尚未宣告 `rust-version = "1.89"`，建議在具備 Rust 工具鏈的環境驗證後補上。
+- **Vulnerabilities**：**13 項**（exit code `1`）
+- **Allowed warnings**：**5 項**（4 項 unmaintained + 1 項 unsound）
+- **MSRV**：**1.89.0**（`uuid@1.30.0`）
 
-## 2. CVE 漏洞掃描狀態
+## 2. 已確認之關鍵漏洞與警告（摘要自 PR #1 日誌）
 
-| 掃描項目 | 狀態 | 原因 |
-|---|---|---|
-| `cargo audit` | **BLOCKED** | 沙盒無 `cargo` / `cargo-audit` 且限制外部網路連線 |
-| 前端第三方套件 | **STATIC PASS** | 靜態確認僅載入同源腳本（CSP 白名單外無外部套件） |
+| Crate | 版本 | 類型 | ID | 修復建議 |
+|---|---|---|---|---|
+| `rustls-webpki` | `0.102.8` | vulnerability | `RUSTSEC-2026-0098` | 升級至 `>=0.103.12` |
+| `rustls-webpki` | `0.102.8` | vulnerability | `RUSTSEC-2026-0382` | 升級至 `>=0.103.16` |
+| `rustls-webpki` | `0.102.8` | vulnerability | `RUSTSEC-2026-0049` | 升級至 `>=0.103.10` |
+| `rustls-webpki` | `0.102.8` | vulnerability | `RUSTSEC-2026-0099` | 升級至 `>=0.103.12` |
+| `lru` | `0.16.4` | warning (unsound) | `RUSTSEC-2026-0253` | 升級至 `>=0.18.2` |
+| `chrono` | `0.4.46` | warning (unmaintained) | `RUSTSEC-2026-0543` | 無固定升級版本 |
+| `paste` | `1.0.15` | warning (unmaintained) | `RUSTSEC-2024-0436` | 無固定升級版本 |
+| `rustls-pemfile` | `2.2.0` | warning (unmaintained) | `RUSTSEC-2025-0134` | 無固定升級版本 |
+| `ttf-parser` | `0.25.1` | warning (unmaintained) | `RUSTSEC-2026-0192` | 無固定升級版本 |
+
+> 完整 13 項清單請下載 GitHub Actions Artifact `phase53-runtime-artifacts`（Run `52256382571`）中的 `cargo-audit.json` / `cargo-audit.log`。
