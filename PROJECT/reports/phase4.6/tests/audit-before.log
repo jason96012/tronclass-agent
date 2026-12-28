@@ -1,0 +1,521 @@
+shares               desktop/light PASS 無 JS 例外 
+shares               desktop/light PASS 無水平溢出 docW=1440 vw=1440
+shares               desktop/light PASS 元素未超出視窗 []
+shares               desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+shares               desktop/light PASS 卡片底色符合 DS-1.2 None
+shares               desktop/light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+shares               desktop/light PASS 無 <10px 可見文字 0 []
+shares               desktop/light PASS 可見主標 <= 1 h1=1
+shares               desktop/light PASS 按鈕高度 >= 28 34
+shares               desktop/light PASS 輸入框未塌陷 0
+shares               desktop/light PASS 背景光暈存在 
+shares               desktop/dark  PASS 無 JS 例外 
+shares               desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+shares               desktop/dark  PASS 元素未超出視窗 []
+shares               desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+shares               desktop/dark  PASS 卡片底色符合 DS-1.2 None
+shares               desktop/dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+shares               desktop/dark  PASS 無 <10px 可見文字 0 []
+shares               desktop/dark  PASS 可見主標 <= 1 h1=1
+shares               desktop/dark  PASS 按鈕高度 >= 28 34
+shares               desktop/dark  PASS 輸入框未塌陷 0
+shares               desktop/dark  PASS 背景光暈存在 
+shares               mobile /light PASS 無 JS 例外 
+shares               mobile /light PASS 無水平溢出 docW=390 vw=390
+shares               mobile /light PASS 元素未超出視窗 []
+shares               mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+shares               mobile /light PASS 卡片底色符合 DS-1.2 None
+shares               mobile /light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+shares               mobile /light PASS 無 <10px 可見文字 0 []
+shares               mobile /light PASS 可見主標 <= 1 h1=1
+shares               mobile /light PASS 按鈕高度 >= 28 44
+shares               mobile /light PASS 輸入框未塌陷 0
+shares               mobile /light PASS 背景光暈存在 
+shares               mobile /dark  PASS 無 JS 例外 
+shares               mobile /dark  PASS 無水平溢出 docW=390 vw=390
+shares               mobile /dark  PASS 元素未超出視窗 []
+shares               mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+shares               mobile /dark  PASS 卡片底色符合 DS-1.2 None
+shares               mobile /dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+shares               mobile /dark  PASS 無 <10px 可見文字 0 []
+shares               mobile /dark  PASS 可見主標 <= 1 h1=1
+shares               mobile /dark  PASS 按鈕高度 >= 28 44
+shares               mobile /dark  PASS 輸入框未塌陷 0
+shares               mobile /dark  PASS 背景光暈存在 
+detection-schedule   desktop/light PASS 無 JS 例外 
+detection-schedule   desktop/light PASS 無水平溢出 docW=1440 vw=1440
+detection-schedule   desktop/light PASS 元素未超出視窗 []
+detection-schedule   desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+detection-schedule   desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+detection-schedule   desktop/light PASS 表頭底色符合 DS-1.2 None
+detection-schedule   desktop/light PASS 無 <10px 可見文字 0 []
+detection-schedule   desktop/light PASS 可見主標 <= 1 h1=1
+detection-schedule   desktop/light PASS 按鈕高度 >= 28 38
+detection-schedule   desktop/light PASS 輸入框未塌陷 0
+detection-schedule   desktop/light PASS 背景光暈存在 
+detection-schedule   desktop/dark  PASS 無 JS 例外 
+detection-schedule   desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+detection-schedule   desktop/dark  PASS 元素未超出視窗 []
+detection-schedule   desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+detection-schedule   desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+detection-schedule   desktop/dark  PASS 表頭底色符合 DS-1.2 None
+detection-schedule   desktop/dark  PASS 無 <10px 可見文字 0 []
+detection-schedule   desktop/dark  PASS 可見主標 <= 1 h1=1
+detection-schedule   desktop/dark  PASS 按鈕高度 >= 28 38
+detection-schedule   desktop/dark  PASS 輸入框未塌陷 0
+detection-schedule   desktop/dark  PASS 背景光暈存在 
+detection-schedule   mobile /light PASS 無 JS 例外 
+detection-schedule   mobile /light PASS 無水平溢出 docW=390 vw=390
+detection-schedule   mobile /light PASS 元素未超出視窗 []
+detection-schedule   mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+detection-schedule   mobile /light FAIL 卡片底色符合 DS-1.2 rgb(253, 253, 254)
+detection-schedule   mobile /light PASS 表頭底色符合 DS-1.2 None
+detection-schedule   mobile /light PASS 無 <10px 可見文字 0 []
+detection-schedule   mobile /light PASS 可見主標 <= 1 h1=1
+detection-schedule   mobile /light PASS 按鈕高度 >= 28 44
+detection-schedule   mobile /light PASS 輸入框未塌陷 0
+detection-schedule   mobile /light PASS 背景光暈存在 
+detection-schedule   mobile /dark  PASS 無 JS 例外 
+detection-schedule   mobile /dark  PASS 無水平溢出 docW=390 vw=390
+detection-schedule   mobile /dark  PASS 元素未超出視窗 []
+detection-schedule   mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+detection-schedule   mobile /dark  FAIL 卡片底色符合 DS-1.2 rgb(35, 37, 47)
+detection-schedule   mobile /dark  PASS 表頭底色符合 DS-1.2 None
+detection-schedule   mobile /dark  PASS 無 <10px 可見文字 0 []
+detection-schedule   mobile /dark  PASS 可見主標 <= 1 h1=1
+detection-schedule   mobile /dark  PASS 按鈕高度 >= 28 44
+detection-schedule   mobile /dark  PASS 輸入框未塌陷 0
+detection-schedule   mobile /dark  PASS 背景光暈存在 
+settings             desktop/light PASS 無 JS 例外 
+settings             desktop/light PASS 無水平溢出 docW=1440 vw=1440
+settings             desktop/light PASS 元素未超出視窗 []
+settings             desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+settings             desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+settings             desktop/light PASS 表頭底色符合 DS-1.2 None
+settings             desktop/light PASS 無 <10px 可見文字 0 []
+settings             desktop/light PASS 可見主標 <= 1 h1=1
+settings             desktop/light PASS 按鈕高度 >= 28 40
+settings             desktop/light PASS 輸入框未塌陷 0
+settings             desktop/light PASS 背景光暈存在 
+settings             desktop/dark  PASS 無 JS 例外 
+settings             desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+settings             desktop/dark  PASS 元素未超出視窗 []
+settings             desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+settings             desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+settings             desktop/dark  PASS 表頭底色符合 DS-1.2 None
+settings             desktop/dark  PASS 無 <10px 可見文字 0 []
+settings             desktop/dark  PASS 可見主標 <= 1 h1=1
+settings             desktop/dark  PASS 按鈕高度 >= 28 40
+settings             desktop/dark  PASS 輸入框未塌陷 0
+settings             desktop/dark  PASS 背景光暈存在 
+settings             mobile /light PASS 無 JS 例外 
+settings             mobile /light PASS 無水平溢出 docW=390 vw=390
+settings             mobile /light PASS 元素未超出視窗 []
+settings             mobile /light FAIL 頁面底色符合 DS-1.2 rgb(245, 247, 252)
+settings             mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+settings             mobile /light PASS 表頭底色符合 DS-1.2 None
+settings             mobile /light PASS 無 <10px 可見文字 0 []
+settings             mobile /light PASS 可見主標 <= 1 h1=1
+settings             mobile /light PASS 按鈕高度 >= 28 44
+settings             mobile /light PASS 輸入框未塌陷 0
+settings             mobile /light PASS 背景光暈存在 
+settings             mobile /dark  PASS 無 JS 例外 
+settings             mobile /dark  PASS 無水平溢出 docW=390 vw=390
+settings             mobile /dark  PASS 元素未超出視窗 []
+settings             mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+settings             mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+settings             mobile /dark  PASS 表頭底色符合 DS-1.2 None
+settings             mobile /dark  PASS 無 <10px 可見文字 0 []
+settings             mobile /dark  PASS 可見主標 <= 1 h1=1
+settings             mobile /dark  PASS 按鈕高度 >= 28 44
+settings             mobile /dark  PASS 輸入框未塌陷 0
+settings             mobile /dark  PASS 背景光暈存在 
+notifications        desktop/light PASS 無 JS 例外 
+notifications        desktop/light PASS 無水平溢出 docW=1440 vw=1440
+notifications        desktop/light PASS 元素未超出視窗 []
+notifications        desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+notifications        desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+notifications        desktop/light PASS 表頭底色符合 DS-1.2 None
+notifications        desktop/light PASS 無 <10px 可見文字 0 []
+notifications        desktop/light PASS 可見主標 <= 1 h1=1
+notifications        desktop/light PASS 按鈕高度 >= 28 38
+notifications        desktop/light PASS 輸入框未塌陷 0
+notifications        desktop/light PASS 背景光暈存在 
+notifications        desktop/dark  PASS 無 JS 例外 
+notifications        desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+notifications        desktop/dark  PASS 元素未超出視窗 []
+notifications        desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+notifications        desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+notifications        desktop/dark  PASS 表頭底色符合 DS-1.2 None
+notifications        desktop/dark  PASS 無 <10px 可見文字 0 []
+notifications        desktop/dark  PASS 可見主標 <= 1 h1=1
+notifications        desktop/dark  PASS 按鈕高度 >= 28 38
+notifications        desktop/dark  PASS 輸入框未塌陷 0
+notifications        desktop/dark  PASS 背景光暈存在 
+notifications        mobile /light PASS 無 JS 例外 
+notifications        mobile /light PASS 無水平溢出 docW=390 vw=390
+notifications        mobile /light PASS 元素未超出視窗 []
+notifications        mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+notifications        mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+notifications        mobile /light PASS 表頭底色符合 DS-1.2 None
+notifications        mobile /light PASS 無 <10px 可見文字 0 []
+notifications        mobile /light PASS 可見主標 <= 1 h1=1
+notifications        mobile /light PASS 按鈕高度 >= 28 44
+notifications        mobile /light PASS 輸入框未塌陷 0
+notifications        mobile /light PASS 背景光暈存在 
+notifications        mobile /dark  PASS 無 JS 例外 
+notifications        mobile /dark  PASS 無水平溢出 docW=390 vw=390
+notifications        mobile /dark  PASS 元素未超出視窗 []
+notifications        mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+notifications        mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+notifications        mobile /dark  PASS 表頭底色符合 DS-1.2 None
+notifications        mobile /dark  PASS 無 <10px 可見文字 0 []
+notifications        mobile /dark  PASS 可見主標 <= 1 h1=1
+notifications        mobile /dark  PASS 按鈕高度 >= 28 44
+notifications        mobile /dark  PASS 輸入框未塌陷 0
+notifications        mobile /dark  PASS 背景光暈存在 
+devices              desktop/light PASS 無 JS 例外 
+devices              desktop/light PASS 無水平溢出 docW=1440 vw=1440
+devices              desktop/light PASS 元素未超出視窗 []
+devices              desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+devices              desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+devices              desktop/light PASS 表頭底色符合 DS-1.2 None
+devices              desktop/light PASS 無 <10px 可見文字 0 []
+devices              desktop/light PASS 可見主標 <= 1 h1=1
+devices              desktop/light PASS 按鈕高度 >= 28 34
+devices              desktop/light PASS 輸入框未塌陷 0
+devices              desktop/light PASS 背景光暈存在 
+devices              desktop/dark  PASS 無 JS 例外 
+devices              desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+devices              desktop/dark  PASS 元素未超出視窗 []
+devices              desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+devices              desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+devices              desktop/dark  PASS 表頭底色符合 DS-1.2 None
+devices              desktop/dark  PASS 無 <10px 可見文字 0 []
+devices              desktop/dark  PASS 可見主標 <= 1 h1=1
+devices              desktop/dark  PASS 按鈕高度 >= 28 34
+devices              desktop/dark  PASS 輸入框未塌陷 0
+devices              desktop/dark  PASS 背景光暈存在 
+devices              mobile /light PASS 無 JS 例外 
+devices              mobile /light PASS 無水平溢出 docW=390 vw=390
+devices              mobile /light PASS 元素未超出視窗 []
+devices              mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+devices              mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+devices              mobile /light PASS 表頭底色符合 DS-1.2 None
+devices              mobile /light PASS 無 <10px 可見文字 0 []
+devices              mobile /light PASS 可見主標 <= 1 h1=1
+devices              mobile /light PASS 按鈕高度 >= 28 44
+devices              mobile /light PASS 輸入框未塌陷 0
+devices              mobile /light PASS 背景光暈存在 
+devices              mobile /dark  PASS 無 JS 例外 
+devices              mobile /dark  PASS 無水平溢出 docW=390 vw=390
+devices              mobile /dark  PASS 元素未超出視窗 []
+devices              mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+devices              mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+devices              mobile /dark  PASS 表頭底色符合 DS-1.2 None
+devices              mobile /dark  PASS 無 <10px 可見文字 0 []
+devices              mobile /dark  PASS 可見主標 <= 1 h1=1
+devices              mobile /dark  PASS 按鈕高度 >= 28 44
+devices              mobile /dark  PASS 輸入框未塌陷 0
+devices              mobile /dark  PASS 背景光暈存在 
+rest-days            desktop/light PASS 無 JS 例外 
+rest-days            desktop/light PASS 無水平溢出 docW=1440 vw=1440
+rest-days            desktop/light PASS 元素未超出視窗 []
+rest-days            desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+rest-days            desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+rest-days            desktop/light PASS 表頭底色符合 DS-1.2 None
+rest-days            desktop/light PASS 無 <10px 可見文字 0 []
+rest-days            desktop/light PASS 可見主標 <= 1 h1=1
+rest-days            desktop/light PASS 按鈕高度 >= 28 34
+rest-days            desktop/light PASS 輸入框未塌陷 0
+rest-days            desktop/light PASS 背景光暈存在 
+rest-days            desktop/dark  PASS 無 JS 例外 
+rest-days            desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+rest-days            desktop/dark  PASS 元素未超出視窗 []
+rest-days            desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+rest-days            desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+rest-days            desktop/dark  PASS 表頭底色符合 DS-1.2 None
+rest-days            desktop/dark  PASS 無 <10px 可見文字 0 []
+rest-days            desktop/dark  PASS 可見主標 <= 1 h1=1
+rest-days            desktop/dark  PASS 按鈕高度 >= 28 34
+rest-days            desktop/dark  PASS 輸入框未塌陷 0
+rest-days            desktop/dark  PASS 背景光暈存在 
+rest-days            mobile /light PASS 無 JS 例外 
+rest-days            mobile /light PASS 無水平溢出 docW=390 vw=390
+rest-days            mobile /light PASS 元素未超出視窗 []
+rest-days            mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+rest-days            mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+rest-days            mobile /light PASS 表頭底色符合 DS-1.2 None
+rest-days            mobile /light PASS 無 <10px 可見文字 0 []
+rest-days            mobile /light PASS 可見主標 <= 1 h1=1
+rest-days            mobile /light PASS 按鈕高度 >= 28 44
+rest-days            mobile /light PASS 輸入框未塌陷 0
+rest-days            mobile /light PASS 背景光暈存在 
+rest-days            mobile /dark  PASS 無 JS 例外 
+rest-days            mobile /dark  PASS 無水平溢出 docW=390 vw=390
+rest-days            mobile /dark  PASS 元素未超出視窗 []
+rest-days            mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+rest-days            mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+rest-days            mobile /dark  PASS 表頭底色符合 DS-1.2 None
+rest-days            mobile /dark  PASS 無 <10px 可見文字 0 []
+rest-days            mobile /dark  PASS 可見主標 <= 1 h1=1
+rest-days            mobile /dark  PASS 按鈕高度 >= 28 44
+rest-days            mobile /dark  PASS 輸入框未塌陷 0
+rest-days            mobile /dark  PASS 背景光暈存在 
+update-times         desktop/light PASS 無 JS 例外 
+update-times         desktop/light PASS 無水平溢出 docW=1440 vw=1440
+update-times         desktop/light PASS 元素未超出視窗 []
+update-times         desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+update-times         desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+update-times         desktop/light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+update-times         desktop/light PASS 無 <10px 可見文字 0 []
+update-times         desktop/light PASS 可見主標 <= 1 h1=1
+update-times         desktop/light PASS 按鈕高度 >= 28 38
+update-times         desktop/light PASS 輸入框未塌陷 0
+update-times         desktop/light PASS 背景光暈存在 
+update-times         desktop/dark  PASS 無 JS 例外 
+update-times         desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+update-times         desktop/dark  PASS 元素未超出視窗 []
+update-times         desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+update-times         desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+update-times         desktop/dark  FAIL 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+update-times         desktop/dark  PASS 無 <10px 可見文字 0 []
+update-times         desktop/dark  PASS 可見主標 <= 1 h1=1
+update-times         desktop/dark  PASS 按鈕高度 >= 28 38
+update-times         desktop/dark  PASS 輸入框未塌陷 0
+update-times         desktop/dark  PASS 背景光暈存在 
+update-times         mobile /light PASS 無 JS 例外 
+update-times         mobile /light PASS 無水平溢出 docW=390 vw=390
+update-times         mobile /light PASS 元素未超出視窗 []
+update-times         mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+update-times         mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+update-times         mobile /light FAIL 表頭底色符合 DS-1.2 rgb(255, 255, 255)
+update-times         mobile /light PASS 無 <10px 可見文字 0 []
+update-times         mobile /light PASS 可見主標 <= 1 h1=1
+update-times         mobile /light PASS 按鈕高度 >= 28 44
+update-times         mobile /light PASS 輸入框未塌陷 0
+update-times         mobile /light PASS 背景光暈存在 
+update-times         mobile /dark  PASS 無 JS 例外 
+update-times         mobile /dark  PASS 無水平溢出 docW=390 vw=390
+update-times         mobile /dark  PASS 元素未超出視窗 []
+update-times         mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+update-times         mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+update-times         mobile /dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+update-times         mobile /dark  PASS 無 <10px 可見文字 0 []
+update-times         mobile /dark  PASS 可見主標 <= 1 h1=1
+update-times         mobile /dark  PASS 按鈕高度 >= 28 44
+update-times         mobile /dark  PASS 輸入框未塌陷 0
+update-times         mobile /dark  PASS 背景光暈存在 
+health               desktop/light PASS 無 JS 例外 
+health               desktop/light PASS 無水平溢出 docW=1440 vw=1440
+health               desktop/light PASS 元素未超出視窗 []
+health               desktop/light PASS 表面色檢查（legacy 頁面，暫不納入 DS-1.2） SKIP
+health               desktop/light PASS 無 <10px 可見文字 0 []
+health               desktop/light PASS 可見主標 <= 1 h1=0
+health               desktop/light PASS 按鈕高度 >= 28 28
+health               desktop/light PASS 輸入框未塌陷 0
+health               desktop/light FAIL 背景光暈存在 
+health               desktop/dark  PASS 無 JS 例外 
+health               desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+health               desktop/dark  PASS 元素未超出視窗 []
+health               desktop/dark  PASS 表面色檢查（legacy 頁面，暫不納入 DS-1.2） SKIP
+health               desktop/dark  PASS 無 <10px 可見文字 0 []
+health               desktop/dark  PASS 可見主標 <= 1 h1=0
+health               desktop/dark  PASS 按鈕高度 >= 28 28
+health               desktop/dark  PASS 輸入框未塌陷 0
+health               desktop/dark  FAIL 背景光暈存在 
+health               mobile /light PASS 無 JS 例外 
+health               mobile /light PASS 無水平溢出 docW=390 vw=390
+health               mobile /light PASS 元素未超出視窗 []
+health               mobile /light PASS 表面色檢查（legacy 頁面，暫不納入 DS-1.2） SKIP
+health               mobile /light PASS 無 <10px 可見文字 0 []
+health               mobile /light PASS 可見主標 <= 1 h1=0
+health               mobile /light PASS 按鈕高度 >= 28 34
+health               mobile /light PASS 輸入框未塌陷 0
+health               mobile /light FAIL 背景光暈存在 
+health               mobile /dark  PASS 無 JS 例外 
+health               mobile /dark  PASS 無水平溢出 docW=390 vw=390
+health               mobile /dark  PASS 元素未超出視窗 []
+health               mobile /dark  PASS 表面色檢查（legacy 頁面，暫不納入 DS-1.2） SKIP
+health               mobile /dark  PASS 無 <10px 可見文字 0 []
+health               mobile /dark  PASS 可見主標 <= 1 h1=0
+health               mobile /dark  PASS 按鈕高度 >= 28 34
+health               mobile /dark  PASS 輸入框未塌陷 0
+health               mobile /dark  FAIL 背景光暈存在 
+logs                 desktop/light PASS 無 JS 例外 
+logs                 desktop/light PASS 無水平溢出 docW=1440 vw=1440
+logs                 desktop/light PASS 元素未超出視窗 []
+logs                 desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+logs                 desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+logs                 desktop/light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+logs                 desktop/light PASS 無 <10px 可見文字 0 []
+logs                 desktop/light PASS 可見主標 <= 1 h1=1
+logs                 desktop/light PASS 按鈕高度 >= 28 34
+logs                 desktop/light PASS 輸入框未塌陷 0
+logs                 desktop/light PASS 背景光暈存在 
+logs                 desktop/dark  PASS 無 JS 例外 
+logs                 desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+logs                 desktop/dark  PASS 元素未超出視窗 []
+logs                 desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+logs                 desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+logs                 desktop/dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+logs                 desktop/dark  PASS 無 <10px 可見文字 0 []
+logs                 desktop/dark  PASS 可見主標 <= 1 h1=1
+logs                 desktop/dark  PASS 按鈕高度 >= 28 34
+logs                 desktop/dark  PASS 輸入框未塌陷 0
+logs                 desktop/dark  PASS 背景光暈存在 
+logs                 mobile /light PASS 無 JS 例外 
+logs                 mobile /light PASS 無水平溢出 docW=390 vw=390
+logs                 mobile /light PASS 元素未超出視窗 []
+logs                 mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+logs                 mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+logs                 mobile /light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+logs                 mobile /light PASS 無 <10px 可見文字 0 []
+logs                 mobile /light PASS 可見主標 <= 1 h1=1
+logs                 mobile /light PASS 按鈕高度 >= 28 44
+logs                 mobile /light PASS 輸入框未塌陷 0
+logs                 mobile /light PASS 背景光暈存在 
+logs                 mobile /dark  PASS 無 JS 例外 
+logs                 mobile /dark  PASS 無水平溢出 docW=390 vw=390
+logs                 mobile /dark  PASS 元素未超出視窗 []
+logs                 mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+logs                 mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+logs                 mobile /dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+logs                 mobile /dark  PASS 無 <10px 可見文字 0 []
+logs                 mobile /dark  PASS 可見主標 <= 1 h1=1
+logs                 mobile /dark  PASS 按鈕高度 >= 28 44
+logs                 mobile /dark  PASS 輸入框未塌陷 0
+logs                 mobile /dark  PASS 背景光暈存在 
+activity             desktop/light PASS 無 JS 例外 
+activity             desktop/light PASS 無水平溢出 docW=1440 vw=1440
+activity             desktop/light PASS 元素未超出視窗 []
+activity             desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+activity             desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+activity             desktop/light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+activity             desktop/light PASS 無 <10px 可見文字 0 []
+activity             desktop/light PASS 可見主標 <= 1 h1=1
+activity             desktop/light PASS 按鈕高度 >= 28 34
+activity             desktop/light PASS 輸入框未塌陷 0
+activity             desktop/light PASS 背景光暈存在 
+activity             desktop/dark  PASS 無 JS 例外 
+activity             desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+activity             desktop/dark  PASS 元素未超出視窗 []
+activity             desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+activity             desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+activity             desktop/dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+activity             desktop/dark  PASS 無 <10px 可見文字 0 []
+activity             desktop/dark  PASS 可見主標 <= 1 h1=1
+activity             desktop/dark  PASS 按鈕高度 >= 28 34
+activity             desktop/dark  PASS 輸入框未塌陷 0
+activity             desktop/dark  PASS 背景光暈存在 
+activity             mobile /light PASS 無 JS 例外 
+activity             mobile /light PASS 無水平溢出 docW=390 vw=390
+activity             mobile /light PASS 元素未超出視窗 []
+activity             mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+activity             mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+activity             mobile /light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+activity             mobile /light PASS 無 <10px 可見文字 0 []
+activity             mobile /light PASS 可見主標 <= 1 h1=1
+activity             mobile /light PASS 按鈕高度 >= 28 44
+activity             mobile /light PASS 輸入框未塌陷 0
+activity             mobile /light PASS 背景光暈存在 
+activity             mobile /dark  PASS 無 JS 例外 
+activity             mobile /dark  PASS 無水平溢出 docW=390 vw=390
+activity             mobile /dark  PASS 元素未超出視窗 []
+activity             mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+activity             mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+activity             mobile /dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+activity             mobile /dark  PASS 無 <10px 可見文字 0 []
+activity             mobile /dark  PASS 可見主標 <= 1 h1=1
+activity             mobile /dark  PASS 按鈕高度 >= 28 44
+activity             mobile /dark  PASS 輸入框未塌陷 0
+activity             mobile /dark  PASS 背景光暈存在 
+blacklist            desktop/light PASS 無 JS 例外 
+blacklist            desktop/light PASS 無水平溢出 docW=1440 vw=1440
+blacklist            desktop/light PASS 元素未超出視窗 []
+blacklist            desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+blacklist            desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+blacklist            desktop/light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+blacklist            desktop/light PASS 無 <10px 可見文字 0 []
+blacklist            desktop/light PASS 可見主標 <= 1 h1=0
+blacklist            desktop/light FAIL 按鈕高度 >= 28 26
+blacklist            desktop/light PASS 輸入框未塌陷 0
+blacklist            desktop/light PASS 背景光暈存在 
+blacklist            desktop/dark  PASS 無 JS 例外 
+blacklist            desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+blacklist            desktop/dark  PASS 元素未超出視窗 []
+blacklist            desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+blacklist            desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+blacklist            desktop/dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+blacklist            desktop/dark  PASS 無 <10px 可見文字 0 []
+blacklist            desktop/dark  PASS 可見主標 <= 1 h1=0
+blacklist            desktop/dark  FAIL 按鈕高度 >= 28 26
+blacklist            desktop/dark  PASS 輸入框未塌陷 0
+blacklist            desktop/dark  PASS 背景光暈存在 
+blacklist            mobile /light PASS 無 JS 例外 
+blacklist            mobile /light PASS 無水平溢出 docW=436 vw=436
+blacklist            mobile /light FAIL 元素未超出視窗 ['TABLE', 'THEAD', 'TR', 'TH', 'TBODY']
+blacklist            mobile /light FAIL 頁面底色符合 DS-1.2 rgb(245, 247, 252)
+blacklist            mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+blacklist            mobile /light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+blacklist            mobile /light PASS 無 <10px 可見文字 0 []
+blacklist            mobile /light PASS 可見主標 <= 1 h1=0
+blacklist            mobile /light PASS 按鈕高度 >= 28 44
+blacklist            mobile /light PASS 輸入框未塌陷 0
+blacklist            mobile /light PASS 背景光暈存在 
+blacklist            mobile /dark  PASS 無 JS 例外 
+blacklist            mobile /dark  PASS 無水平溢出 docW=436 vw=436
+blacklist            mobile /dark  FAIL 元素未超出視窗 ['TABLE', 'THEAD', 'TR', 'TH', 'TBODY']
+blacklist            mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+blacklist            mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+blacklist            mobile /dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+blacklist            mobile /dark  PASS 無 <10px 可見文字 0 []
+blacklist            mobile /dark  PASS 可見主標 <= 1 h1=0
+blacklist            mobile /dark  PASS 按鈕高度 >= 28 44
+blacklist            mobile /dark  PASS 輸入框未塌陷 0
+blacklist            mobile /dark  PASS 背景光暈存在 
+suspensions          desktop/light PASS 無 JS 例外 
+suspensions          desktop/light PASS 無水平溢出 docW=1440 vw=1440
+suspensions          desktop/light PASS 元素未超出視窗 []
+suspensions          desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+suspensions          desktop/light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+suspensions          desktop/light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+suspensions          desktop/light PASS 無 <10px 可見文字 0 []
+suspensions          desktop/light PASS 可見主標 <= 1 h1=1
+suspensions          desktop/light PASS 按鈕高度 >= 28 34
+suspensions          desktop/light PASS 輸入框未塌陷 0
+suspensions          desktop/light PASS 背景光暈存在 
+suspensions          desktop/dark  PASS 無 JS 例外 
+suspensions          desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+suspensions          desktop/dark  PASS 元素未超出視窗 []
+suspensions          desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+suspensions          desktop/dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+suspensions          desktop/dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+suspensions          desktop/dark  PASS 無 <10px 可見文字 0 []
+suspensions          desktop/dark  PASS 可見主標 <= 1 h1=1
+suspensions          desktop/dark  PASS 按鈕高度 >= 28 34
+suspensions          desktop/dark  PASS 輸入框未塌陷 0
+suspensions          desktop/dark  PASS 背景光暈存在 
+suspensions          mobile /light PASS 無 JS 例外 
+suspensions          mobile /light PASS 無水平溢出 docW=390 vw=390
+suspensions          mobile /light PASS 元素未超出視窗 []
+suspensions          mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+suspensions          mobile /light PASS 卡片底色符合 DS-1.2 rgb(255, 255, 255)
+suspensions          mobile /light PASS 表頭底色符合 DS-1.2 rgb(244, 244, 247)
+suspensions          mobile /light PASS 無 <10px 可見文字 0 []
+suspensions          mobile /light PASS 可見主標 <= 1 h1=1
+suspensions          mobile /light PASS 按鈕高度 >= 28 44
+suspensions          mobile /light PASS 輸入框未塌陷 0
+suspensions          mobile /light PASS 背景光暈存在 
+suspensions          mobile /dark  PASS 無 JS 例外 
+suspensions          mobile /dark  PASS 無水平溢出 docW=390 vw=390
+suspensions          mobile /dark  PASS 元素未超出視窗 []
+suspensions          mobile /dark  FAIL 頁面底色符合 DS-1.2 rgb(12, 20, 34)
+suspensions          mobile /dark  PASS 卡片底色符合 DS-1.2 rgb(27, 30, 40)
+suspensions          mobile /dark  PASS 表頭底色符合 DS-1.2 rgb(32, 36, 47)
+suspensions          mobile /dark  PASS 無 <10px 可見文字 0 []
+suspensions          mobile /dark  PASS 可見主標 <= 1 h1=1
+suspensions          mobile /dark  PASS 按鈕高度 >= 28 44
+suspensions          mobile /dark  PASS 輸入框未塌陷 0
+suspensions          mobile /dark  PASS 背景光暈存在 
+總計 505/520 通過

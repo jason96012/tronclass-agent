@@ -1,0 +1,63 @@
+{
+ "rows": [
+  {
+   "group": "H",
+   "name": "H1 files：18 個按鈕中無效按鈕掃描",
+   "status": "PASS",
+   "detail": "無無效按鈕",
+   "severity": "中"
+  },
+  {
+   "group": "H",
+   "name": "H1 logs：3 個按鈕中無效按鈕掃描",
+   "status": "PASS",
+   "detail": "無無效按鈕",
+   "severity": "中"
+  },
+  {
+   "group": "H",
+   "name": "H1 timetable：9 個按鈕中無效按鈕掃描",
+   "status": "PASS",
+   "detail": "無無效按鈕",
+   "severity": "中"
+  },
+  {
+   "group": "H",
+   "name": "H1 homework：12 個按鈕中無效按鈕掃描",
+   "status": "PASS",
+   "detail": "無無效按鈕",
+   "severity": "中"
+  },
+  {
+   "group": "H",
+   "name": "H1 activity：5 個按鈕中無效按鈕掃描",
+   "status": "PASS",
+   "detail": "無無效按鈕",
+   "severity": "中"
+  },
+  {
+   "group": "H",
+   "name": "H2 進出作業頁 5 次：未綁 signal 的全域監聽器不成長（洩漏檢查）",
+   "status": "PASS",
+   "detail": "無 signal 全域 listener 0 → 0（+0）；全域新增 {'win:popstate [signal]': 5, 'doc:keydown [signal]': 5, 'doc:visibilitychange [signal]': 5}；signal 版由 AbortController 移除，不計入洩漏",
+   "severity": "高"
+  },
+  {
+   "group": "H",
+   "name": "H3 進出作業頁 5 次：淨存活計時器不成長（洩漏檢查）",
+   "status": "PASS",
+   "detail": "執行中 setInterval 15 → 10（+-5）",
+   "severity": "高"
+  },
+  {
+   "group": "H",
+   "name": "H4 全站 21 頁載入期間零 console error",
+   "status": "PASS",
+   "detail": "{}",
+   "severity": "中"
+  }
+ ],
+ "counts": {
+  "PASS": 8
+ }
+}

@@ -1,0 +1,286 @@
+{
+  "pages": [
+    {
+      "file": "workspace/pages/settings.css",
+      "before": {
+        "bytes": 33132,
+        "lines": 309,
+        "rules": 260,
+        "important": 36,
+        "hex": 113,
+        "var_ds": 0,
+        "rgba": 9
+      },
+      "after": {
+        "bytes": 32596,
+        "lines": 304,
+        "rules": 257,
+        "important": 34,
+        "hex": 83,
+        "var_ds": 11,
+        "rgba": 9
+      }
+    },
+    {
+      "file": "workspace/pages/blacklist.css",
+      "before": {
+        "bytes": 22897,
+        "lines": 221,
+        "rules": 161,
+        "important": 15,
+        "hex": 121,
+        "var_ds": 0,
+        "rgba": 34
+      },
+      "after": {
+        "bytes": 22602,
+        "lines": 216,
+        "rules": 158,
+        "important": 13,
+        "hex": 91,
+        "var_ds": 10,
+        "rgba": 34
+      }
+    },
+    {
+      "file": "workspace/pages/update-times.css",
+      "before": {
+        "bytes": 20339,
+        "lines": 174,
+        "rules": 131,
+        "important": 10,
+        "hex": 161,
+        "var_ds": 0,
+        "rgba": 38
+      },
+      "after": {
+        "bytes": 19230,
+        "lines": 167,
+        "rules": 125,
+        "important": 8,
+        "hex": 120,
+        "var_ds": 20,
+        "rgba": 35
+      }
+    },
+    {
+      "file": "workspace/pages/detection-schedule.css",
+      "before": {
+        "bytes": 24589,
+        "lines": 272,
+        "rules": 181,
+        "important": 15,
+        "hex": 135,
+        "var_ds": 0,
+        "rgba": 21
+      },
+      "after": {
+        "bytes": 23850,
+        "lines": 267,
+        "rules": 178,
+        "important": 13,
+        "hex": 99,
+        "var_ds": 16,
+        "rgba": 17
+      }
+    },
+    {
+      "file": "workspace/pages/activity.css",
+      "before": {
+        "bytes": 28890,
+        "lines": 514,
+        "rules": 172,
+        "important": 117,
+        "hex": 129,
+        "var_ds": 0,
+        "rgba": 33
+      },
+      "after": {
+        "bytes": 27798,
+        "lines": 509,
+        "rules": 169,
+        "important": 115,
+        "hex": 87,
+        "var_ds": 14,
+        "rgba": 18
+      }
+    },
+    {
+      "file": "workspace/pages/logs.css",
+      "before": {
+        "bytes": 24075,
+        "lines": 411,
+        "rules": 145,
+        "important": 53,
+        "hex": 134,
+        "var_ds": 0,
+        "rgba": 33
+      },
+      "after": {
+        "bytes": 22999,
+        "lines": 406,
+        "rules": 142,
+        "important": 51,
+        "hex": 92,
+        "var_ds": 14,
+        "rgba": 18
+      }
+    },
+    {
+      "file": "workspace/pages/devices.css",
+      "before": {
+        "bytes": 16004,
+        "lines": 154,
+        "rules": 104,
+        "important": 13,
+        "hex": 135,
+        "var_ds": 0,
+        "rgba": 24
+      },
+      "after": {
+        "bytes": 15259,
+        "lines": 149,
+        "rules": 101,
+        "important": 11,
+        "hex": 108,
+        "var_ds": 10,
+        "rgba": 21
+      }
+    },
+    {
+      "file": "workspace/pages/notifications.css",
+      "before": {
+        "bytes": 21953,
+        "lines": 208,
+        "rules": 164,
+        "important": 8,
+        "hex": 110,
+        "var_ds": 0,
+        "rgba": 10
+      },
+      "after": {
+        "bytes": 21413,
+        "lines": 203,
+        "rules": 161,
+        "important": 6,
+        "hex": 80,
+        "var_ds": 10,
+        "rgba": 10
+      }
+    },
+    {
+      "file": "workspace/pages/rest-days.css",
+      "before": {
+        "bytes": 27246,
+        "lines": 271,
+        "rules": 218,
+        "important": 15,
+        "hex": 175,
+        "var_ds": 0,
+        "rgba": 32
+      },
+      "after": {
+        "bytes": 26408,
+        "lines": 266,
+        "rules": 215,
+        "important": 13,
+        "hex": 142,
+        "var_ds": 12,
+        "rgba": 29
+      }
+    },
+    {
+      "file": "workspace/pages/shares.css",
+      "before": {
+        "bytes": 16514,
+        "lines": 168,
+        "rules": 108,
+        "important": 9,
+        "hex": 138,
+        "var_ds": 0,
+        "rgba": 17
+      },
+      "after": {
+        "bytes": 15820,
+        "lines": 163,
+        "rules": 105,
+        "important": 7,
+        "hex": 102,
+        "var_ds": 11,
+        "rgba": 17
+      }
+    },
+    {
+      "file": "workspace/pages/suspensions.css",
+      "before": {
+        "bytes": 22453,
+        "lines": 227,
+        "rules": 141,
+        "important": 41,
+        "hex": 143,
+        "var_ds": 0,
+        "rgba": 15
+      },
+      "after": {
+        "bytes": 21852,
+        "lines": 222,
+        "rules": 138,
+        "important": 39,
+        "hex": 110,
+        "var_ds": 10,
+        "rgba": 15
+      }
+    },
+    {
+      "file": "workspace/pages/health.css",
+      "before": {
+        "bytes": 11609,
+        "lines": 131,
+        "rules": 65,
+        "important": 32,
+        "hex": 37,
+        "var_ds": 0,
+        "rgba": 13
+      },
+      "after": {
+        "bytes": 7686,
+        "lines": 73,
+        "rules": 41,
+        "important": 2,
+        "hex": 2,
+        "var_ds": 23,
+        "rgba": 6
+      }
+    }
+  ],
+  "total_pages": {
+    "bytes": {
+      "before": 269701,
+      "after": 257513
+    },
+    "lines": {
+      "before": 3060,
+      "after": 2945
+    },
+    "rules": {
+      "before": 1850,
+      "after": 1790
+    },
+    "important": {
+      "before": 364,
+      "after": 312
+    },
+    "hex": {
+      "before": 1531,
+      "after": 1116
+    },
+    "var_ds": {
+      "before": 0,
+      "after": 161
+    },
+    "rgba": {
+      "before": 279,
+      "after": 229
+    }
+  }
+}

@@ -1,0 +1,56 @@
+id,url,layout,navigation,permission,template,template_ok,route_registered,fixture,rendered,ds_page,ds_audit,verdict
+landing,/,brand,native,public,landing.html,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,Tronclass Dashboard,shell,-,PASS
+entry,/admin,entry,native,handler,"login.html,dashboard.html",OK,OK,200,Tronclass Dashboard,shell,-,PASS
+overview,/admin#overview,workspace,legacy-hash,session,dashboard.html,OK,OK,200,dashboard.html#view-overview 存在,shell,-,PASS
+accounts,/admin#accounts,workspace,legacy-hash,handler,dashboard.html,OK,OK,200,dashboard.html#view-accounts 存在,shell,-,PASS
+materials-view,/admin#materials,workspace,legacy-hash,handler,dashboard.html,OK,OK,200,dashboard.html#view-materials 存在,shell,-,PASS
+attendance,/admin#rollcall,workspace,legacy-hash,session,dashboard.html,OK,OK,200,dashboard.html#view-rollcall 存在,shell,-,PASS
+timetable-view,/admin#timetable,workspace,legacy-hash,handler,dashboard.html,OK,OK,200,dashboard.html#view-timetable 存在,shell,-,PASS
+maintenance,/admin#maintenance,workspace,legacy-hash,admin,dashboard.html,OK,OK,200,dashboard.html#view-maintenance 存在,shell,-,PASS
+dashboard,/admin/dashboard,workspace,native,session,dashboard.html,OK,OK,200,Tronclass Dashboard,shell,-,PASS
+me,/admin/me,workspace,native,session,dashboard.html,OK,OK,200,[FIXTURE] 獨立頁面,-,-,PASS
+files,/admin/files,workspace,native,handler,files.html,OK,OK,200,教材雲端硬碟｜Tronclass,files,鎖定頁面（4.1–4.3），僅記錄差異,PASS
+file-preview,/admin/api/files/preview,document,native,handler,files.html,OK,OK,200,-,-,-,PASS
+file-office,/admin/api/files/office-embed,document,native,handler,files.html,OK,OK,200,-,-,-,PASS
+file-download,/admin/api/files/download,native,native,handler,files.html,OK,OK,200,-,-,-,PASS
+radar,/admin/radar,workspace,native,admin,radar.html,OK,OK,200,雷達點名｜Tronclass,radar,鎖定頁面（4.1–4.3），僅記錄差異,PASS
+radar-input,/admin/radar/input,workspace,native,handler,radar_input.html,OK,OK,200,雷達點名輸入頁｜Tronclass,radar-input,鎖定頁面（4.1–4.3），僅記錄差異,PASS
+timetable,/admin/timetable,workspace,native,handler,timetable.html,OK,OK,200,課表｜Tronclass Dashboard,timetable,鎖定頁面（4.1–4.3），僅記錄差異,PASS
+homework,/admin/homework,workspace,native,handler,homework.html,OK,OK,200,作業截止時間｜Tronclass,homework,鎖定頁面（4.1–4.3），僅記錄差異,PASS
+homework-alias,/homework,workspace,native,handler,homework.html,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+bulletins,/admin/bulletins,workspace,native,handler,bulletins.html,OK,OK,200,課程公告｜Tronclass Dashboard,bulletins,鎖定頁面（4.1–4.3），僅記錄差異,PASS
+credits,/admin/credits,workspace,native,handler,credits.html,OK,OK,200,學分狀態｜Tronclass Dashboard,credits,鎖定頁面（4.1–4.3），僅記錄差異,PASS
+shares,/admin/shares,workspace,native,admin,shares.html,OK,OK,200,分享連結管理,shares,逐項稽核（528 項）,PASS
+detection-schedule,/admin/detection-schedule,workspace,native,handler,detection_schedule.html,OK,OK,200,點名偵測排程｜Tronclass,detection-schedule,逐項稽核（528 項）,PASS
+settings,/admin/settings,workspace,native,session,settings.html,OK,OK,200,設定｜Tronclass Dashboard,settings,逐項稽核（528 項）,PASS
+notifications,/admin/notifications,workspace,native,handler,notifications.html,OK,OK,200,通知設定｜Tronclass Dashboard,notifications,逐項稽核（528 項）,PASS
+passkey,/admin/passkey,workspace,native,handler,passkey.html,OK,OK,200,[FIXTURE] 獨立頁面,-,-,PASS
+password,/admin/password,workspace,native,handler,password.html,OK,OK,200,[FIXTURE] 獨立頁面,-,-,PASS
+devices,/admin/devices,workspace,native,handler,devices.html,OK,OK,200,登入裝置管理｜Tronclass,devices,逐項稽核（528 項）,PASS
+rest-days,/admin/rest-days,workspace,native,handler,rest_days.html,OK,OK,200,休息日與寒暑假｜Tronclass,rest-days,逐項稽核（528 項）,PASS
+update-times,/admin/update-times,workspace,native,handler,update_times.html,OK,OK,200,資料更新時間｜Tronclass,update-times,逐項稽核（528 項）,PASS
+push-status,/admin/push-status,workspace,native,handler,push_status.html,OK,OK,200,[FIXTURE] 獨立頁面,-,-,PASS
+ai,/admin/ai,workspace,native,handler,ai.html,OK,OK,200,AI 對話,ai,鎖定頁面（4.1–4.3），僅記錄差異,PASS
+health,/admin/health,workspace,native,admin,health.html,OK,OK,200,健康檢查已整合到 Dashboard,health,逐項稽核（528 項）,PASS
+logs,/admin/logs,workspace,native,admin,logs.html,OK,OK,200,系統日誌｜Tronclass,logs,逐項稽核（528 項）,PASS
+activity,/admin/activity,workspace,native,handler,activity.html,OK,OK,200,日誌與活動紀錄｜Tronclass,activity,逐項稽核（528 項）,PASS
+blacklist,/admin/blacklist,workspace,native,admin,blacklist.html,OK,OK,200,IP 黑名單｜Tronclass Dashboard,blacklist,逐項稽核（528 項）,PASS
+suspensions,/admin/suspensions,workspace,native,admin,suspensions.html,OK,OK,200,帳號停權管理,suspensions,逐項稽核（528 項）,PASS
+mock,/admin/mock,native,native,handler,dashboard.html,OK,OK,200,[FIXTURE] 獨立頁面,-,-,PASS
+share-public,/pub/share,brand,native,share,files.rs:SHARE_PAGE,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+share-unlock,/pub/share/unlock,brand,native,share,files.rs:SHARE_GATE_PAGE,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+office-public,/pub/office,document,native,share,files.rs,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+logout,/admin/logout,native,native,handler,auth.rs,OK,OK,200,[FIXTURE] 獨立頁面,-,-,PASS
+oidc,/admin/oidc/authorize,native,native,handler,oidc.rs,OK,OK,200,[FIXTURE] 獨立頁面,-,-,PASS
+proxy-entry,/admin/tc-go,proxy,native,handler,tc_proxy.rs,OK,OK,200,[FIXTURE] 獨立頁面,-,-,PASS
+proxy,/tc/{*path},proxy,native,handler,tc_proxy.rs,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+proxy-course,/course/{*path},proxy,native,handler,tc_proxy.rs,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+proxy-upload,/uploads/{*path},proxy,native,handler,tc_proxy.rs,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+proxy-bulletins,/bulletin-list,proxy,native,handler,tc_proxy.rs,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+proxy-bulletins-desc,/bulletin-list/{*path},proxy,native,handler,tc_proxy.rs,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+scanner,/scanner,brand,native,tool,line/scanner.html,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+number,/number,brand,native,tool,line/number.html,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+radar-tool,/radar,brand,native,tool,line/radar.html,OK,OK,N/A（fixture 只服務 /admin/*；此路由由外部整合提供）,-,-,-,PASS
+blocked,（server-response）,brand,server-response,handler,blocked.html,OK,OK,N/A（server-response，由封鎖中介層觸發，無固定 URL）,-,-,-,PASS
+geo-blocked,（server-response）,brand,server-response,handler,geo_blocked.html,OK,OK,N/A（server-response，由封鎖中介層觸發，無固定 URL）,-,-,-,PASS
+hosting-blocked,（server-response）,brand,server-response,handler,hosting_blocked.html,OK,OK,N/A（server-response，由封鎖中介層觸發，無固定 URL）,-,-,-,PASS

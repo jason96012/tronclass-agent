@@ -1,0 +1,976 @@
+{
+  "R1_unguarded_admin_routes": {
+    "owasp": "A01 Broken Access Control",
+    "count": 11,
+    "items": [
+      {
+        "path": "/admin/mock",
+        "method": "GET",
+        "handler": "mock::admin_mock_page_handler",
+        "file": "src/adapters/admin_web/mock.rs"
+      },
+      {
+        "path": "/.well-known/openid-configuration",
+        "method": "GET",
+        "handler": "oidc::discovery_handler",
+        "file": "src/adapters/admin_web/oidc.rs"
+      },
+      {
+        "path": "/admin/oidc/.well-known/openid-configuration",
+        "method": "GET",
+        "handler": "oidc::discovery_handler",
+        "file": "src/adapters/admin_web/oidc.rs"
+      },
+      {
+        "path": "/admin/oidc/authorize",
+        "method": "GET",
+        "handler": "oidc::authorize_handler",
+        "file": "src/adapters/admin_web/oidc.rs"
+      },
+      {
+        "path": "/admin/oidc/token",
+        "method": "POST",
+        "handler": "oidc::token_handler",
+        "file": "src/adapters/admin_web/oidc.rs"
+      },
+      {
+        "path": "/admin/oidc/userinfo",
+        "method": "GET",
+        "handler": "oidc::userinfo_handler",
+        "file": "src/adapters/admin_web/oidc.rs"
+      },
+      {
+        "path": "/admin/oidc/jwks",
+        "method": "GET",
+        "handler": "oidc::jwks_handler",
+        "file": "src/adapters/admin_web/oidc.rs"
+      },
+      {
+        "path": "/admin/api/blacklist/status",
+        "method": "GET",
+        "handler": "blacklist::admin_blacklist_status_handler",
+        "file": "src/adapters/admin_web/blacklist.rs"
+      },
+      {
+        "path": "/admin/api/geo-restrict/request-access",
+        "method": "POST",
+        "handler": "blacklist::admin_geo_access_request_handler",
+        "file": "src/adapters/admin_web/blacklist.rs"
+      },
+      {
+        "path": "/admin/api/geo-restrict/access-status",
+        "method": "GET",
+        "handler": "blacklist::admin_geo_access_status_handler",
+        "file": "src/adapters/admin_web/blacklist.rs"
+      },
+      {
+        "path": "/admin/api/passkey/login/start",
+        "method": "POST",
+        "handler": "passkey::admin_passkey_login_start_handler",
+        "file": "src/adapters/admin_web/passkey.rs"
+      }
+    ]
+  },
+  "R2_http_client_redirects": {
+    "owasp": "A10 SSRF",
+    "items": [
+      {
+        "file": "src/adapters/admin_web/ai_chat.rs",
+        "line": 301,
+        "text": "return admin_login_redirect(\"/admin/ai\");"
+      },
+      {
+        "file": "src/adapters/admin_web/ai_chat.rs",
+        "line": 304,
+        "text": "return super::pages::attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/blacklist.rs",
+        "line": 53,
+        "text": "return admin_login_redirect(\"/admin/blacklist\");"
+      },
+      {
+        "file": "src/adapters/admin_web/blacklist.rs",
+        "line": 56,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/bulletins.rs",
+        "line": 53,
+        "text": "return admin_login_redirect(\"/admin/bulletins\");"
+      },
+      {
+        "file": "src/adapters/admin_web/bulletins.rs",
+        "line": 56,
+        "text": "return super::pages::attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/bulletins.rs",
+        "line": 1587,
+        "text": "/// 共用單一 HTTP client。舊版每個請求都 `Client::builder().build()`，"
+      },
+      {
+        "file": "src/adapters/admin_web/bulletins.rs",
+        "line": 1592,
+        "text": "reqwest::Client::builder()"
+      },
+      {
+        "file": "src/adapters/admin_web/detection_schedule.rs",
+        "line": 85,
+        "text": "return admin_login_redirect(\"/admin/detection-schedule\");"
+      },
+      {
+        "file": "src/adapters/admin_web/detection_schedule.rs",
+        "line": 88,
+        "text": "return super::pages::attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/devices.rs",
+        "line": 106,
+        "text": "return admin_login_redirect(\"/admin/devices\");"
+      },
+      {
+        "file": "src/adapters/admin_web/devices.rs",
+        "line": 109,
+        "text": "return super::pages::attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/health.rs",
+        "line": 239,
+        "text": "return super::admin_login_redirect(\"/admin/health\");"
+      },
+      {
+        "file": "src/adapters/admin_web/health.rs",
+        "line": 242,
+        "text": "return super::pages::attach_fresh_cookies(super::must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/indexnow.rs",
+        "line": 157,
+        "text": "reqwest::Client::builder()"
+      },
+      {
+        "file": "src/adapters/admin_web/logs.rs",
+        "line": 13,
+        "text": "return super::admin_login_redirect(\"/admin/logs\");"
+      },
+      {
+        "file": "src/adapters/admin_web/logs.rs",
+        "line": 16,
+        "text": "return super::pages::attach_fresh_cookies(super::must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/mod.rs",
+        "line": 5705,
+        "text": "fn admin_login_redirect(next_path: &str) -> Response {"
+      },
+      {
+        "file": "src/adapters/admin_web/mod.rs",
+        "line": 5711,
+        "text": "fn must_change_password_redirect() -> Response {"
+      },
+      {
+        "file": "src/adapters/admin_web/opencode.rs",
+        "line": 398,
+        "text": "let client = Client::builder()"
+      },
+      {
+        "file": "src/adapters/admin_web/opencode.rs",
+        "line": 423,
+        "text": "let client = Client::builder()"
+      },
+      {
+        "file": "src/adapters/admin_web/opencode.rs",
+        "line": 1664,
+        "text": "Client::builder()"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 460,
+        "text": "return admin_login_redirect(\"/admin/dashboard\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 463,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 488,
+        "text": "return admin_login_redirect(\"/admin/activity\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 491,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 504,
+        "text": "return admin_login_redirect(\"/admin/homework\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 507,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 528,
+        "text": "return admin_login_redirect(\"/admin/files\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 531,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 549,
+        "text": "return admin_login_redirect(\"/admin/shares\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 555,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 571,
+        "text": "return admin_login_redirect(\"/admin/suspensions\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 577,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 663,
+        "text": "return admin_login_redirect(\"/admin/timetable\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 666,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 683,
+        "text": "return admin_login_redirect(\"/admin/credits\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 686,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 776,
+        "text": "return admin_login_redirect(\"/admin/notifications\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 779,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 794,
+        "text": "return admin_login_redirect(\"/admin/settings\");"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 797,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 1099,
+        "text": "return attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/radar.rs",
+        "line": 118,
+        "text": "return admin_login_redirect(\"/admin/radar\");"
+      },
+      {
+        "file": "src/adapters/admin_web/radar.rs",
+        "line": 121,
+        "text": "return super::pages::attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/radar_input.rs",
+        "line": 170,
+        "text": "return admin_login_redirect(\"/admin/radar/input\");"
+      },
+      {
+        "file": "src/adapters/admin_web/radar_input.rs",
+        "line": 173,
+        "text": "return super::pages::attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/rest_days.rs",
+        "line": 34,
+        "text": "return admin_login_redirect(\"/admin/rest-days\");"
+      },
+      {
+        "file": "src/adapters/admin_web/rest_days.rs",
+        "line": 37,
+        "text": "return super::pages::attach_fresh_cookies(must_change_password_redirect(), &page, &headers);"
+      },
+      {
+        "file": "src/adapters/admin_web/stock.rs",
+        "line": 399,
+        "text": "let client = match reqwest::Client::builder()"
+      },
+      {
+        "file": "src/adapters/admin_web/stock.rs",
+        "line": 401,
+        "text": ".redirect(reqwest::redirect::Policy::none())"
+      },
+      {
+        "file": "src/adapters/admin_web/stock.rs",
+        "line": 524,
+        "text": "return admin_login_redirect(\"/admin/stock\");"
+      },
+      {
+        "file": "src/adapters/admin_web/stock.rs",
+        "line": 531,
+        "text": "must_change_password_redirect(),"
+      },
+      {
+        "file": "src/adapters/admin_web/stock.rs",
+        "line": 609,
+        "text": "let client = match reqwest::Client::builder()"
+      },
+      {
+        "file": "src/adapters/admin_web/stock.rs",
+        "line": 611,
+        "text": ".redirect(reqwest::redirect::Policy::none())"
+      },
+      {
+        "file": "src/adapters/admin_web/tc_proxy.rs",
+        "line": 87,
+        "text": "// Client::builder() 必須明確 use_rustls_tls()，否則 build() 回 Err。舊版在這裡"
+      },
+      {
+        "file": "src/adapters/admin_web/tc_proxy.rs",
+        "line": 103,
+        "text": "reqwest::Client::builder()"
+      },
+      {
+        "file": "src/adapters/admin_web/tc_proxy.rs",
+        "line": 106,
+        "text": ".redirect(reqwest::redirect::Policy::none())"
+      },
+      {
+        "file": "src/adapters/admin_web/tc_proxy.rs",
+        "line": 168,
+        "text": "fn proxy_redirect(url: &str) -> Response {"
+      },
+      {
+        "file": "src/adapters/admin_web/tc_proxy.rs",
+        "line": 293,
+        "text": "return proxy_redirect(&format!(\"{}{}\", proxy.origin().ascii_serialization(), target));"
+      }
+    ]
+  },
+  "R3_sensitive_logs": {
+    "owasp": "A09 Logging Failures",
+    "items": []
+  },
+  "R4_sql_format": {
+    "owasp": "A03 Injection",
+    "items": [
+      {
+        "file": "src/db/mod.rs",
+        "line": 359,
+        "text": "let sql = format!(\"SELECT name FROM pragma_table_info('{table}')\");"
+      },
+      {
+        "file": "src/db/sessions.rs",
+        "line": 227,
+        "text": "let sql = format!(\"SELECT {SESSION_COLUMNS} FROM dashboard_sessions WHERE token = ?\");"
+      },
+      {
+        "file": "src/db/sessions.rs",
+        "line": 243,
+        "text": "format!(\"SELECT {SESSION_COLUMNS} FROM dashboard_sessions WHERE refresh_token = ?\");"
+      }
+    ],
+    "notes": "需人工確認每個插值點都先過 check_sql_identifier 或不是使用者輸入"
+  },
+  "R5_html_sinks": {
+    "owasp": "A03 XSS",
+    "items": [
+      {
+        "file": "src/adapters/admin_web/static/js/panels.js",
+        "line": 223,
+        "text": "panel.innerHTML = `<div class=\"empty-state empty-state-sm\"><div class=\"empty-state-icon\">${icon('message-square', 26)}</div><div class=\"empty-state-title\">還沒有對話</div><div class=\"empty-state-desc\">點擊「新會話」開始</div></div>`;"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/panels.js",
+        "line": 352,
+        "text": "panel.innerHTML = `<div class=\"empty-state\" style=\"padding:var(--space-4);\"><div class=\"empty-state-icon\">${icon('wrench', 26)}</div><div class=\"empty-state-title\">無可用工具</div><div class=\"empty-state-desc\">安裝 opencode 插件以"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 3729,
+        "text": "get(id).insertAdjacentHTML('afterbegin','<svg class=\"drive-wide\" width=\"22\" height=\"22\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 648,
+        "text": "q('viewer').insertAdjacentHTML('beforeend','<div class=\"dayHeading\"><span id=\"weekOwner\"></span><small>點課程看點名紀錄</small></div><div id=\"weekAgenda\"></div>');"
+      }
+    ]
+  },
+  "R6_dynamic_code": {
+    "owasp": "A03 XSS",
+    "items": []
+  },
+  "R7_inline_handlers": {
+    "owasp": "A03 XSS / A05 Security Misconfiguration",
+    "items": [
+      {
+        "file": "src/adapters/admin_web/static/dashboard.html",
+        "line": 2389,
+        "text": "return '<span class=\"pill bad\" style=\"margin-right:4px;cursor:pointer;\" data-view-unattended=\"'+cNameEsc+'\" onclick=\"window.openUnattendedModal&&window.openUnattendedModal(\\''+cNameArg+'\\');return false;\">'+esc(n)+'</spa"
+      },
+      {
+        "file": "src/adapters/admin_web/static/dashboard.html",
+        "line": 2401,
+        "text": "unHtml='<span class=\"pill bad\" style=\"margin-right:6px;cursor:pointer;\" data-view-unattended=\"'+cNameEsc+'\" onclick=\"window.openUnattendedModal&&window.openUnattendedModal(\\''+cNameArg+'\\');return false;\">'+summaryText+'"
+      },
+      {
+        "file": "src/adapters/admin_web/static/dashboard.html",
+        "line": 2402,
+        "text": "'<button type=\"button\" class=\"button secondary btn-compact un-btn\" style=\"min-height:30px;padding:0 12px;font-size:12px;cursor:pointer;border-radius:999px;margin-top:4px;\" data-view-unattended=\"'+cNameEsc+'\" onclick=\"win"
+      }
+    ]
+  },
+  "R8_csp_unsafe": {
+    "owasp": "A05 Security Misconfiguration",
+    "items": [
+      {
+        "file": "src/adapters/admin_web/mod.rs",
+        "line": 5081,
+        "text": "/// 正式 CSP 允許 'unsafe-inline'，另送 Report-Only（預設）。"
+      },
+      {
+        "file": "src/adapters/admin_web/mod.rs",
+        "line": 5095,
+        "text": "\"inline\" | \"off\" | \"unsafe-inline\" => CspStyleAttrMode::Inline,"
+      },
+      {
+        "file": "src/adapters/admin_web/mod.rs",
+        "line": 5104,
+        "text": "\"'unsafe-inline'\""
+      },
+      {
+        "file": "src/adapters/admin_web/mod.rs",
+        "line": 5138,
+        "text": "Some(format_csp(\" 'unsafe-inline'\", style_extra, \"'none'\"))"
+      },
+      {
+        "file": "src/adapters/admin_web/stock.rs",
+        "line": 224,
+        "text": "\"default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-"
+      },
+      {
+        "file": "src/adapters/admin_web/tc_proxy.rs",
+        "line": 1102,
+        "text": "axum::http::HeaderValue::from_static(\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\"),"
+      },
+      {
+        "file": "src/adapters/scanner.rs",
+        "line": 1474,
+        "text": "const TOOL_PAGE_CSP: &str = \"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src "
+      },
+      {
+        "file": "src/config.rs",
+        "line": 507,
+        "text": "/// - `\"report\"`（預設）：正式 CSP 仍允許 `style-src-attr 'unsafe-inline'`，另送一份"
+      }
+    ]
+  },
+  "R9_auth_rate_limit": {
+    "owasp": "A07 Identification and Authentication Failures",
+    "items": [
+      {
+        "path": "/admin/static/js/dashboard-login-card.js",
+        "method": "GET",
+        "handler": "static_assets::admin_dashboard_login_card_js_handler",
+        "rate_limited": false
+      },
+      {
+        "path": "/admin/oidc/token",
+        "method": "POST",
+        "handler": "oidc::token_handler",
+        "rate_limited": false
+      },
+      {
+        "path": "/admin/passkey",
+        "method": "GET",
+        "handler": "pages::admin_passkey_page_handler",
+        "rate_limited": false
+      },
+      {
+        "path": "/admin/api/blacklist/recent-logins",
+        "method": "GET",
+        "handler": "blacklist::admin_blacklist_recent_logins_handler",
+        "rate_limited": false
+      },
+      {
+        "path": "/pub/share/unlock",
+        "method": "POST",
+        "handler": "files::public_share_unlock_handler",
+        "rate_limited": false
+      },
+      {
+        "path": "/admin/api/login",
+        "method": "POST",
+        "handler": "auth::admin_login_handler",
+        "rate_limited": true
+      },
+      {
+        "path": "/admin/api/passkey/register/start",
+        "method": "POST",
+        "handler": "passkey::admin_passkey_register_start_handler",
+        "rate_limited": false
+      },
+      {
+        "path": "/admin/api/passkey/register/finish",
+        "method": "POST",
+        "handler": "passkey::admin_passkey_register_finish_handler",
+        "rate_limited": true
+      },
+      {
+        "path": "/admin/api/passkey/login/start",
+        "method": "POST",
+        "handler": "passkey::admin_passkey_login_start_handler",
+        "rate_limited": true
+      },
+      {
+        "path": "/admin/api/passkey/login/finish",
+        "method": "POST",
+        "handler": "passkey::admin_passkey_login_finish_handler",
+        "rate_limited": true
+      },
+      {
+        "path": "/admin/api/activity/login",
+        "method": "GET",
+        "handler": "auth::admin_login_activity_handler",
+        "rate_limited": true
+      },
+      {
+        "path": "/admin/api/activity/verify",
+        "method": "GET",
+        "handler": "auth::admin_activity_chain_verify_handler",
+        "rate_limited": true
+      },
+      {
+        "path": "/admin/api/session/refresh",
+        "method": "POST",
+        "handler": "auth::admin_session_refresh_handler",
+        "rate_limited": true
+      }
+    ]
+  },
+  "R10_hardcoded_secrets": {
+    "owasp": "A02 Cryptographic Failures",
+    "items": [
+      {
+        "file": "src/adapters/line/client.rs",
+        "line": 721,
+        "text": "config.channel_secret = \"isolated-test-secret\".to_string();"
+      }
+    ]
+  },
+  "R11_token_in_query": {
+    "owasp": "A01 Broken Access Control / A09",
+    "items": [
+      {
+        "file": "src/adapters/admin_web/static/js/core-api.js",
+        "line": 15,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/core-api.js",
+        "line": 67,
+        "text": "var res = await fetch(withToken(path), opts);"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/core-api.js",
+        "line": 77,
+        "text": "res = await fetch(withToken(path), retryOpts);"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/dashboard-cookie-badge.js",
+        "line": 25,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/dashboard-cookie-badge.js",
+        "line": 44,
+        "text": "lastStatus = await fetch(withToken('/admin/api/status'), {cache:'no-store'}).then(parseResponse);"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/dashboard-permissions.js",
+        "line": 25,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/dashboard-permissions.js",
+        "line": 41,
+        "text": "try{ return await fetch(withToken('/admin/api/status?include_history=false'), {cache:'no-store',credentials:'same-origin'}).then(readJson); }"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/maintenance-implementation.js",
+        "line": 15,
+        "text": "function withToken(path){ return path; }"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/maintenance-implementation.js",
+        "line": 37,
+        "text": "q('maintLogs').href=withToken('/admin/activity');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/maintenance-implementation.js",
+        "line": 38,
+        "text": "q('maintBlacklist').href=withToken('/admin/blacklist');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/session-security.js",
+        "line": 67,
+        "text": "function withToken(headers) {"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/session-security.js",
+        "line": 84,
+        "text": "input = new Request(input, { headers: withToken(input.headers) });"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/session-security.js",
+        "line": 87,
+        "text": "headers: withToken((init && init.headers) || undefined),"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/subpage-fetch.js",
+        "line": 9,
+        "text": "*   2. URL 上殘留的 ?token= 一律剝掉（TOKEN_STORAGE_PURGE_V1：cookie-only）。"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/timetable.js",
+        "line": 25,
+        "text": "function withToken(path){return path}"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/timetable.js",
+        "line": 27,
+        "text": "async function api(path,opts){return fetch(withToken(path),opts||{}).then(parseResponse)}"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/timetable.js",
+        "line": 248,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/timetable.js",
+        "line": 256,
+        "text": "async function api(path, opts){ return fetch(withToken(path), opts || {}).then(parseResponse); }"
+      },
+      {
+        "file": "src/adapters/admin_web/static/js/timetable.js",
+        "line": 336,
+        "text": "q('ttHistoryOpenRollcall').href = withToken('/admin#rollcall');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/navigation.js",
+        "line": 249,
+        "text": "* 的 `?token=…`、`?account_id=…` 之類參數默默丟掉。只有在「同一個 pathname」"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/navigation.js",
+        "line": 711,
+        "text": "/* 沿用目前的 query string（例如 ?token=…），見 urlWithSearch。 */"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/activity.js",
+        "line": 200,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/activity.js",
+        "line": 493,
+        "text": "if (q('backDashboardBtn')) q('backDashboardBtn').href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/activity.js",
+        "line": 494,
+        "text": "if (q('pageBackDashboardBtn')) q('pageBackDashboardBtn').href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 10,
+        "text": "*   2. URL 上殘留的 ?token= 一律剝掉（TOKEN_STORAGE_PURGE_V1：cookie-only）。"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 727,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 2424,
+        "text": "if (q('dashboardLink')) q('dashboardLink').href = withToken('/admin#overview');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 2425,
+        "text": "if (q('contentHeadBackDashboard')) q('contentHeadBackDashboard').href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 2426,
+        "text": "if (q('sidebarBackDashboard')) q('sidebarBackDashboard').href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 2427,
+        "text": "if (q('sidebarDashboardLink')) q('sidebarDashboardLink').href = withToken('/admin#overview');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 2428,
+        "text": "if (q('mBackDashboardBtn')) q('mBackDashboardBtn').href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 2429,
+        "text": "if (q('mDashboard')) q('mDashboard').href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 2808,
+        "text": "q('filesMRefresh').onclick = function(){ location.href = withToken('/admin/shares'); };"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/files.js",
+        "line": 2817,
+        "text": "if (q('mDriveHome')) q('mDriveHome').onclick = () => location.href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/health.js",
+        "line": 240,
+        "text": "function withToken(path){return path}"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/health.js",
+        "line": 245,
+        "text": "function showModal(item, markSeen){ ensureUi(); activeItem=item; if(markSeen!==false){var seen=readJson(SEEN_KEY);seen[item.key]=Date.now();writeJson(SEEN_KEY,seen);} var body=q('rollcallAlertV2Body'); var url=safeHttpUr"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/health.js",
+        "line": 276,
+        "text": "function withToken(path){return path}"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/health.js",
+        "line": 292,
+        "text": "function showAuthed(data){ setClass('ok'); setBrand((data&&data.current_account_id)||(data&&data.account_id)||'管理中心'); setMsg('', true); syncLinks(); var nt=nextTarget(); if (nt && isLoginPage()) tc6NoRedirect(withToken("
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/health.js",
+        "line": 300,
+        "text": "function syncLinks(){ var t=token(); if(!t)return; root.querySelectorAll('a[href^=\"/admin\"]').forEach(function(a){ var href=a.getAttribute('href')||''; if(href.indexOf('/admin/api/')===0)return; try{a.href=withToken(href"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/logs.js",
+        "line": 205,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/logs.js",
+        "line": 345,
+        "text": "if (q('backDashboardBtn')) q('backDashboardBtn').href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/logs.js",
+        "line": 346,
+        "text": "if (q('pageBackDashboardBtn')) q('pageBackDashboardBtn').href = withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 201,
+        "text": "fetch('/admin/api/status?include_history=false'+(window.__tronBootToken?('&token='+encodeURIComponent(window.__tronBootToken)):''), {credentials:'same-origin', cache:'no-store'}).then(function(r){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 266,
+        "text": "function withToken(path){ /* TOKEN_STORAGE_PURGE_V1: cookie-only（SECURITY-F03）——不再寫 token 進 storage，改清除遺留 key */ return path; }"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 298,
+        "text": "try{a.href=withToken(href);}catch(_){}"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 341,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 355,
+        "text": "opts=opts||{};opts.credentials=opts.credentials||'same-origin';return fetch(withToken(path),opts).then(parse)"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 404,
+        "text": "if(q('backDashboard')) q('backDashboard').href=withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 405,
+        "text": "if(q('ttPanelBackDashboard')) q('ttPanelBackDashboard').href=withToken('/admin');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 406,
+        "text": "var meLinkEl=q('meLink'); if(meLinkEl) meLinkEl.href=withToken('/admin/me');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 1136,
+        "text": "function withToken(path){"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 1150,
+        "text": "return fetch(withToken(path), {cache:'no-store'}).then(parse);"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 1228,
+        "text": "q('ttHistoryOpenRollcall').href = withToken('/admin#rollcall');"
+      },
+      {
+        "file": "src/adapters/admin_web/static/workspace/pages/timetable.js",
+        "line": 1330,
+        "text": "return t ? '/admin?token='+encodeURIComponent(t)+'#overview' : '/admin#overview';"
+      },
+      {
+        "file": "src/adapters/admin_web/static/dashboard.html",
+        "line": 2075,
+        "text": "let historyShown=historyStep();/* ATT_COURSES_PAGE_V1：出席統計一次最多顯示 5 張課程卡，其餘用「顯示更多」展開。 */var attCoursesShown=5;const ATT_COURSES_PAGE=5;const PERIOD={1:['08:10','09:00'],2:['09:10','10:00'],3:['10:10','11:00'],4:['11:10','"
+      },
+      {
+        "file": "src/adapters/admin_web/static/dashboard.html",
+        "line": 2833,
+        "text": "if(v==='materials'){location.href=withToken('/admin/files');return}document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.querySelectorAll('.view').forEach(x=>x.classList.t"
+      },
+      {
+        "file": "src/adapters/admin_web/static/dashboard.html",
+        "line": 2996,
+        "text": "function withToken(path){ return path; }"
+      },
+      {
+        "file": "src/adapters/admin_web/static/radar_input.html",
+        "line": 8,
+        "text": "<!-- RADAR_INPUT_PAGE_V1（fix71）：管理員版輸入頁（token 版是 /radar?token=…）。 -->"
+      }
+    ]
+  },
+  "R12_admin_check_surface": {
+    "owasp": "A01 Broken Access Control",
+    "items": [
+      {
+        "file": "src/adapters/admin_web/actions.rs",
+        "line": 304,
+        "text": "// ADD_ACCOUNT_ROLE_V1：role 欄位優先；沒給時退回舊的 is_admin 布林。"
+      },
+      {
+        "file": "src/adapters/admin_web/actions.rs",
+        "line": 880,
+        "text": "// AdminSession caches is_admin at login time and lives for"
+      },
+      {
+        "file": "src/adapters/admin_web/auth.rs",
+        "line": 818,
+        "text": "// Resolve account id / is_admin for the response."
+      },
+      {
+        "file": "src/adapters/admin_web/bulletins.rs",
+        "line": 386,
+        "text": "// FIX: 快取命中時也要帶上 is_admin，否則前端讀不到 body.is_admin，"
+      },
+      {
+        "file": "src/adapters/admin_web/fb_sso.rs",
+        "line": 105,
+        "text": "/// Returns (account_id, is_admin, live_dashboard_session_token)."
+      },
+      {
+        "file": "src/adapters/admin_web/fb_sso.rs",
+        "line": 234,
+        "text": "/// Returns `(account_id, is_admin)`, or `None` when there is no ticket, the"
+      },
+      {
+        "file": "src/adapters/admin_web/files.rs",
+        "line": 261,
+        "text": "// 若要再收緊(例：一般人只能讀、只能看自己分班)，請在各自的 handler 加 is_admin 判斷。"
+      },
+      {
+        "file": "src/adapters/admin_web/mod.rs",
+        "line": 5,
+        "text": "//! accounts marked `is_admin` can see and control every account. The legacy"
+      },
+      {
+        "file": "src/adapters/admin_web/mod.rs",
+        "line": 5665,
+        "text": "/// 有給時優先於 is_admin。"
+      },
+      {
+        "file": "src/adapters/admin_web/pages.rs",
+        "line": 981,
+        "text": "/// 有了這組屬性，mobile-nav.js（要 is_admin）、activity／files／logs／health／timetable 的"
+      },
+      {
+        "file": "src/adapters/admin_web/status.rs",
+        "line": 90,
+        "text": "// VIEWER_ROLE_V1：值為 (is_admin, is_viewer)。"
+      },
+      {
+        "file": "src/adapters/discord.rs",
+        "line": 588,
+        "text": "/// `is_admin=true` 的帳號（見 `admin_discord_recipients`），按鈕權限理當"
+      },
+      {
+        "file": "src/adapters/discord.rs",
+        "line": 1002,
+        "text": "// ADMINS_V1 之後改成「任一 is_admin 帳號」都算數，不再只認設定檔裡"
+      },
+      {
+        "file": "src/main.rs",
+        "line": 180,
+        "text": "\"--admin\" => is_admin = true,"
+      },
+      {
+        "file": "src/monitor_alerts.rs",
+        "line": 278,
+        "text": "/// 管理員收件人：messenger 設定的 admin_user_id + 資料庫中 is_admin 帳號的 Discord ID。"
+      },
+      {
+        "file": "src/monitor_alerts.rs",
+        "line": 279,
+        "text": "/// 同時回傳 is_admin 帳號 ID 清單（供手機推播）。"
+      },
+      {
+        "file": "src/monitor_watchdog.rs",
+        "line": 159,
+        "text": "/// 通知管理員（Discord admin DM + is_admin 帳號 + 手機推播）。"
+      }
+    ]
+  }
+}

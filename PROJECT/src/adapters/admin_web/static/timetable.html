@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant" data-fetch-dedupe="1">
+<head>
+<!-- SUBPAGE_FETCH_SHARED_V1：子頁唯一的 window.fetch 包裝（cookie 認證、剝 token、401→refresh 重試）；取代原 SUBPAGE_TOKEN_BOOT_V1 內聯區塊 -->
+<script src="/admin/static/subpage-fetch.js"></script>
+
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="cache-control" content="no-store">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>課表｜Tronclass Dashboard</title>
+
+<!-- HIDE_ADMIN_TOKEN_FROM_URL_V1_START -->
+<!-- HIDE_ADMIN_TOKEN_FROM_URL_V1_END -->
+
+<!-- CONSOLIDATED_ADMIN_AUTH_V1_HEAD_START -->
+<!-- CONSOLIDATED_ADMIN_AUTH_V1_HEAD_END -->
+
+  <!-- optimizeV47TTAuth 已併入 subpage-fetch.js（401 → refresh 失敗才導回登入頁） -->
+
+<!-- TT_FULL_WIDTH_HEADER_V1_START -->
+<!-- TT_FULL_WIDTH_HEADER_V1_END -->
+<link rel="stylesheet" href="/admin/static/workspace/pages/timetable.css">
+</head>
+<body data-tc6-page="timetable">
+<header><div class="top"><div class="brand"><div class="logo">T</div><div><div class="brand-title">Tronclass<br>課表管理</div><div id="brandSub" class="brand-sub">載入中</div></div></div><div class="top-actions"><a id="backDashboard" class="button primary" href="/admin">回控制台</a><a id="meLink" class="button" href="/admin/me">我的頁面</a></div></div></header>
+<main class="page" data-workspace-content><section id="panel" class="panel"><div class="head"><div class="title"><div id="weekBanner"><span id="nextLabel"></span><strong id="weekHeadline">本週課表</strong><span id="weekCaption"></span><svg class="campus" aria-hidden="true" viewBox="0 0 180 100" fill="none">
+<circle cx="123" cy="37" r="25" fill="#ffba74"/>
+<path fill="#5369af" d="M0 95Q42 37 90 61T180 43V100H0"/>
+<path fill="#86a3e3" d="M63 99V54L93 40V99M101 100V24L112 15L123 24V100M125 100V61L174 49V100"/>
+<path fill="#344780" d="M93 40L102 49V100H93M114 24H123V100H114M162 52L174 49V99H162"/>
+<path stroke="#253767" stroke-width="6" stroke-dasharray="3 5" d="M69 63H93M69 75H93M130 69H162M130 80H162M108 44V88"/>
+<circle cx="111" cy="32" r="5" fill="#fff0d2"/><path stroke="#273360" d="M111 29V32L114 33"/>
+<path fill="#233461" d="M0 100Q23 79 44 86Q51 59 65 85Q100 77 129 94Q155 88 180 67V100"/>
+<path stroke="#c3d3ff" stroke-linecap="round" d="M45 32l5 2 4-4M58 22l4 2 3-3"/>
+</svg></div><h1 id="pageTitle">課表</h1><div id="pageSub" class="small">查看課表，按「編輯課表」後可手動輸入；也可匯入 CSV 或套用模板。</div></div><div class="actions"><select id="agendaDay" aria-label="切換星期"></select><select aria-label="課表帳號" id="accountSelect"></select><button id="weekMore" type="button" aria-expanded="false" aria-label="課表工具" aria-haspopup="dialog" aria-controls="scheduleSheet">•••</button><button id="reloadBtn" type="button">重新讀取</button><button id="wallpaperBtn" type="button">匯出桌布</button><button id="editBtn" class="primary" type="button">編輯課表</button></div></div><div id="ttSyncBar" class="sync-bar" hidden><div class="sync-row"><div class="sync-info"><div class="sync-title">課表自動同步<span id="ttSyncBadge" class="sync-badge">未啟用</span></div><div id="ttSyncDetail" class="sync-detail">從學校校務系統自動抓取課表，每天更新一次。</div></div><div class="sync-actions"><label class="sync-toggle"><input id="ttSyncEnabled" type="checkbox"><span>自動同步</span></label><button id="ttSyncNowBtn" type="button">立即同步</button></div></div></div><dialog id="scheduleSheet" aria-labelledby="scheduleSheetTitle">
+<div class="sheetTop"><strong id="scheduleSheetTitle">課表工具</strong><button type="button" id="sheetDone" autofocus>完成</button></div>
+<div id="scheduleCommands"></div>
+<details id="syncOptions"><summary>自動同步設定</summary></details>
+</dialog><div id="viewer" class="viewer"></div><div id="editor" class="editor"><button id="fileTools" type="button" aria-expanded="false">課表工具 · 模板與 CSV ▾</button><div class="template-bar"><select id="templateSelect"><option value="">模板課表</option></select><button id="applyTemplateBtn" type="button">套用模板</button><button id="saveTemplateBtn" type="button">另存模板</button><button id="deleteTemplateBtn" type="button">刪除模板</button><button id="importCsvBtn" type="button">匯入 CSV</button><button id="downloadCsvBtn" type="button">下載 CSV 範本</button></div><div class="edit-actions"><button id="addRowBtn" type="button">新增一堂課</button><button id="saveBtn" class="primary" type="button">儲存課表</button><button id="reloadEditBtn" type="button">重新讀取</button><button id="backViewBtn" type="button">返回查看</button></div><div id="rows"></div></div><div id="msg" class="msg"></div><input id="csvFile" type="file" accept=".csv,text/csv" class="hidden-init"></section></div><div id="timetableToast" class="toast"></div>
+
+<!-- CONSOLIDATED_ADMIN_AUTH_V1_BODY_START -->
+<!-- CONSOLIDATED_ADMIN_AUTH_V1_BODY_END -->
+
+<!-- TIMETABLE_COURSE_ROLLCALL_HISTORY_LINK_V1_START -->
+<!-- TIMETABLE_COURSE_ROLLCALL_HISTORY_LINK_V1_END -->
+
+<!-- mobile navigation bar matching dashboard style -->
+</main>
+<script defer src="/admin/static/workspace/pages/timetable.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hant" class="tron-auth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://dashboard.jasoncloudserver.me/admin/settings">
+<title>設定｜Tronclass Dashboard</title>
+<meta name="description" content="Tronclass 設定：外觀、學期判定、點名節奏、通知與帳號安全。">
+<link rel="stylesheet" href="/admin/static/mobile-navigation.css">
+<link rel="stylesheet" href="/admin/static/workspace/pages/settings.css">
+</head>
+<body data-tc6-page="settings" data-section="settings">
+<header class="top">
+  <div class="brand"><div class="logo">T</div><div><b>Tronclass</b><div class="meta">設定</div></div></div>
+  <a class="back" href="/admin#overview" aria-label="回總覽">回總覽</a>
+</header>
+
+<div class="intro">
+  <h1>設定</h1>
+  <p class="theme-summary">目前使用<span class="theme-light">淺色</span><span class="theme-dark">深色</span>外觀</p>
+  <svg class="campus" aria-hidden="true" viewBox="0 0 180 100" fill="none">
+<circle cx="123" cy="37" r="25" fill="#ffba74"/>
+<path fill="#5369af" d="M0 95Q42 37 90 61T180 43V100H0"/>
+<path fill="#86a3e3" d="M63 99V54L93 40V99M101 100V24L112 15L123 24V100M125 100V61L174 49V100"/>
+<path fill="#344780" d="M93 40L102 49V100H93M114 24H123V100H114M162 52L174 49V99H162"/>
+<path stroke="#253767" stroke-width="6" stroke-dasharray="3 5" d="M69 63H93M69 75H93M130 69H162M130 80H162M108 44V88"/>
+<circle cx="111" cy="32" r="5" fill="#fff0d2"/><path stroke="#273360" d="M111 29V32L114 33"/>
+<path fill="#233461" d="M0 100Q23 79 44 86Q51 59 65 85Q100 77 129 94Q155 88 180 67V100"/>
+<path stroke="#c3d3ff" stroke-linecap="round" d="M45 32l5 2 4-4M58 22l4 2 3-3"/>
+</svg>
+</div>
+
+<main id="appSettingsRoot" data-workspace-content>
+
+  <section class="device-settings" id="grp-ui" aria-labelledby="deviceSettingsTitle">
+    <header class="device-heading">
+      <h2 id="deviceSettingsTitle">這台裝置</h2>
+      <a href="/admin/dashboard?appearance=1">主題與色彩 <span aria-hidden="true">›</span></a>
+    </header>
+    <div class="device-row">
+      <span id="fontSizeLabel">字體大小</span>
+      <div class="seg" role="group" aria-labelledby="fontSizeLabel">
+        <button data-set-fontscale="std" type="button">標準</button>
+        <button data-set-fontscale="lg" type="button">大</button>
+        <button data-set-fontscale="xl" type="button">特大</button>
+      </div>
+    </div>
+    <label class="device-row" for="motionToggle">
+      <span>減少動畫</span>
+      <span class="switch-wrap">
+        <input id="motionToggle" type="checkbox" role="switch">
+        <span class="slider"></span>
+      </span>
+    </label>
+    <button id="resetBtn" class="ghost device-reset" type="button">回復外觀預設值</button>
+  </section>
+
+  <section class="settings-categories" aria-labelledby="settingsCategoriesTitle">
+  <h2 id="settingsCategoriesTitle">功能與帳號</h2>
+  <!-- 學校與課程（僅管理員） -->
+  <details class="group" id="grp-school">
+    <summary class="settings-summary"><span><strong>學校與課程</strong></span></summary>
+    <div class="cards">
+      <section class="card" id="semesterCard" hidden>
+        <div class="card-head"><h3>學期判定</h3><p>手動指定學期，或恢復依日期自動判定。</p></div>
+        <div class="card-body">
+          <div class="presets" id="semesterPresets"><span class="presets-title">快速選擇（點一下填入，國曆年自動換算民國學年）</span></div>
+          <div class="row">
+            <span class="row-text"><b>目前生效</b></span>
+            <span class="row-value" id="semesterStatus">讀取中…</span>
+          </div>
+          <div class="row">
+            <span class="row-text"><b>學期覆蓋</b><small>例：1151、115-2、115上、2026 Fall</small></span>
+            <input id="semesterInput" class="input" type="text" inputmode="text" placeholder="例：1151">
+          </div>
+        </div>
+        <div class="card-foot">
+          <button id="semesterAuto" class="ghost" type="button">恢復自動</button>
+          <button id="semesterApply" class="tbtn" type="button">套用</button>
+        </div>
+        <div id="semesterMsg" class="tmsg"></div>
+        <details class="more"><summary>說明</summary><p>變更立即生效並永久保存，重啟後仍沿用。「恢復自動」會退回 config.toml 的設定（若有），否則依日期自動推算。</p></details>
+      </section>
+
+    </div>
+  </details>
+
+  <!-- 點名（僅管理員） -->
+  <details class="group" id="grp-roll">
+    <summary class="settings-summary"><span><strong>點名</strong></span></summary>
+    <div class="cards">
+      <section class="card wide" id="groupSubmitCard" hidden>
+        <div class="card-head"><h3>多帳號點名送出節奏</h3><p>多個帳號同時點名時，錯開送出時間，避免同時送出。</p></div>
+        <div class="card-body">
+          <div class="row">
+            <span class="row-text"><b>目前生效</b></span>
+            <span class="row-value" id="gsStatus">讀取中…</span>
+          </div>
+          <div class="tune">
+            <div class="tune-head">點名方式</div>
+            <div class="tune-head">基準間隔（毫秒）</div>
+            <div class="tune-head">隨機上限（毫秒）</div>
+
+            <div class="tune-mode">數字點名</div>
+            <div class="tune-cell" data-label="基準間隔（毫秒）"><input id="gsBaseInput" class="input" type="number" min="0" max="10000" step="50" placeholder="600" aria-label="數字點名基準間隔（毫秒）"></div>
+            <div class="tune-cell" data-label="隨機上限（毫秒）"><input id="gsJitterInput" class="input" type="number" min="0" max="5000" step="100" placeholder="2000" aria-label="數字點名隨機上限（毫秒）"></div>
+
+            <div class="tune-mode">QR Code</div>
+            <div class="tune-cell" data-label="基準間隔（毫秒）"><input id="gsQrBaseInput" class="input" type="number" min="0" max="10000" step="50" placeholder="600" aria-label="QR Code 基準間隔（毫秒）"></div>
+            <div class="tune-cell" data-label="隨機上限（毫秒）"><input id="gsQrJitterInput" class="input" type="number" min="0" max="5000" step="100" placeholder="600" aria-label="QR Code 隨機上限（毫秒）"></div>
+
+            <div class="tune-mode">雷達點名</div>
+            <div class="tune-cell" data-label="基準間隔（毫秒）"><input id="gsRadarBaseInput" class="input" type="number" min="0" max="10000" step="50" placeholder="600" aria-label="雷達點名基準間隔（毫秒）"></div>
+            <div class="tune-cell" data-label="隨機上限（毫秒）"><input id="gsRadarJitterInput" class="input" type="number" min="0" max="5000" step="100" placeholder="2000" aria-label="雷達點名隨機上限（毫秒）"></div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <button id="gsReset" class="ghost" type="button">恢復預設</button>
+          <button id="gsApply" class="tbtn" type="button">套用</button>
+        </div>
+        <div id="gsMsg" class="tmsg"></div>
+        <details class="more"><summary>說明</summary><p>第一位立即送出，之後每位間隔「基準 + 隨機（0 到上限）」毫秒。順序不會亂，回應慢的帳號也不會卡住後面的人。基準填 0 表示不等待（多帳號會同時送出，僅建議單一帳號）。QR Code 送出前會自動改用最新的 QR 內容。雷達的等待最多 30 秒。設定保存在 config/runtime_settings.json。</p></details>
+      </section>
+    </div>
+  </details>
+
+  <!-- 通知 -->
+  <details class="group" id="grp-notify">
+    <summary class="settings-summary"><span><strong>通知</strong></span></summary>
+    <div class="cards">
+      <section class="card" id="digestCard" hidden>
+        <div class="card-head"><h3>晨間摘要</h3><p>每天定時推送 48 小時內的截止作業與最新公告。</p></div>
+        <div class="card-body">
+          <div class="row">
+            <span class="row-text"><b>啟用</b><small>關閉後不發送</small></span>
+            <input id="digestEnabled" class="chk" type="checkbox" checked aria-label="啟用晨間摘要">
+          </div>
+          <div class="row">
+            <span class="row-text"><b>通知時間</b><small>伺服器本地時間。週六、週日不發送</small></span>
+            <input id="digestTime" class="input" type="time" value="08:00">
+          </div>
+        </div>
+        <div class="card-foot"><button id="digestSave" class="tbtn" type="button">儲存</button></div>
+        <div id="digestMsg" class="tmsg"></div>
+        <details class="more"><summary>說明</summary><p>各帳號可在「通知設定」頁個別關閉。資料取自背景快取，不會對學校發出額外請求。</p></details>
+      </section>
+
+      <section class="card wide">
+        <div class="card-head"><h3>測試通知</h3><p>確認各管道是否能正常送達。</p></div>
+        <div class="card-body">
+          <div class="row">
+            <span class="row-text"><b>Discord / LINE</b><small>以測試作業走真實通知路徑（含偏好檢查）</small></span>
+            <button id="testDiscordBtn" class="tbtn" type="button">發送測試</button>
+          </div>
+          <div class="row">
+            <span class="row-text"><b>iPhone 背景推播</b><small>10 秒後送出。按下後請把 App 從多工畫面滑掉</small></span>
+            <button id="testPushBtn" class="tbtn" type="button">發送測試</button>
+          </div>
+          <div class="row">
+            <span class="row-text"><b>課程公告推播</b><small>確認有新公告時，手機能收到通知並開啟公告頁</small></span>
+            <button id="testBulletinBtn" class="tbtn" type="button">發送測試</button>
+          </div>
+          <div class="row" id="testDigestRow">
+            <span class="row-text"><b>晨間摘要推送</b><small>立即推送真實摘要到此帳號已訂閱的裝置，不受週末與開關限制</small></span>
+            <button id="testDigestBtn" class="tbtn" type="button">發送測試</button>
+          </div>
+          <div class="row">
+            <span class="row-text"><b>點名提示音</b><small>以此裝置目前的音效與音量播放</small></span>
+            <button id="testSoundBtn" class="tbtn" type="button">播放音效</button>
+          </div>
+        </div>
+        <div id="testNotifyMsg" class="tmsg"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>通知頁面</h3><p>設定各管道的通知渠道與推播狀態。</p></div>
+        <div class="card-body links">
+          <a href="/admin/notifications">通知渠道設定</a>
+          <a href="/admin/push-status">手機推播狀態</a>
+        </div>
+      </section>
+    </div>
+  </details>
+
+  <!-- 帳號與安全 -->
+  <details class="group" id="grp-security">
+    <summary class="settings-summary"><span><strong>帳號與安全</strong></span></summary>
+    <div class="cards">
+      <section class="card" id="penTestCard" hidden>
+        <div class="card-head"><h3>滲透測試白名單</h3><p>白名單內的來源不會被防禦性封鎖擋下，但仍需要正確的帳號密碼，不會取得額外權限。</p></div>
+        <div class="card-body">
+          <div class="row"><span class="row-text"><b>建置模式</b></span><span class="row-value" id="penTestMode">讀取中…</span></div>
+          <div class="row"><span class="row-text"><b>目前生效</b></span><span class="row-value" id="penTestStatus">讀取中…</span></div>
+          <div class="row">
+            <span class="row-text"><b>白名單</b><small>一行一筆，IP 或 CIDR，也可用 cloudflare。最多 32 筆，格式不合法的會被丟棄。</small></span>
+          </div>
+          <textarea id="penTestInput" class="input" rows="4" placeholder="203.0.113.7&#10;198.51.100.0/24"></textarea>
+        </div>
+        <div class="card-foot">
+          <button id="penTestClear" class="ghost" type="button">清空</button>
+          <button id="penTestApply" class="tbtn" type="button">套用</button>
+        </div>
+        <div id="penTestMsg" class="tmsg"></div>
+        <details class="more"><summary>說明</summary><p>列出的來源不會被機房 IP、WAF、IP 黑名單、境外限制、登入節流與帳號鎖定擋下，用途是讓掃描器不會把自己鎖在門外。</p></details>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>帳號與登入</h3><p>管理面板密碼、通行密鑰與登入中的裝置。</p></div>
+        <div class="card-body links">
+          <a href="/admin/password">變更 Dashboard 密碼</a>
+          <a href="/admin/passkey">通行密鑰（Passkey）</a>
+          <a href="/admin/devices">登入裝置管理</a>
+        </div>
+      </section>
+    </div>
+  </details>
+
+  <!-- 搜尋引擎（僅管理員） -->
+  <details class="group" id="grp-seo">
+    <summary class="settings-summary"><span><strong>搜尋引擎</strong></span></summary>
+    <div class="cards">
+      <section class="card" id="seoCard" hidden>
+        <div class="card-head"><h3>Bing 收錄（IndexNow）</h3><p>按下後會把首頁網址提交給 Bing。同一網址一天最多自動送出一次，手動提交不受限制。</p></div>
+        <div class="card-body">
+          <div class="row"><span class="row-text"><b>要提交的網址</b></span><span class="row-value" id="seoLanding">讀取中…</span></div>
+          <div class="row"><span class="row-text"><b>Bing 站台驗證</b></span><span class="row-value" id="seoBing">讀取中…</span></div>
+          <div class="row"><span class="row-text"><b>Google 站台驗證</b></span><span class="row-value" id="seoGoogle">讀取中…</span></div>
+          <div class="row"><span class="row-text"><b>IndexNow 金鑰</b></span><span class="row-value" id="seoKey">讀取中…</span></div>
+          <div class="row"><span class="row-text"><b>最近一次提交</b></span><span class="row-value" id="seoLast">讀取中…</span></div>
+        </div>
+        <div class="card-foot">
+          <button id="seoWmt" class="ghost" type="button">開啟 Bing Webmaster Tools</button>
+          <button id="seoSubmit" class="tbtn" type="button">立即提交給 Bing</button>
+        </div>
+        <div id="seoMsg" class="tmsg"></div>
+        <details class="more"><summary>如何驗證站台</summary><p>要查看收錄狀況或提交 sitemap，請到 Bing Webmaster Tools 驗證站台，並把它給的字串設為部署環境變數 BING_SITE_VERIFICATION。重新編譯並重啟後，這裡會顯示「已設定」。</p></details>
+      </section>
+    </div>
+  </details>
+
+  <!-- 其他 -->
+  <details class="group" id="grp-misc">
+    <summary class="settings-summary"><span><strong>其他</strong></span></summary>
+    <div class="cards">
+      <section class="card">
+        <div class="card-head"><h3>更多頁面</h3></div>
+        <div class="card-body links">
+          <a href="/admin/rest-days">休息日與寒暑假</a>
+          <a href="/admin/update-times">資料更新時間</a>
+        </div>
+      </section>
+    </div>
+  </details>
+
+  </section>
+</div>
+<script src="/admin/static/app-settings.js"></script>
+
+<script defer src="/admin/static/workspace/pages/settings.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+
+</body>
+</html>

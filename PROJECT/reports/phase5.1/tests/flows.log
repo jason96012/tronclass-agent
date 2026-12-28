@@ -1,0 +1,82 @@
+PASS       [A] A1 公開首頁 `/` 可瀏覽且有內容 status=200 title=jasonserver｜Tronclass 作業 文字=2756
+PASS       [A] A2 首頁有「管理入口」連結（訪客可找到登入位置） ['/', '#features', '/admin', '/admin', '#how', '/admin']
+PASS       [A] A3 首頁零 pageerror []
+PASS       [A] A4 未知路徑回 404 且有可讀內容（不是白畫面） status=404 文字=195
+BLOCKED    [A] A5 未登入直開管理頁會被伺服器擋下並導回入口 fixture 一律注入 auth-ok（dest=/admin/files）；伺服器端守門需真實後端
+PASS       [A] A6 訪客流程零 pageerror（401 情境） []
+PASS       [B] B1 登出鈕存在且按下會發出登出請求（/admin/logout 或 tronAuth.logout） click=clicked 請求=1
+PASS       [B] B2 session 過期後的操作會被擋下（導回入口或顯示未登入） {"path": "/admin", "hash": "#accounts", "login": true, "pending": false}
+BLOCKED    [B] B3 非管理員權限矩陣（一般使用者／未授權帳號） fixture 一律注入 data-admin=1 與 auth-ok，無法模擬低權限帳號；需真實後端 session
+BLOCKED    [B] B4 登入表單（帳密驗證、記住帳號、錯誤訊息） fixture 直接回已登入的 dashboard，沒有 /admin 的登入處理器
+BLOCKED    [B] B5 OIDC／Passkey 真實認證流程 需要真實後端與 WebAuthn 環境
+PASS       [C] C1 課表：匯出桌布會產生可下載檔案 檔名=課表桌布-[FIXTURE] 示範帳號 A.png
+PASS       [C] C2 課表：零 pageerror []
+PASS       [C] C3 作業：搜尋會即時過濾清單 2 → 1
+PASS       [C] C4 學分：課程表格有資料、進度條寬度合法、無 NaN {"rows": 4, "bars": [0], "nan": false}
+PASS       [C] C5 公告：清單有渲染、零 pageerror 項目=1 errors=[]
+PASS       [C] C6 檔案：清單有檔案列，搜尋後仍有結果 4 → 1
+PASS       [C] C7 檔案：管理分享連結會導到分享管理並渲染資料 click=clicked dest={"path": "/admin/shares", "cards": 4, "text": 385}
+PASS       [C] C8 雷達座標：送出會真的打 API（不是假成功） POST=1 toast=''
+PASS       [C] C9 雷達座標：非法值（緯度 999）會被擋下，不得假成功 toast=''
+PASS       [C] C10 AI：送出訊息會打 /ai/opencode/chat 請求=6
+PASS       [C] C11 AI：操作過程零 pageerror []
+PASS       [D] D·shares 分享管理：頁面有渲染管理資料且零錯誤 {"items": 4, "text": 385, "err": false}
+PASS       [D] D·blacklist 黑名單：頁面有渲染管理資料且零錯誤 {"items": 6, "text": 956, "err": false}
+PASS       [D] D·suspensions 停權管理：頁面有渲染管理資料且零錯誤 {"items": 3, "text": 316, "err": false}
+PASS       [D] D·detection-schedule 點名排程：頁面有渲染管理資料且零錯誤 {"items": 3, "text": 417, "err": false}
+PASS       [D] D·notifications 通知：頁面有渲染管理資料且零錯誤 {"items": 6, "text": 1748, "err": false}
+PASS       [D] D·devices 裝置：頁面有渲染管理資料且零錯誤 {"items": 1, "text": 585, "err": false}
+PASS       [D] D·rest-days 休息日：頁面有渲染管理資料且零錯誤 {"items": 5, "text": 1696, "err": false}
+PASS       [D] D·update-times 更新時間：頁面有渲染管理資料且零錯誤 {"items": 2, "text": 698, "err": false}
+PASS       [D] D·logs 日誌：頁面有渲染管理資料且零錯誤 {"items": 1, "text": 258, "err": false}
+PASS       [D] D·activity 活動紀錄：頁面有渲染管理資料且零錯誤 {"items": 4, "text": 308, "err": false}
+PASS       [D] D·push-status 推送狀態：頁面有渲染管理資料且零錯誤 {"items": 4, "text": 440, "err": false}
+PASS       [D] D·settings 設定：頁面有渲染管理資料且零錯誤 {"items": 10, "text": 244, "err": false}
+PASS       [D] D·passkey Passkey：頁面有渲染管理資料且零錯誤 {"items": 1, "text": 115, "err": false}
+PASS       [D] D·password 密碼：頁面有渲染管理資料且零錯誤 {"items": 1, "text": 107, "err": false}
+PASS       [E] E1 homework：空資料時顯示空狀態且不報錯 {"cards": 0, "text": "作業管理\nT\nTronclass\n作業截止時間\n即時倒數與未繳提醒\n返回\n搜尋頁面\n作業追蹤已啟用\n", "emptyState": true}
+PASS       [E] E2 homework：大量資料可渲染、無水平溢出、零 pageerror {"cards": 17, "scrollH": 2610, "overflow": 0}
+PASS       [E] E1 timetable：空資料時顯示空狀態且不報錯 {"cards": 0, "text": "T\nTronclass\n課表管理\n載入中\n回控制台\n搜尋頁面\n課表\n查看課表，按「編輯課表」後可手動", "emptyState": true}
+PASS       [E] E2 timetable：大量資料可渲染、無水平溢出、零 pageerror {"cards": 18, "scrollH": 1261, "overflow": 0}
+PASS       [E] E3 homework：超長字串／null／缺欄位不會破版或顯示 NaN {"cards": 0, "overflow": 0, "nan": false}
+PASS       [F] F1 homework：連點重新整理 5 次不產生請求風暴、零錯誤 請求=5 errors=[]
+PASS       [F] F2 dashboard：連點分頁 12 次後 hash 與可見檢視一致、零 pageerror {"hash": "#rollcall", "active": ["view-rollcall"], "header": 1} errors=[]
+PASS       [F] F2b dashboard：直接改 hash（深連結／上一頁）會切換檢視 {"hash": "#maintenance", "active": ["view-maintenance"]}
+PASS       [F] F3 請求進行中重新整理：重新載入後頁面正常、無殘留錯誤訊息 {"text": 267, "err": false}
+PASS       [F] F4 離線時按重新整理會顯示錯誤（不是假成功） toast='' 錯誤字樣=True 假成功=False
+PASS       [F] F5 恢復連線後重新整理可回復正常資料 卡片=2
+PASS       [F] F6 後端 500 時錯誤會浮現給使用者（不是靜默失敗） toast=''
+PASS       [F] F7 後端恢復後重新整理可回到正常狀態 卡片=2
+PASS       [F] F8 API 逾時期間 UI 仍可操作（不凍結、不白畫面） {"clickable": true, "textLen": 351}
+PASS       [G] G1 手機返回鍵：從作業頁返回可回到總覽且底部導覽仍在 {"path": "/admin", "hash": "#overview", "navVisible": true, "cards": 0}
+PASS       [G] G2 手機輸入：虛擬鍵盤輸入後值正確、畫面不溢出 {"value": "手機輸入測試", "overflow": 0}
+PASS       [G] G2b 作業（手機）：桌機搜尋框收合、行動版篩選鈕可用（UI 未壞） {"exists": true, "w": 0, "filters": 10}
+PASS       [G] G3 手機下載：⋯ 工作表 → 下載會產生檔案 報告.docx
+PASS       [G] G4 手機上傳：選檔後會真的送出請求 請求=1
+PASS       [G] G5 檔案預覽端點可用（回 200 且非 HTML 錯誤頁） {"status": 200, "ctype": "text/plain; charset=utf-8"}
+PASS       [G] G6 跨頁狀態：往返後仍停在原本的檢視（#accounts） {"hash": "#accounts", "path": "/admin"}
+PASS       [H] H1 files：18 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 ai：14 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 detection-schedule：3 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 logs：3 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 radar：13 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 radar-input：8 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 timetable：9 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 homework：12 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 bulletins：11 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 credits：2 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 devices：4 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 blacklist：8 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 suspensions：4 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 shares：8 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 rest-days：34 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 notifications：24 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 activity：5 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 settings：6 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 update-times：2 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 push-status：5 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H2 進出作業頁 5 次：未綁 signal 的全域監聽器不成長（洩漏檢查） 無 signal 全域 listener 0 → 0（+0）；全域新增 {'win:popstate [signal]': 5, 'doc:keydown [signal]': 5, 'doc:visibilitychange [signal]': 5}；signal 版由 AbortController 移除，不計入洩漏
+PASS       [H] H3 進出作業頁 5 次：淨存活計時器不成長（洩漏檢查） 執行中 setInterval 15 → 10（+-5）
+PASS       [H] H4 全站 21 頁載入期間零 console error {}
+
+總計：BLOCKED 4｜PASS 76

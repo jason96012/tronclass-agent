@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>休息日與寒暑假｜Tronclass</title>
+<!-- REST_DAY_PAGE_V1：顯示 REST_DAY_NO_POLL_V1 / SEMESTER_BREAK_V1 的實際生效內容 -->
+<link rel="stylesheet" href="/admin/static/workspace/pages/rest-days.css">
+</head>
+<body>
+<div class="shell" data-tc6-page="rest-days">
+  <header class="top"><div class="brand"><div class="logo">D</div><div><b>Tronclass</b><div class="meta">Rest Days &amp; Semester Breaks</div></div></div><a id="backDashboard" href="/admin#overview" aria-label="返回 Dashboard 總覽">返回 Dashboard</a></header>
+
+  <div data-workspace-content>
+<section class="hero">
+    <div>
+      <div class="eyebrow">REST DAY / SEMESTER BREAK</div>
+      <h1>休息日與寒暑假</h1>
+      <p>週六、週日、臺灣國定假日與寒暑假整天不做自動輪詢，也不會送出上課前提醒，開學日自動恢復偵測；手動「立即檢查」與重新登入不受影響。本頁資料和監控主迴圈、晨間摘要、上課提醒共用同一套判定。</p>
+    </div>
+    <div class="today">
+      <div class="k">今天 <span id="todayDate">-</span></div>
+      <div class="v"><span id="todayState" class="state"><i class="dot"></i><span>讀取中…</span></span></div>
+      <div id="todaySub" class="sub">正在讀取伺服器行事曆…</div>
+    </div>
+  </section>
+
+  <!-- REST_DAY_CAL_FIRST_V1：月曆置頂；手機版只顯示月曆 -->
+    <section class="card calendar-card" id="calendarCard">
+      <div class="cal-head">
+        <div class="pager"><button id="prevMonth" class="button" type="button" aria-label="上一個月">‹ 上月</button><div id="pagerLabel" class="label">-</div><button id="nextMonth" class="button" type="button" aria-label="下一個月">下月 ›</button></div>
+        <div class="legend">
+          <span><i class="sw-weekend"></i>週末</span>
+          <span><i class="sw-holiday"></i>國定假日</span>
+          <span><i class="sw-break"></i>寒暑假</span>
+          <span><i class="sw-extra"></i>自訂假日</span>
+          <span><i class="sw-closed"></i>停課期間</span>
+          <span><i class="sw-work-outline"></i>強制上課</span>
+        </div>
+      </div>
+      <div id="months" class="months"></div>
+      <!-- REST_DAY_RANGE_V1：範圍模式列（管理員才顯示） -->
+      <div id="rangeBar" class="range-bar">
+        <button id="rangeToggle" class="button" type="button" aria-pressed="false">選取範圍</button>
+        <span id="rangeText" class="rng">關閉：點一天就編輯那一天</span>
+        <button id="rangeReset" class="button" type="button" hidden>清除選取</button>
+      </div>
+      <div id="editHint" class="hint edit-hint"></div>
+      <div id="message" class="message"></div>
+      <div id="serverTime" class="meta mt8"></div>
+    </section>
+
+  <div class="grid info-grid" id="infoGrid">
+    <section class="card">
+      <h2>判定規則</h2>
+      <p class="lead">每個帳號的監控迴圈在每一輪等待前都會用「今天的日期」跑一次下面的順序，命中就整天不自動輪詢；休息日期間最多每 30 分鐘重新檢查一次，因此 <code>config/holidays.json</code> 改完不用重啟。</p>
+      <div class="steps" id="ruleSteps"></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar"><h2>寒暑假／停課區間</h2><span class="tag break">開學日自動恢復</span></div>
+      <p class="lead">內建區間依淡江大學 115 學年度行事曆（1150410 第 208 次行政會議通過）。「恢復偵測」= 區間結束後第一個上課日（已跳過週末與國定假日）。</p>
+      <div id="breakList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar"><h2>內建國定假日</h2><span id="holidayCount" class="tag soft">-</span></div>
+      <p class="lead">依行政院人事行政總處《政府行政機關辦公日曆表》，含補假日與連假中的週間日。已過去的日期會淡化顯示。</p>
+      <div id="holidayCols" class="holiday-cols"></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar"><h2>自訂覆寫 config/holidays.json</h2><span id="overrideState" class="tag soft">-</span></div>
+      <p class="lead">可直接在上方月曆點日期新增／移除（管理員）。手動編輯時：校慶、颱風假放 <b>extra</b>；補課日放 <b>workdays</b>（優先權最高，寒暑假期間也能強制輪詢）；額外停課區間放 <b>breaks</b>；其他學校帳號可用 <b>disable_builtin_breaks</b> 關掉內建寒暑假。</p>
+      <div class="kv">
+        <div class="k">extra（額外放假）</div><div id="ovExtra" class="chips"></div>
+        <div class="k">workdays（強制上課）</div><div id="ovWorkdays" class="chips"></div>
+        <div class="k">disable_builtin_breaks</div><div id="ovDisable">-</div>
+        <div class="k">重讀間隔</div><div id="ovReload">-</div>
+      </div>
+      <pre class="code" id="ovSample"></pre>
+    </section>
+
+  </div>
+<!-- REST_DAY_EDIT_V1：點日期後的操作面板（電腦置中、手機底部） -->
+<div id="daySheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h3 id="sheetTitle">-</h3>
+    <div id="sheetMeta" class="meta">-</div>
+    <div class="now"><span class="k">目前：</span><span id="sheetNow" class="tag soft">-</span></div>
+    <div class="opts">
+      <button id="optRest" class="opt" type="button"><i class="sw-extra"></i><span><b>設為不用上課</b><small>當天不自動輪詢（校慶、颱風假、停課）</small></span></button>
+      <button id="optWork" class="opt" type="button"><i class="sw-work"></i><span><b>設為強制上課</b><small>就算是週末／假日／寒暑假也照常輪詢（補課）</small></span></button>
+      <button id="optClear" class="opt" type="button"><i class="sw-weekend"></i><span><b>清除自訂</b><small>回到內建判定（週末、國定假日、寒暑假）</small></span></button>
+    </div>
+    <div id="sheetMsg" class="msg"></div>
+    <div class="foot"><button id="sheetClose" class="button" type="button">關閉</button></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+
+<script defer src="/admin/static/workspace/pages/rest-days.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body></html>

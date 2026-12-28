@@ -1,0 +1,24 @@
+--- list_probe 
+P1 base       {'net': 124, 'iv': 15, 'types': {'win:storage [NO-SIGNAL]': 2, 'doc:DOMContentLoaded [NO-SIGNAL]': 9, 'doc:visibilitychange [NO-SIGNAL]': 7, 'win:error [NO-SIGNAL]': 1, 'doc:click [NO-SIGNAL]': 12, 'doc:keydown [NO-SIGNAL]': 4, 'doc:touchend [NO-SIGNAL]': 1, 'win:hashchange [NO-SIGNAL]': 8, 'win:tronclass:auth-state [NO-SIGNAL]': 1, 'win:resize [NO-SIGNAL]': 3, 'win:pageshow [NO-SIGNAL]': 2, 'win:tronclass:maintenance:refresh [NO-SIGNAL]': 1, 'win:tronclass:maintenance:check [NO-SIGNAL]': 1, 'win:tronclass:maintenance:copy [NO-SIGNAL]': 1, 'win:tronclass:maintenance:stop [NO-SIGNAL]': 1, 'win:tronclass:accounts:refresh [NO-SIGNAL]': 1, 'win:tronclass:accounts:force [NO-SIGNAL]': 1, 'win:tronclass:accounts:reauth [NO-SIGNAL]': 1, 'doc:tronclass:auth-state [NO-SIGNAL]': 1, 'doc:click [signal]': 1, 'win:popstate [signal]': 1, 'win:hashchange [signal]': 1, 'win:pagehide [NO-SIGNAL]': 2, 'win:tronclass:runtime:clear-status-cache [signal]': 1, 'doc:visibilitychange [signal]': 1, 'doc:change [NO-SIGNAL]': 1, 'win:__playwright_global_listeners_check__ [NO-SIGNAL]': 1, 'win:mousemove [NO-SIGNAL]': 1, 'win:pointerdown [NO-SIGNAL]': 1, 'win:pointerup [NO-SIGNAL]': 1, 'win:touchstart [NO-SIGNAL]': 1, 'win:touchend [NO-SIGNAL]': 1, 'win:touchcancel [NO-SIGNAL]': 1, 'win:mousedown [NO-SIGNAL]': 1, 'win:mouseup [NO-SIGNAL]': 1, 'win:click [NO-SIGNAL]': 1, 'win:auxclick [NO-SIGNAL]': 1, 'win:dblclick [NO-SIGNAL]': 1, 'win:contextmenu [NO-SIGNAL]': 1}}
+P1 cycle1 in  {'net': 141, 'iv': 17, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle1 out {'net': 141, 'iv': 15, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle2 in  {'net': 156, 'iv': 17, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle2 out {'net': 156, 'iv': 14, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle3 in  {'net': 171, 'iv': 16, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle3 out {'net': 171, 'iv': 14, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle4 in  {'net': 186, 'iv': 12, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle4 out {'net': 186, 'iv': 10, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle5 in  {'net': 201, 'iv': 12, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 cycle5 out {'net': 201, 'iv': 10, 'types': {'win:popstate [signal]': 1, 'doc:keydown [signal]': 1, 'doc:visibilitychange [signal]': 1}}
+P1 verdict     全域新增必須全部是 [signal]；[NO-SIGNAL] 會逐輪累積 → 洩漏
+--- ladder_probe 
+P2 before      {'rows': 0, 'vals': []}
+P2 after preset1 {'rows': 3, 'vals': ['24', '6', '1']}
+P2 after preset2 {'rows': 6, 'vals': ['48', '24', '12', '6', '2', '1']}
+--- files_probe 
+P3 download    檔名=timetable_template.csv
+P3 fileChooser multiple=False
+--- bulletins_probe 
+P4 controls    [{'t': '取消', 'id': 'pubCancel', 'cls': 'btn', 'rect': [0, 0]}, {'t': '全部', 'id': 'blAll', 'cls': '', 'rect': [0, 0]}, {'t': '全部', 'id': '', 'cls': 'chip active', 'rect': [50, 30]}]
+--- mobile_probe 
+P5 mobile      {'search': [0, 0], 'filters': 6, 'overflow': 0}

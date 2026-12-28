@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<!-- SUBPAGE_FETCH_SHARED_V1：子頁唯一的 window.fetch 包裝（cookie 認證、剝 token、401→refresh 重試）；取代原 SUBPAGE_TOKEN_BOOT_V1 內聯區塊 -->
+<script src="/admin/static/subpage-fetch.js"></script>
+
+<!-- HIDE_ADMIN_TOKEN_FROM_URL_V1_START -->
+<meta name="referrer" content="no-referrer">
+<!-- HIDE_ADMIN_TOKEN_FROM_URL_V1_END -->
+
+
+<!-- CONSOLIDATED_ADMIN_AUTH_V1_HEAD_START -->
+<!-- CONSOLIDATED_ADMIN_AUTH_V1_HEAD_END -->
+
+
+
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fafc">
+  <title>健康檢查已整合到 Dashboard</title>
+  <!-- HEALTH_REDIRECT_TO_DASHBOARD_MAINTENANCE_V1 -->
+  <link rel="stylesheet" href="/admin/static/workspace/pages/health.css">
+</head>
+<body data-tc6-page="health">
+  <!-- PHASE 4.6：原本 <main class="card"> 卻用 </div> 收尾，標籤不匹配（瀏覽器自動修補後
+       main 被提前關閉，卡片與 DS 表面規則對不上）。改成兩層：main = 內容區
+       （div.shell = data-workspace-content，帶 DS-1.2 環境光暈），main.card = 卡片本體
+       （verify_shell_page E6 以 `main.card` 認這一頁，因此卡片仍必須是 <main>）。 -->
+  <div class="shell" data-workspace-content>
+    <main class="card">
+      <h1>健康檢查已整合到 Dashboard</h1>
+      <p>即將自動前往 Dashboard 的「維護」分頁。</p>
+      <ul class="status">
+        <li><span class="k">服務狀態</span><span class="v"><span class="pill ok">運作中</span></span></li>
+        <li><span class="k">健康檢查 API</span><span class="v"><code>/healthz</code></span></li>
+        <li><span class="k">導向目標</span><span class="v"><code>/admin#maintenance</code></span></li>
+      </ul>
+      <a id="go" href="/admin#maintenance">前往維護分頁</a>
+    </main>
+  </div>
+<!-- GLOBAL_ROLLCALL_ALERT_AUTO_UPDATE_V2_START -->
+<!-- GLOBAL_ROLLCALL_ALERT_AUTO_UPDATE_V2_END -->
+<!-- CONSOLIDATED_ADMIN_AUTH_V1_BODY_START -->
+<!-- CONSOLIDATED_ADMIN_AUTH_V1_BODY_END -->
+<!-- HIDE_ADMIN_TOKEN_FROM_URL_BODY_V1_START -->
+<!-- HIDE_ADMIN_TOKEN_FROM_URL_BODY_V1_END -->
+<!-- PASSKEY_FRIENDLY_ERRORS_V1_START -->
+<!-- PASSKEY_FRIENDLY_ERRORS_V1_END -->
+<script defer src="/admin/static/workspace/pages/health.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>
+
+
+
+
+

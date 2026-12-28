@@ -1,0 +1,256 @@
+{
+ "files": {
+  "page": "files",
+  "root": {
+   "tag": "BODY",
+   "cls": "logged-in auth-ok dash-auth-ok",
+   "bg": "rgb(247, 247, 250)",
+   "img": false
+  },
+  "cont": {
+   "tag": "DIV",
+   "cls": "",
+   "bg": "rgba(0, 0, 0, 0)",
+   "img": false
+  },
+  "card": null,
+  "th": "rgb(241, 245, 249)",
+  "tiny": [
+   "🔍@0px"
+  ],
+  "btn": [
+   36,
+   36
+  ],
+  "inp": [
+   {
+    "h": 36,
+    "k": "select-one",
+    "id": "sortBy"
+   },
+   {
+    "h": 42,
+    "k": "search",
+    "id": "search"
+   }
+  ]
+ },
+ "ai": {
+  "page": "ai",
+  "root": {
+   "tag": "BODY",
+   "cls": "",
+   "bg": "rgb(247, 247, 250)",
+   "img": false
+  },
+  "cont": {
+   "tag": "DIV",
+   "cls": "",
+   "bg": "rgba(0, 0, 0, 0)",
+   "img": false
+  },
+  "card": {
+   "tag": "DIV",
+   "cls": "card",
+   "bg": "rgb(255, 255, 255)",
+   "img": false
+  },
+  "th": null,
+  "tiny": [],
+  "btn": [
+   26,
+   26
+  ],
+  "inp": [
+   {
+    "h": 34,
+    "k": "search",
+    "id": "sessionSearch"
+   },
+   {
+    "h": 36,
+    "k": "textarea",
+    "id": "composerInput"
+   }
+  ]
+ },
+ "radar": {
+  "page": "radar",
+  "root": {
+   "tag": "BODY",
+   "cls": "",
+   "bg": "rgb(247, 247, 250)",
+   "img": false
+  },
+  "cont": {
+   "tag": "DIV",
+   "cls": "wrap",
+   "bg": "rgba(0, 0, 0, 0)",
+   "img": false
+  },
+  "card": {
+   "tag": "SECTION",
+   "cls": "card",
+   "bg": "rgb(255, 255, 255)",
+   "img": false
+  },
+  "th": "rgb(244, 244, 247)",
+  "tiny": [],
+  "btn": [
+   30,
+   30
+  ],
+  "inp": [
+   {
+    "h": 16,
+    "k": "checkbox",
+    "id": "useDeviceChk"
+   },
+   {
+    "h": 32,
+    "k": "number",
+    "id": ""
+   }
+  ]
+ },
+ "radar-input": {
+  "page": null,
+  "root": null,
+  "cont": null,
+  "card": null,
+  "th": null,
+  "tiny": [],
+  "btn": [],
+  "inp": []
+ },
+ "timetable": {
+  "page": "timetable",
+  "root": {
+   "tag": "BODY",
+   "cls": "auth-ok dash-auth-ok logged-in",
+   "bg": "rgb(247, 247, 250)",
+   "img": false
+  },
+  "cont": {
+   "tag": "MAIN",
+   "cls": "page",
+   "bg": "rgba(0, 0, 0, 0)",
+   "img": false
+  },
+  "card": {
+   "tag": "SECTION",
+   "cls": "panel",
+   "bg": "rgb(255, 255, 255)",
+   "img": false
+  },
+  "th": null,
+  "tiny": [],
+  "btn": [
+   38,
+   38
+  ],
+  "inp": [
+   {
+    "h": 38,
+    "k": "select-one",
+    "id": "accountSelect"
+   }
+  ]
+ },
+ "homework": {
+  "page": "homework",
+  "root": {
+   "tag": "DIV",
+   "cls": "shell",
+   "bg": "rgb(245, 247, 251)",
+   "img": false
+  },
+  "cont": {
+   "tag": "DIV",
+   "cls": "",
+   "bg": "rgba(0, 0, 0, 0)",
+   "img": false
+  },
+  "card": null,
+  "th": null,
+  "tiny": [],
+  "btn": [
+   31,
+   31
+  ],
+  "inp": [
+   {
+    "h": 34,
+    "k": "select-one",
+    "id": "semesterScope"
+   },
+   {
+    "h": 34,
+    "k": "select-one",
+    "id": "courseFilter"
+   }
+  ]
+ },
+ "bulletins": {
+  "page": "bulletins",
+  "root": {
+   "tag": "DIV",
+   "cls": "wrap",
+   "bg": "rgb(247, 247, 250)",
+   "img": false
+  },
+  "cont": {
+   "tag": "DIV",
+   "cls": "",
+   "bg": "rgba(0, 0, 0, 0)",
+   "img": false
+  },
+  "card": {
+   "tag": "ARTICLE",
+   "cls": "card",
+   "bg": "rgb(255, 255, 255)",
+   "img": false
+  },
+  "th": null,
+  "tiny": [],
+  "btn": [
+   30,
+   30
+  ],
+  "inp": []
+ },
+ "credits": {
+  "page": "credits",
+  "root": {
+   "tag": "BODY",
+   "cls": "",
+   "bg": "rgb(247, 247, 250)",
+   "img": false
+  },
+  "cont": {
+   "tag": "MAIN",
+   "cls": "",
+   "bg": "rgba(0, 0, 0, 0)",
+   "img": false
+  },
+  "card": {
+   "tag": "SECTION",
+   "cls": "card hidden-init",
+   "bg": "rgb(255, 255, 255)",
+   "img": false
+  },
+  "th": "rgb(244, 244, 247)",
+  "tiny": [],
+  "btn": [
+   40,
+   44
+  ],
+  "inp": [
+   {
+    "h": 44,
+    "k": "select-one",
+    "id": "accountSel"
+   }
+  ]
+ }
+}

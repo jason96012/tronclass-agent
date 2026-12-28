@@ -1,0 +1,226 @@
+diff --git a/tools/integration_server.py b/tools/integration_server.py
+index a66cc81..3e670af 100644
+--- a/tools/integration_server.py
++++ b/tools/integration_server.py
+@@ -562,14 +562,46 @@ FIXTURE_SUSPENSIONS = {"self_account_id": "demo-account-a", "accounts": [
+     {"account_id": "demo-account-b", "until": 1798761600,
+      "reason": "[FIXTURE] 連續違規", "created": 1767000000},
+ ], "suspended": True}
++# PHASE51_HEALTH_CONTRACT_V1：健康摘要（對齊 maintenance-implementation.js 的 renderHealth 讀法）
+ FIXTURE_HEALTH = {
+-    "ok": True, "status": "healthy", "checked_at": 1767139200,
++    "ok": True,
++    "uptime_secs": 7325,
++    "accounts": {"total": 3, "running": 3, "paused": 0, "detected": 0, "total_failures": 0},
++    "memory": {"mem_used": 512_000_000, "mem_total": 2_048_000_000,
++               "swap_used": 0, "swap_total": 1_024_000_000, "rss_bytes": 96_000_000},
++    "database": {"ok": True, "path": "[FIXTURE] data/app.db", "size_bytes": 1_048_576},
++    "commands": {
++        "systemctl": "active",
++        "disk": "Filesystem Size Used Avail Use% Mounted\n/dev/vda1 40G 16G 22G 42% /",
++        "watchdog": {"services": [{"id": "dashboard", "label": "Dashboard", "alive": True},
++                                  {"id": "worker", "label": "Worker", "alive": True}]},
++        "cloudflare": {"fatal_error": False, "restart_loop": False, "recent_error": False},
++    },
++    "latency": {"p50": 42, "p95": 180},
++}
++
++# 一鍵檢查（renderCheck 讀 checks[].{name,ok|level,message}）
++FIXTURE_HEALTH_CHECK = {
++    "ok": True,
+     "checks": [
+-        {"name": "[FIXTURE] 資料庫", "ok": True, "detail": "sqlite ok", "ms": 3},
+-        {"name": "[FIXTURE] 上游 Tronclass", "ok": True, "detail": "200", "ms": 120},
+-        {"name": "[FIXTURE] 磁碟", "ok": True, "detail": "42% used", "ms": 1},
++        {"name": "SQLite", "ok": True, "message": "可讀寫（3 ms）"},
++        {"name": "教材目錄", "ok": True, "message": "可寫入"},
++        {"name": "磁碟", "ok": True, "message": "使用率 42%"},
++        {"name": "RAM", "ok": True, "message": "使用率 25%"},
++        {"name": "Cloudflare Tunnel", "level": "warn", "message": "[FIXTURE] 最近一次連線重試 1 次"},
++        {"name": "最近錯誤", "ok": True, "message": "近 24 小時 0 筆"},
++    ],
++}
++
++# 24 小時趨勢（renderHistory 讀 samples[].{ts,running,total,mem_pct,rss_bytes,poll_avg_ms,poll_max_ms,poll_errors,poll_count,failures}）
++FIXTURE_HEALTH_HISTORY = {
++    "started_at": 1767132000,
++    "samples": [
++        {"ts": 1767132000 + i * 60, "running": 3, "total": 3, "mem_pct": 24.0 + i * 0.1,
++         "rss_bytes": 96_000_000, "poll_avg_ms": 380 + i, "poll_max_ms": 900 + i * 3,
++         "poll_errors": 0, "poll_count": 12, "failures": 0}
++        for i in range(10)
+     ],
+-    "latency": {"p50": 42, "p95": 180},
+ }
+ 
+ 
+@@ -633,35 +665,44 @@ def _iso_tw_from_now(hours: float) -> str:
+     return (datetime.now(tz) + timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%S+08:00")
+ 
+ 
+-FIXTURE_HOMEWORK = {
+-    "_fixture": True,
+-    "account_id": "demo-account",
+-    "user_name": "[FIXTURE] 示範帳號 A",
+-    "iclass_base": "https://iclass.example.edu",
+-    "stale": False,
+-    "fetched_at": int(datetime.now(timezone.utc).timestamp()),
+-    "user_completed": ["hw-3"],
+-    # 三件作業分別是「30 分鐘內到期（24 小時緊急）」「9 天後到期」「3 天前已過期」，
+-    # 全部用相對現在的時間產生（due_at／deadline／end_time 同值）：
+-    # 測資不會因為「今天是哪一天」而變成全部過期或全部遠期。
+-    "items": [
+-        {"id": "hw-1", "item_type": "homework", "title": "[FIXTURE] 作業一：二元樹走訪",
+-         "course_name": "[FIXTURE] 資料結構", "course_code": "CS201",
+-         "due_at": _iso_tw_from_now(0.5), "deadline": _iso_tw_from_now(0.5),
+-         "end_time": _iso_tw_from_now(0.5), "name": "[FIXTURE] 作業一：二元樹走訪",
+-         "submitted": False, "url": "https://iclass.example.edu/hw-1"},
+-        {"id": "hw-2", "item_type": "quiz", "title": "[FIXTURE] 小考：圖論複雜度",
+-         "course_name": "[FIXTURE] 演算法", "course_code": "CS301",
+-         "due_at": _iso_tw_from_now(24 * 9), "deadline": _iso_tw_from_now(24 * 9),
+-         "end_time": _iso_tw_from_now(24 * 9), "name": "[FIXTURE] 小考：圖論複雜度",
+-         "submitted": False, "url": "https://iclass.example.edu/hw-2"},
+-        {"id": "hw-3", "item_type": "homework", "title": "[FIXTURE] 作業零：環境設定",
+-         "course_name": "[FIXTURE] 資料結構", "course_code": "CS201",
+-         "due_at": _iso_tw_from_now(-72), "deadline": _iso_tw_from_now(-72),
+-         "end_time": _iso_tw_from_now(-72), "name": "[FIXTURE] 作業零：環境設定",
+-         "submitted": True, "url": "https://iclass.example.edu/hw-3"},
+-    ],
+-}
++FIXTURE_HOMEWORK_FACTORY_V2 = True
++def fixture_homework() -> dict:
++    """Phase 5.1：每次請求都重算相對時間。
++
++    原本是在 import 時算一次，伺服器開著超過 30 分鐘後「30 分鐘內到期」那筆
++    就變成已逾期，homework 的倒數（E6）與 24h 緊急篩選（E7a）會自己壞掉，
++    必須手動重啟 fixture 才會恢復。改成每次請求重算後，測試可重複執行、
++    不依賴重啟（時間漂移修正）。
++    """
++    return {
++        "_fixture": True,
++        "account_id": "demo-account",
++        "user_name": "[FIXTURE] 示範帳號 A",
++        "iclass_base": "https://iclass.example.edu",
++        "stale": False,
++        "fetched_at": int(datetime.now(timezone.utc).timestamp()),
++        "user_completed": ["hw-3"],
++        # 三件作業分別是「30 分鐘內到期（24 小時緊急）」「9 天後到期」「3 天前已過期」，
++        # 全部用相對現在的時間產生（due_at／deadline／end_time 同值）：
++        # 測資不會因為「今天是哪一天」而變成全部過期或全部遠期。
++        "items": [
++            {"id": "hw-1", "item_type": "homework", "title": "[FIXTURE] 作業一：二元樹走訪",
++             "course_name": "[FIXTURE] 資料結構", "course_code": "CS201",
++             "due_at": _iso_tw_from_now(0.5), "deadline": _iso_tw_from_now(0.5),
++             "end_time": _iso_tw_from_now(0.5), "name": "[FIXTURE] 作業一：二元樹走訪",
++             "submitted": False, "url": "https://iclass.example.edu/hw-1"},
++            {"id": "hw-2", "item_type": "quiz", "title": "[FIXTURE] 小考：圖論複雜度",
++             "course_name": "[FIXTURE] 演算法", "course_code": "CS301",
++             "due_at": _iso_tw_from_now(24 * 9), "deadline": _iso_tw_from_now(24 * 9),
++             "end_time": _iso_tw_from_now(24 * 9), "name": "[FIXTURE] 小考：圖論複雜度",
++             "submitted": False, "url": "https://iclass.example.edu/hw-2"},
++            {"id": "hw-3", "item_type": "homework", "title": "[FIXTURE] 作業零：環境設定",
++             "course_name": "[FIXTURE] 資料結構", "course_code": "CS201",
++             "due_at": _iso_tw_from_now(-72), "deadline": _iso_tw_from_now(-72),
++             "end_time": _iso_tw_from_now(-72), "name": "[FIXTURE] 作業零：環境設定",
++             "submitted": True, "url": "https://iclass.example.edu/hw-3"},
++        ],
++    }
+ 
+ FIXTURE_SCHEDULE = {
+     "_fixture": True,
+@@ -810,7 +851,12 @@ class Handler(SimpleHTTPRequestHandler):
+ 
+         legacy_off = "legacy=off" in self.path
+ 
+-        if path in ("/", "/admin", "/admin/dashboard", "/admin/"):
++        # PHASE51_PUBLIC_ROUTES_V1：`/` 是公開介紹頁（landing.html），不是 dashboard。
++        # 舊 fixture 把 `/` 也回 dashboard，導致「訪客首頁」永遠量不到真正的公開頁。
++        if path == "/" and (STATIC / "landing.html").exists():
++            self._html((STATIC / "landing.html").read_text(encoding="utf-8"))
++            return
++        if path in ("/admin", "/admin/dashboard", "/admin/"):
+             html = server_inject(
+                 (STATIC / "dashboard.html").read_text(encoding="utf-8"),
+                 route_id="overview",
+@@ -1025,6 +1071,11 @@ class Handler(SimpleHTTPRequestHandler):
+ 
+         if path.startswith("/admin/api/"):
+             self._note_api(path)
++            # FAIL_INJECTION_V2：GET 也要能注入失敗。原本只有 do_POST 吃 FAIL_PREFIXES，
++            # 於是「後端 500 時前端會不會把錯誤顯示出來」這種測試根本沒被觸發（假 PASS）。
++            if any(path.startswith(pre) for pre in FAIL_PREFIXES):
++                self._json({"_fixture": True, "error": "測試注入的讀取失敗"}, status=500)
++                return
+             return self._api_get(path)
+ 
+         if path.startswith("/admin/static/"):
+@@ -1038,11 +1089,24 @@ class Handler(SimpleHTTPRequestHandler):
+             return
+ 
+         if path.startswith("/admin/"):
+-            # 其他 admin 頁面 → 獨立整頁標記頁（用來斷言「離開 shell」）
++            # PHASE51_GENERIC_PAGES_V1：fixture 原本只服務少數頁面，其餘一律回「標記頁」，
++            # 導致 push-status／passkey／password 這類真的存在的頁面在測試裡永遠是空殼。
++            # 改成：static 下有對應 .html 就直接服務（- 換成 _），找不到才回標記頁。
++            name = path[len("/admin/"):].strip("/").replace("-", "_")
++            if name and "/" not in name and not name.endswith(".html"):
++                cand = STATIC / f"{name}.html"
++                if cand.exists():
++                    self._html(server_inject(cand.read_text(encoding="utf-8"), route_id=name.replace("_", "-")))
++                    return
+             self._html(STANDALONE_PAGE)
+             return
+ 
+-        self._send(b"not found", status=404, ctype="text/plain")
++        # PHASE51_404_V1：未知路徑要回真正的 404.html（原本回純文字 "not found"，等於白畫面）
++        page404 = STATIC / "404.html"
++        if page404.exists():
++            self._html(page404.read_text(encoding="utf-8"), status=404)
++        else:
++            self._send(b"not found", status=404, ctype="text/plain")
+ 
+     def do_POST(self):  # noqa: N802
+         path = self.path.split("?", 1)[0]
+@@ -1140,7 +1204,19 @@ class Handler(SimpleHTTPRequestHandler):
+             self._json(FIXTURE_SUSPENSIONS)
+             return
+         if path.startswith("/admin/api/health"):
+-            self._json(FIXTURE_HEALTH)
++            # PHASE51_HEALTH_CONTRACT_V1：真實後端的契約是三條不同的端點——
++            #   GET /admin/api/health         → 健康摘要（accounts／memory／database／commands…，**沒有** checks）
++            #   GET /admin/api/health/check   → {checks:[…]}
++            #   GET /admin/api/health/history → {samples:[…], started_at}
++            # 舊 fixture 讓三條都回同一份含 checks 的 JSON，維護面板的
++            # `if(h.checks) renderCheck(h) else renderHealth(h)` 會走錯分支，
++            # 摘要永遠停在「尚未讀取」——看起來像前端壞掉，其實是測試替身不夠真。
++            if path.startswith("/admin/api/health/history"):
++                self._json(FIXTURE_HEALTH_HISTORY)
++            elif path.startswith("/admin/api/health/check"):
++                self._json(FIXTURE_HEALTH_CHECK)
++            else:
++                self._json(FIXTURE_HEALTH)
+             return
+         if path.startswith("/admin/api/geo-restrict"):
+             self._json(FIXTURE_GEO)
+@@ -1265,7 +1341,7 @@ class Handler(SimpleHTTPRequestHandler):
+             self._json(FIXTURE_SCHEDULE)
+             return
+         if path == "/admin/api/homework":
+-            self._json(FIXTURE_HOMEWORK)
++            self._json(fixture_homework())
+             return
+         if path == "/admin/api/bulletins":
+             self._json(FIXTURE_BULLETINS)
+@@ -1280,10 +1356,10 @@ class Handler(SimpleHTTPRequestHandler):
+             self._json({"_fixture": True, "ok": True})
+             return
+         if path == "/admin/api/homework/detail":
+-            self._json({"_fixture": True, "item": FIXTURE_HOMEWORK["items"][0],
++            self._json({"_fixture": True, "item": fixture_homework()["items"][0],
+                         "description": "[FIXTURE] 作業說明", "attachments": []})
+             return
+-        if path in ("/admin/api/events", "/admin/api/live", "/admin/api/stream"):
++        if path in ("/admin/api/events", "/admin/api/live", "/admin/api/stream") or path.endswith("/events"):
+             # SSE：送一行註解就關閉，客戶端會自己退避重連（測試不需要長連線）。
+             self._send(b": fixture\n\n", ctype="text/event-stream")
+             return

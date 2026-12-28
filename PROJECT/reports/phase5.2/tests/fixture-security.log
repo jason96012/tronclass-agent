@@ -1,0 +1,25 @@
+PASS     S1 timetable：token 不落地、tronAdminToken() 空字串 {"ls": null, "ss": null, "tok": "", "url": false}
+PASS     S1 health：token 不落地、tronAdminToken() 空字串 {"ls": null, "ss": null, "tok": "", "url": false}
+PASS     S1 logs：token 不落地、tronAdminToken() 空字串 {"ls": null, "ss": null, "tok": "", "url": false}
+PASS     S1 activity：token 不落地、tronAdminToken() 空字串 {"ls": null, "ss": null, "tok": "", "url": false}
+PASS     S1 files：token 不落地、tronAdminToken() 空字串 {"ls": null, "ss": null, "tok": "", "url": false}
+PASS     S1 homework：token 不落地、tronAdminToken() 空字串 {"ls": null, "ss": null, "tok": "", "url": true}
+PASS     S1 credits：token 不落地、tronAdminToken() 空字串 {"ls": null, "ss": null, "tok": "", "url": true}
+PASS     S2 session-security.js：Storage 攔截會清掉 token 與密碼 {"ls": null, "ss": null, "pw": null}
+PASS     S3 session-security.js：非 GET /admin/api/* 會附 X-CSRF-Token（GET 不附） {"post": [{"url": "http://127.0.0.1:8790/admin/api/logs", "method": "POST", "csrf": "TEST-CSRF-VALUE"}], "get": []}
+PASS     S4 頁面 DOM 無 inline 事件屬性（CSP 不放行 script-src-attr） {"dashboard": 0, "files": 0, "timetable": 0, "homework": 0, "notifications": 0, "settings": 0}
+PASS     S5 只載入同源／白名單 script {"dashboard": [], "files": [], "ai": [], "homework": []}
+PASS     S6 target=_blank 連結都帶 rel=noopener {"dashboard": 0, "files": 0, "bulletins": 0, "credits": 0}
+PASS     S7 API 回應不含 password／token／secret 欄位 {"leaks": [], "checked": ["/admin/api/files/list", "/admin/api/shares", "/admin/api/homework", "/admin/api/status"]}
+BLOCKED  S8 未登入 GET /admin/api/waf/stats 應回 401 fixture 沒有這條路由；修復在 Rust 層
+BLOCKED  S9 檢視者（viewer）不得寫入 /admin/api/* 需要真實 session 與 SQLite 角色欄位
+BLOCKED  S10 未登入存取 /admin/api/files/download 應回 401 fixture 的 API 一律注入授權成功
+BLOCKED  S11 路徑穿越（../、絕對路徑、symlink）對檔案端點的防護 檔案端點在 Rust + 真實檔案系統
+BLOCKED  S12 分享連結簽章／過期／撤銷與 IDOR HMAC 簽章驗證在 Rust 層
+BLOCKED  S13 CSRF 缺失時伺服器回 403 fixture 不實作 admin_same_origin_middleware
+BLOCKED  S14 CSP／HSTS／X-Frame-Options／COOP 實際回應標頭 fixture 不送安全標頭；標頭由 Rust 中介層產生
+BLOCKED  S15 登入速率限制與 IP 黑名單 需要真實登入處理器
+BLOCKED  S16 OIDC／Passkey 認證邊界 需要真實 IdP／WebAuthn
+BLOCKED  S17 審計紀錄（activity_events）寫入內容與遮罩 fixture 不寫 DB
+
+總計 BLOCKED 10｜PASS 13

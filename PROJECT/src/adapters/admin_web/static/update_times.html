@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>資料更新時間｜Tronclass</title>
+<!-- UPDATE_TIMES_PAGE_V1：所有背景資料（公告／作業／課表／點名輪詢／排程器）的最後更新時間。
+     電腦版：表格；手機版（≤820px）：卡片＋底部導覽列（mobile-nav.js）。 -->
+<link rel="stylesheet" href="/admin/static/workspace/pages/update-times.css">
+</head>
+<body>
+<div class="shell" data-tc6-page="update-times">
+  <header class="top"><div class="brand"><div class="logo">T</div><div><b>Tronclass</b><div class="meta">Update Times</div></div></div><div class="row-gap"><a id="backSettings" href="/admin/settings" aria-label="返回設定">返回設定</a></div></header>
+
+  <div data-workspace-content>
+<section class="hero">
+    <div>
+      <div class="eyebrow">DATA / FRESHNESS</div>
+      <h1>資料更新時間</h1>
+      <p>這裡集中列出公告、作業、課表、點名輪詢與各個背景排程器「最後一次更新是什麼時候」。顏色代表新鮮度：綠色＝在預期間隔內、黃色＝略微逾期（可能是夜間暫停或學校系統維護）、紅色＝明顯逾期或最近一次失敗。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">服務啟動於</div><div class="v" id="statStarted">-</div><div class="sub" id="statStartedSub">讀取中…</div></div>
+      <div class="stat"><div class="k">頁面資料時間</div><div class="v" id="statNow">-</div><div class="sub" id="statNowSub">每 30 秒自動更新</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="toolbar"><button id="refreshBtn" class="button" type="button">重新整理</button>
+      <div><h2>背景排程器</h2><div class="sub">整個服務共用，不分帳號。</div></div>
+      <div class="legend"><span class="pill ok">正常</span><span class="pill warn">略逾期</span><span class="pill bad">逾期／失敗</span><span class="pill idle">尚未執行／休息中</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="schedTable">
+        <thead><tr><th>項目</th><th>最後成功</th><th>預期間隔</th><th>狀態</th><th>最近一次失敗</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="cards" id="schedCards"></div>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <div><h2>各帳號資料</h2><div class="sub" id="accSub">讀取中…</div></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl acc" id="accTable">
+        <thead><tr><th>帳號</th><th>點名輪詢</th><th>作業清單</th><th>課程公告</th><th>課表自動同步</th><th>晨間摘要</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="cards" id="accCards"></div>
+    <div id="message" class="message"></div>
+    <p class="note">「點名輪詢」來自監控器記憶體（重啟後從本次啟動算起）；「作業清單」是 SQLite 快照的抓取時間；「課表自動同步」只有開啟自動同步的帳號才會有時間；「晨間摘要」為每天一次，顯示昨天／今天的送出時間屬正常。時間以伺服器時鐘為準。</p>
+  </section>
+
+</div>
+</div>
+
+<script defer src="/admin/static/workspace/pages/update-times.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body></html>

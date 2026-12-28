@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>IP 黑名單｜Tronclass Dashboard</title>
+  <link rel="stylesheet" href="/admin/static/mobile-navigation.css">
+<link rel="stylesheet" href="/admin/static/workspace/pages/blacklist.css">
+</head>
+<body data-tc6-page="blacklist" data-section="blacklist">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">T</div>
+      <div><div class="brand-title">Tronclass Dashboard</div><div class="brand-sub">IP 黑名單管理</div></div>
+    </div>
+    <div class="actions">
+      <a id="blacklistBackDashboard" href="/admin#overview" aria-label="回總覽 總覽">回總覽</a>
+    </div>
+  </header>
+  <main data-workspace-content>
+  <div class="tc6-content-actions" role="group" aria-label="頁面工具列">
+    <button id="reload" type="button">重新整理</button>
+  </div>
+    <section class="card geo-requests-card">
+      <div class="card-head">
+        <div class="card-head-copy">
+          <strong>存取放行申請</strong>
+          <span class="card-note">被「僅限台灣 IP」或「封鎖雲端／VPS機房 IP」擋下的訪客按了「聯絡管理員」才會出現在這裡（兩種擋法共用同一份待處理清單）；同一筆 Discord 也會收到通知與按鈕，兩邊處理一筆即可。按「暫時放行」只對這個 IP 生效，不是關掉整個限制。短時間內出現太多不同來源 IP 的申請時，會自動暫停逐筆通知，改成只提醒一次，避免洗版；按下方「清空並恢復通知」後才會再逐筆通知。</span>
+        </div>
+        <div class="card-actions">
+          <span class="summary" id="geoRequestsSummary">載入中...</span>
+          <button id="geoRequestsClearAll" class="danger" type="button" disabled>清空並恢復通知</button>
+        </div>
+      </div>
+      <div class="hint" id="geoRequestsMutedHint" hidden>通知目前已暫停：短時間內出現太多不同來源 IP 的申請。清單裡的申請仍可個別處理；按「清空並恢復通知」會把目前待處理的申請全部標成忽略並恢復逐筆通知。</div>
+      <div id="geoRequestsContent"><div class="empty">載入中...</div></div>
+    </section>
+    <section class="card recent-card">
+      <div class="card-head">
+        <div class="card-head-copy">
+          <strong>最近被雲端／VPS機房 IP 擋下</strong>
+          <span class="card-note">「封鎖雲端／VPS機房 IP」實際攔下的連線，最新的在最前面；僅供查看攔截效果，重新啟動服務後會歸零，不是正式稽核紀錄（正式操作紀錄仍在「日誌」頁）。開關關閉時這裡自然不會再有新資料。</span>
+        </div>
+        <div class="card-actions">
+          <span class="summary" id="hostingBlocksSummary">載入中...</span>
+        </div>
+      </div>
+      <div id="hostingBlocksContent"><div class="empty">載入中...</div></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><strong>已封鎖的 IP</strong><span class="summary" id="summary">載入中...</span></div>
+      <div id="content"><div class="empty">載入中...</div></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><strong>指紋封鎖紀錄</strong><span class="summary" id="fpSummary">載入中...</span></div>
+      <div class="hint">命中指紋規則的「IP 群組＋瀏覽器指紋」組合會依次數延長封鎖。「放行 30 天」讓此組合在期間內不再因指紋被封鎖；「撤銷放行」恢復指紋規則。</div>
+      <div id="fpContent"><div class="empty">載入中...</div></div>
+    </section>
+    <section class="card recent-card">
+      <div class="card-head">
+        <div class="card-head-copy">
+          <strong>最近登入失敗</strong>
+          <span class="card-note">顯示最近的失敗帳號、來源 IP、位置與裝置資訊。已在黑名單中的 IP 會標示「已封鎖」，不再提供重複的加入按鈕。（瀏覽器不會提供 MAC 位址，因此以裝置資訊取代。）</span>
+        </div>
+        <div class="card-actions">
+          <span class="summary" id="recentSummary">載入中...</span>
+          <button id="blockAll" class="danger" type="button" disabled>一鍵封鎖未封鎖的 IP</button>
+        </div>
+      </div>
+      <div id="recentContent"><div class="empty">載入中...</div></div>
+    </section>
+  <details class="access-policy"><summary>地區與機房封鎖設定</summary>    <section class="card geo-card">
+      <div class="card-head"><strong>僅限台灣 IP 存取管理後台</strong><span class="summary" id="geoState">載入中...</span></div>
+      <div class="geo-switch">
+        <div>
+          <b>國外 IP 一律擋下</b>
+          <div class="hint" id="geoHint">開啟時，非本國（預設僅台灣）的 IP 連進 /admin 會直接看到拒絕存取頁面；公開分享連結、搜尋引擎、第三方登入串接端點不受影響。查不出 IP 所在國家時（服務逾時等）一律放行，不會因此把整個台灣鎖在外面。</div>
+        </div>
+        <input id="geoToggle" type="checkbox" aria-label="僅限台灣 IP 存取管理後台">
+      </div>
+    </section>
+    <section class="card geo-card">
+      <div class="card-head"><strong>封鎖雲端／VPS機房 IP</strong><span class="summary" id="hostingState">載入中...</span></div>
+      <div class="geo-switch">
+        <div>
+          <b>雲端主機／VPS 出口 IP 一律擋下（全站）</b>
+          <div class="hint" id="hostingHint">開啟時，判定為雲端主機、VPS 或機房代管商出口的連線（例如 AWS、Google Cloud、Azure 或其他 VPS 業者，不限特定幾家）一律看到拒絕存取頁面；範圍是整個網站，不是只有 /admin。查不出來源資訊時（服務逾時等）一律放行，不會因此錯擋真人。</div>
+        </div>
+        <input id="hostingToggle" type="checkbox" aria-label="封鎖雲端／VPS機房 IP">
+      </div>
+    </section>
+</details>
+  </div>
+  </main>
+<script defer src="/admin/static/workspace/pages/blacklist.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>

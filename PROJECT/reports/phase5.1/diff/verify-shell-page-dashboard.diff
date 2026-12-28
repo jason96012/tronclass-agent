@@ -1,0 +1,117 @@
+diff --git a/tools/verify_shell_page.py b/tools/verify_shell_page.py
+index bf36de7..a8a98d9 100644
+--- a/tools/verify_shell_page.py
++++ b/tools/verify_shell_page.py
+@@ -338,8 +338,112 @@ class Runner:
+         )
+         page.wait_for_timeout(1200)
+ 
++    def run_dashboard(self, browser, mobile: bool) -> None:
++        """PHASE 5.1：Dashboard 是「外殼宿主頁」，沒有 [data-tc6-outlet]，
++        用 shell 遷移流程去驗一定 0/3（流程中斷）。這裡改成驗宿主頁真正的行為：
++
++          D1 外殼 chrome 完整（header／sidebar／無 outlet）
++          D2 預設落在 #overview
++          D3 側欄／底部導覽的每個入口都能到達「某一個真實畫面」
++             （`教材` 依 dashboard.html 的實作直接跳 /admin/files；`課表` 可能進 shell 課表頁）
++          D4 過程零 pageerror
++          D5 瀏覽器上一頁可回到前一個檢視
++          D6 行動版：底部導覽可見、無水平溢出、「更多」面板列出頁面入口
++        """
++        tag = "mobile" if mobile else "desktop"
++        errors: list[str] = []
++        page = self.new_page(browser, mobile)
++        page.on("pageerror", lambda e: errors.append(str(e)[:160]))
++        try:
++            self.open_dashboard(page, self.base, mobile)
++            shell = page.evaluate(
++                """() => ({header: document.querySelectorAll('header').length,
++                           sidebar: document.querySelectorAll('nav.tabs').length,
++                           outlet: document.querySelectorAll('[data-tc6-outlet]').length,
++                           hash: location.hash, path: location.pathname})""")
++            self.check(f"[{tag}] D1 宿主頁外殼完整（header／sidebar／無 outlet）",
++                       shell["header"] >= 1 and shell["sidebar"] == 1 and shell["outlet"] == 0,
++                       json.dumps(shell, ensure_ascii=False))
++            self.check(f"[{tag}] D2 預設落在 #overview", shell["hash"] == "#overview",
++                       f"hash={shell['hash']} path={shell['path']}")
++
++            if mobile:
++                # 行動版底部導覽 = 真實入口；「更多」面板負責其他頁面。
++                nav = page.evaluate(
++                    """() => { const n = document.querySelector('#mobileNavFinalV2');
++                        const s = n ? getComputedStyle(n) : null;
++                        return {visible: !!n && s.display !== 'none' && s.visibility === 'visible',
++                                overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
++                                buttons: n ? [...n.querySelectorAll('button')].map(b => b.dataset.view || b.id) : []}; }""")
++                self.check(f"[{tag}] D6 底部導覽可見、無水平溢出、含總覽／帳號／點名／課表／更多",
++                           nav["visible"] and nav["overflow"] <= 1
++                           and {"overview", "accounts", "rollcall", "timetable"} <= set(nav["buttons"]),
++                           json.dumps(nav, ensure_ascii=False))
++                targets = [("#mobileNavFinalV2 button[data-view='overview']", "hash", "#overview"),
++                           ("#mobileNavFinalV2 button[data-view='accounts']", "hash", "#accounts"),
++                           ("#mobileNavFinalV2 button[data-view='rollcall']", "hash", "#rollcall"),
++                           ("#mobileNavFinalV2 button[data-view='timetable']", "path", "/admin/timetable")]
++            else:
++                targets = [('.tab[data-view="overview"]', "hash", "#overview"),
++                           ('.tab[data-view="accounts"]', "hash", "#accounts"),
++                           ('.tab[data-view="rollcall"]', "hash", "#rollcall"),
++                           ('.tab[data-view="materials"]', "path", "/admin/files")]
++
++            bad = []
++            for sel, kind, want in targets:
++                # 每個入口都從乾淨的宿主頁開始，避免上一個入口造成的導覽狀態干擾
++                self.open_dashboard(page, self.base, mobile)
++                try:
++                    if mobile:
++                        page.tap(sel, timeout=8000)
++                    else:
++                        page.click(sel, timeout=8000)
++                    page.wait_for_timeout(1500)
++                except Exception as e:
++                    bad.append({sel: f"{type(e).__name__}: {str(e)[:60]}"})
++                    continue
++                st = page.evaluate(
++                    """() => ({hash: location.hash, path: location.pathname,
++                        views: [...document.querySelectorAll('[id^=view-]')]
++                                 .filter(v => v.offsetParent !== null).map(v => v.id),
++                        text: (document.querySelector('.view.active') || {}).textContent
++                              ? document.querySelector('.view.active').textContent.trim().length : 0})""")
++                if kind == "hash":
++                    if not (st["hash"] == want and st["views"] == [f"view-{want[1:]}"] and st["text"] > 20):
++                        bad.append({sel: st})
++                else:
++                    # 這個入口的既定行為是「離開宿主頁到目標頁」，只要目標頁渲染出內容就算通過
++                    body_len = page.evaluate("() => document.body.innerText.trim().length")
++                    if not (st["path"] == want and body_len > 200) and not (
++                            st["hash"] == want and st["text"] > 20):
++                        bad.append({sel: st, "bodyText": body_len})
++            self.check(f"[{tag}] D3 每個導覽入口都到達真實畫面（教材→/admin/files、課表→課表頁）",
++                       bad == [], json.dumps(bad, ensure_ascii=False)[:400])
++            self.check(f"[{tag}] D4 導覽過程零 pageerror", errors == [], str(errors[:3]))
++
++            # D5：在 #overview → #accounts 之間用瀏覽器上一頁回去
++            self.open_dashboard(page, self.base, mobile)
++            page.evaluate("() => { location.hash = '#accounts'; }")
++            page.wait_for_timeout(900)
++            page.evaluate("() => { location.hash = '#rollcall'; }")
++            page.wait_for_timeout(900)
++            page.go_back()
++            page.wait_for_timeout(1200)
++            back = page.evaluate("""() => ({hash: location.hash,
++                views: [...document.querySelectorAll('[id^=view-]')]
++                    .filter(v => v.offsetParent !== null).map(v => v.id)})""")
++            self.check(f"[{tag}] D5 上一頁回到前一個檢視並重新渲染",
++                       back["hash"] == "#accounts" and back["views"] == ["view-accounts"],
++                       json.dumps(back, ensure_ascii=False))
++        except Exception as e:
++            self.check(f"[{tag}] 流程中斷", False, f"{type(e).__name__}: {e}"[:200])
++        finally:
++            page.close()
++
+     def run_viewport(self, browser, mobile: bool) -> None:
+         tag = "mobile" if mobile else "desktop"
++        if self.page_id == "dashboard":
++            return self.run_dashboard(browser, mobile)
+         page = self.new_page(browser, mobile)
+         pid = self.page_id
+         path = self.path

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant" class="tron-auth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>通知設定｜Tronclass Dashboard</title>
+<link rel="stylesheet" href="/admin/static/workspace/pages/notifications.css">
+</head>
+<body data-tc6-page="notifications">
+<header class="top"><div class="brand"><div class="logo">D</div><div><b>Tronclass</b><div class="meta">Notifications</div></div></div><a href="/admin#overview" aria-label="返回 Dashboard 總覽">返回 Dashboard</a></header>
+<main data-workspace-content>
+  <div class="page-head">
+    <h1>通知設定</h1>
+    <p>集中管理 Discord 與手機 Web Push 通知、上課前提醒、晨間摘要與即時點名提示音。每類通知可分別選擇要 Discord、Web Push 或兩者都要。電腦版與手機版皆已最佳化。</p>
+  </div>
+
+  <!-- BINDING_SELF_SERVICE_V1：通知管道綁定（Discord／LINE User ID） -->
+  <section class="card" id="binding">
+    <div class="sec-head">
+      <div><h2>通知管道綁定</h2><div class="desc">點名、QR Code、數字碼與結果通知會送到這裡綁定的 Discord／LINE 帳號。留空並儲存代表解除綁定。</div></div>
+      <button id="bindingReload" class="sec" type="button">重新整理</button>
+    </div>
+    <div class="acct-row">
+      <div class="acct-field">
+        <label class="small" for="bindingAccount">設定帳號</label>
+        <select id="bindingAccount"></select>
+      </div>
+      <div id="bindingInfo" class="small">載入中...</div>
+    </div>
+    <div class="bind-grid">
+      <label class="bind-field">
+        <span><b>Discord User ID</b><i>Discord → 設定 → 進階 → 開啟「開發者模式」，回到任一對話對自己頭像按右鍵（手機長按）→「複製使用者 ID」。純數字。</i></span>
+        <input id="bindingDiscord" type="text" inputmode="numeric" autocomplete="off" placeholder="例如 123456789012345678">
+      </label>
+      <label class="bind-field">
+        <span><b>LINE User ID</b><i>把 LINE Bot 加為好友後傳任意訊息，Bot 會回覆你的 User ID（U 開頭 33 碼）。未啟用 LINE Bot 可留空。</i></span>
+        <input id="bindingLine" type="text" autocomplete="off" placeholder="例如 Uxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="bindingSave" class="primary" type="button">儲存綁定</button>
+    </div>
+    <div id="bindingMsg" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <div><h2>通知渠道設定</h2><div class="desc">每類通知可獨立選擇 Discord（DC）與手機 Web Push（推播）。標示「僅 Discord」的類別沒有手機推播。管理員可切換帳號；一般使用者只能設定自己。</div></div>
+      <button id="notifyReload" class="sec" type="button">重新整理</button>
+    </div>
+    <div class="grid">
+      <aside>
+        <label class="small" for="notifyAccount">設定帳號</label>
+        <select id="notifyAccount"></select>
+        <div id="notifyInfo" class="small mt8">載入中...</div>
+        <div class="badge">Discord＋Web Push</div>
+      </aside>
+      <div>
+        <div id="notifyList"><div class="small">載入中...</div></div>
+        <div class="actions">
+          <button id="notifySave" class="primary" type="button">儲存通知設定</button>
+          <button id="notifyAllOn" class="sec" type="button">全部開啟</button>
+          <button id="notifyAllOff" class="sec" type="button">全部關閉</button>
+        </div>
+        <div id="notifyMsg" class="msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="duo">
+    <section class="card grid-single">
+      <div class="sec-head">
+        <div><h2>上課前提醒</h2><div class="desc">上課前幾分鐘提醒（預設 10 分鐘）。Discord 走 DM（需綁定 Discord User ID）；Web Push 推到手機（需在手機推播狀態頁啟用）。需要先在課表填好課程。</div></div>
+        <button id="classReminderReload" class="sec" type="button">重新整理</button>
+      </div>
+      <div class="acct-row">
+        <div class="acct-field">
+          <label class="small" for="classReminderAccount">設定帳號</label>
+          <select id="classReminderAccount"></select>
+        </div>
+        <div id="classReminderInfo" class="small">載入中...</div>
+      </div>
+      <label class="toggle-row">
+        <input id="classReminderEnabled" type="checkbox">
+        <span><b>開啟 Discord 上課提醒</b><i>上課前由 Discord DM 提醒。</i></span>
+      </label>
+      <label class="toggle-row">
+        <input id="classReminderPush" type="checkbox">
+        <span><b>開啟手機 Web Push 上課提醒</b><i>上課前推送到手機（與 Discord 各自獨立開關）。</i></span>
+      </label>
+      <div class="row2">
+        <div>
+          <label class="small w900" for="classReminderMinutes">上課前幾分鐘提醒</label>
+          <div class="small">可輸入 0～180 分鐘；0 代表上課當下提醒。</div>
+        </div>
+        <input id="classReminderMinutes" type="number" min="0" max="180" step="1" value="10">
+      </div>
+      <div class="presets">
+        <button type="button" data-class-min="5">5 分鐘</button>
+        <button type="button" data-class-min="10">10 分鐘</button>
+        <button type="button" data-class-min="15">15 分鐘</button>
+        <button type="button" data-class-min="30">30 分鐘</button>
+      </div>
+      <div class="actions">
+        <button id="classReminderSave" class="primary" type="button">儲存上課提醒設定</button>
+        <a class="sec" href="/admin#timetable">前往課表</a>
+      </div>
+      <div id="classReminderMsg" class="msg"></div>
+    </section>
+
+    <!-- DIGEST_PER_ACCOUNT_V1：晨間摘要每帳號開關（全域時間／啟用在設定頁） -->
+    <section class="card grid-single">
+      <div class="sec-head">
+        <div><h2>晨間摘要推播</h2><div class="desc">每天固定時間推播一則摘要到已訂閱背景推播的裝置：48 小時內截止作業與最新公告。週六、週日不發送。發送時間由管理員在設定頁統一調整。</div></div>
+        <button id="digestPrefReload" class="sec" type="button">重新整理</button>
+      </div>
+      <div class="acct-row">
+        <div class="acct-field">
+          <label class="small" for="digestPrefAccount">設定帳號</label>
+          <select id="digestPrefAccount"></select>
+        </div>
+        <div id="digestPrefInfo" class="small">載入中...</div>
+      </div>
+      <label class="toggle-row">
+        <input id="digestPrefEnabled" type="checkbox">
+        <span><b>接收晨間摘要</b><i>關閉後此帳號不會收到晨間摘要，不影響作業截止提醒與公告通知。</i></span>
+      </label>
+      <div class="actions">
+        <button id="digestPrefSave" class="primary" type="button">儲存晨間摘要設定</button>
+      </div>
+      <div id="digestPrefMsg" class="msg"></div>
+    </section>
+
+    <!-- HOMEWORK_LADDER_V1：作業截止提醒階梯（每帳號可自訂） -->
+    <section class="card grid-single">
+      <div class="sec-head">
+        <div><h2>作業截止提醒階梯</h2><div class="desc">作業／測驗截止前，在各階段剩餘時間發送倒數提醒（Discord 與手機推播）。預設 24 / 6 / 1 小時。</div></div>
+        <button id="hwLadderReload" class="sec" type="button">重新整理</button>
+      </div>
+      <div class="acct-row">
+        <div class="acct-field">
+          <label class="small" for="hwLadderAccount">設定帳號</label>
+          <select id="hwLadderAccount"></select>
+        </div>
+        <div id="hwLadderInfo" class="small">載入中...</div>
+      </div>
+      <div class="row2">
+        <div>
+          <label class="small w900" for="hwLadderFirst">提醒階段（小時）</label>
+          <div class="small">每個階段輸入 1～168 小時，最多 8 個；清除全部欄位儲存即恢復預設 24 / 6 / 1。</div>
+        </div>
+      </div>
+      <div id="hwLadderRows"></div>
+      <div class="presets">
+        <button type="button" data-hw-ladder="24,6,1">標準推薦 24/6/1</button>
+        <button type="button" data-hw-ladder="48,24,12,6,2,1">密集提醒 48/24/12/6/2/1</button>
+        <button type="button" data-hw-ladder="12,6,2,1">當日衝刺 12/6/2/1</button>
+        <button type="button" data-hw-ladder="6,1">極簡 6/1</button>
+        <button id="hwLadderAdd" type="button">+ 新增階段</button>
+        <button type="button" data-hw-ladder="">恢復預設</button>
+      </div>
+      <div class="actions">
+        <button id="hwLadderSave" class="primary" type="button">儲存提醒階梯</button>
+      </div>
+      <div id="hwLadderMsg" class="msg"></div>
+    </section>
+
+    <section class="card grid-single">
+      <div class="sec-head">
+        <div><h2>即時點名提示音</h2><div class="desc">偵測到新點名時播放提示音。設定只儲存在目前這台裝置與瀏覽器。</div></div>
+      </div>
+      <div class="sound-row">
+        <label><input id="rollcallSoundEnabled" type="checkbox"> 開啟提示音</label>
+        <label>音效
+          <select id="rollcallSoundPattern">
+            <option value="double">雙提示音</option>
+            <option value="chime">三音提示</option>
+          </select>
+        </label>
+        <label>音量 <input id="rollcallSoundVolume" type="range" min="0" max="100" step="5"></label>
+        <button id="rollcallSoundTest" class="sec" type="button">測試音效</button>
+      </div>
+      <p class="note mt10">變更會立即套用並儲存到此裝置（localStorage：tronclass_rollcall_sound_settings_v1），與控制台的提示音設定共用。</p>
+    </section>
+  </div>
+</div>
+<script src="/admin/static/notifications-page.js"></script>
+<script defer src="/admin/static/workspace/pages/notifications.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>

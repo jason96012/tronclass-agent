@@ -1,0 +1,15 @@
+{
+  "health": [
+    "/* DARK_MIRROR_V1: 自動鏡像 prefers-color-scheme:dark → html[data-theme=\"dark\"]；手動深色與系統深色同調色盤 */",
+    "html[data-theme=\"dark\"] [data-tc6-page=\"health\"]{--bg:#0f141d !important;--card:#161d29 !important;--text:#eef2ff !important;--muted:#9aa4b5 !important;--line:#303948 !important;--primary:#60a5fa !important;}",
+    "html[data-theme=\"dark\"] [data-tc6-page=\"health\"]{--bg:#0B0F19!important;--card:#182232!important;--soft:#111827!important;--soft2:#1E293B!important;--text:#F1F5F9!important;--muted:#94A3B8!important;--line:#334155!important;--line2:#1E293B!important;--primary:#3B82F6!important;--primaryText:#FFFFFF!important;--ok:#4ADE80!important;--warn:#FBBF24!important;--bad:#F87171!important;}"
+  ],
+  "logs": [
+    "/* DARK_MIRROR_V1: 自動鏡像 prefers-color-scheme:dark → html[data-theme=\"dark\"]；手動深色與系統深色同調色盤 */",
+    "html[data-theme=\"dark\"] [data-tc6-page=\"logs\"]{--bg:#090d16 !important;--card:#131b2a !important;--soft:#1c2638 !important;--soft2:#24324a !important;--text:#f1f5f9 !important;--muted:#94a3b8 !important;--line:#223046 !important;--line2:#334155 !important;--primary:#3b82f6 !important;--primaryText:#ffffff !important;--ok:#4ade80 !important;--okBg:rgba(34,197,94,.16) !important;--bad:#f87171 !important;--badBg:rgba(239,68,68,.16) !important;--warn:#fbbf24 !important;--warnBg:rgba(245,158,11,.16) !important;--info:#38bdf8 !important;--infoBg:rgba(56,189,248,.16) !important;--shadow:0 4px 20px rgba(0,0,0,.36) !important;}"
+  ],
+  "activity": [
+    "/* DARK_MIRROR_V1: 自動鏡像 prefers-color-scheme:dark → html[data-theme=\"dark\"]；手動深色與系統深色同調色盤 */",
+    "html[data-theme=\"dark\"] [data-tc6-page=\"activity\"]{--bg:#090d16 !important;--card:#131b2a !important;--soft:#1c2638 !important;--soft2:#24324a !important;--text:#f1f5f9 !important;--muted:#94a3b8 !important;--line:#223046 !important;--line2:#334155 !important;--primary:#3b82f6 !important;--primaryText:#ffffff !important;--ok:#4ade80 !important;--okBg:rgba(34,197,94,.16) !important;--bad:#f87171 !important;--badBg:rgba(239,68,68,.16) !important;--warn:#fbbf24 !important;--warnBg:rgba(245,158,11,.16) !important;--info:#38bdf8 !important;--infoBg:rgba(56,189,248,.16) !important;--shadow:0 4px 20px rgba(0,0,0,.36) !important;}"
+  ]
+}

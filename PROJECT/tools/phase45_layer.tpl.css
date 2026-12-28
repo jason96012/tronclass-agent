@@ -1,0 +1,112 @@
+/* ===== PHASE 4.5 · DS-1.2 對齊層（可重複執行；不含 !important） ===== */
+/* 1. 色彩：以 DS-1.2 覆寫此頁既有變數（提高特異性，不用 !important） */
+html body __ROOT__,__SCOPE__ body __ROOT__,__SCOPE__ __ROOT__{__LIGHT__}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) body __ROOT__,html:not([data-theme="light"]) __SCOPE__ body __ROOT__,html:not([data-theme="light"]) __SCOPE__ __ROOT__,html:not([data-theme="light"]) __SHELL__ body __ROOT__,html:not([data-theme="light"]) __SHELL__ __ROOT__{__DARKV__}
+}
+html[data-theme="dark"] body __ROOT__,html[data-theme="dark"] __SCOPE__ body __ROOT__,html[data-theme="dark"] __SCOPE__ __ROOT__,html[data-theme="dark"] __SHELL__ body __ROOT__,html[data-theme="dark"] __SHELL__ __ROOT__{__DARKV__}
+/* 背景光暈：沿用外殼 ambient 光暈的位置感，強度收斂 */
+__SCOPE__ body,__ROOT__{ background-image:radial-gradient(820px 380px at 12% -10%, rgba(83,73,223,.055) 0%, transparent 62%); background-repeat:no-repeat; }
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) __SCOPE__ body,__ROOT__{ background-image:radial-gradient(820px 380px at 12% -10%, rgba(195,186,255,.07) 0%, transparent 62%); }
+}
+html[data-theme="dark"] __SCOPE__ body,__ROOT__{ background-image:radial-gradient(820px 380px at 12% -10%, rgba(195,186,255,.07) 0%, transparent 62%); }
+
+/* 1b. 外殼 token（theme.css 的 --tc-*、workspace.css 的 --tc6-*）只在这一頁的範圍內對映到 DS-1.2 */
+html body __ROOT__,__SCOPE__,__SCOPE__ body,__SCOPE__ body __ROOT__,__SCOPE__ __ROOT__{ --tc-bg:#f7f7fa; --tc-paper:#ffffff; --tc-layer:#f4f4f7; --tc-line:#e7e7ec; --tc-text:#22232b; --tc-secondary:#767b8a; --tc-muted:#767b8a; --tc-ink:#5349df; --tc-tint:#eeecfa; }
+__SCOPE__{ --tc6-paper:#ffffff; --tc6-ink:#22232b; --tc6-muted:#767b8a; --tc6-border:#e7e7ec; --tc6-soft:#f4f4f7; --tc6-tint:#eeecfa; --tc6-accent:#5349df; }
+html[data-workspace-route="__PAGE__"][data-theme="dark"]{ --tc-bg:#14161d; --tc-paper:#1b1e28; --tc-layer:#20242f; --tc-line:#2b3040; --tc-text:#eceef5; --tc-secondary:#9aa1b2; --tc-muted:#9aa1b2; --tc-ink:#c3baff; --tc-tint:#2a2a44; --tc6-paper:#1b1e28; --tc6-ink:#eceef5; --tc6-muted:#9aa1b2; --tc6-border:#2b3040; --tc6-soft:#20242f; --tc6-tint:#2a2a44; --tc6-accent:#c3baff; }
+html[data-theme="dark"] body __ROOT__,html[data-theme="dark"] __SCOPE__ body,html[data-theme="dark"] __SCOPE__ body __ROOT__,html[data-theme="dark"] __SCOPE__ __ROOT__{ --tc-bg:#14161d; --tc-paper:#1b1e28; --tc-layer:#20242f; --tc-line:#2b3040; --tc-text:#eceef5; --tc-secondary:#9aa1b2; --tc-muted:#9aa1b2; --tc-ink:#c3baff; --tc-tint:#2a2a44; }
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) body __ROOT__,html:not([data-theme="light"]) __SCOPE__,html:not([data-theme="light"]) __SCOPE__ body,html:not([data-theme="light"]) __SCOPE__ body __ROOT__,html:not([data-theme="light"]) __SCOPE__ __ROOT__{ --tc-bg:#14161d; --tc-paper:#1b1e28; --tc-layer:#20242f; --tc-line:#2b3040; --tc-text:#eceef5; --tc-secondary:#9aa1b2; --tc-muted:#9aa1b2; --tc-ink:#c3baff; --tc-tint:#2a2a44; }
+  html:not([data-theme="light"]) __SCOPE__{ --tc6-paper:#1b1e28; --tc6-ink:#eceef5; --tc6-muted:#9aa1b2; --tc6-border:#2b3040; --tc6-soft:#20242f; --tc6-tint:#2a2a44; --tc6-accent:#c3baff; }
+}
+
+/* 1c. 頁面底色與 ambient 光暈 */
+__SCOPE__,__SCOPE__ body,__SCOPE__ body __ROOT__,__SCOPE__ __ROOT__,__ROOT__{ background-color:#f7f7fa; }
+html[data-workspace-route="__PAGE__"][data-theme="dark"],html[data-workspace-route="__PAGE__"][data-theme="dark"] body,html[data-workspace-route="__PAGE__"][data-theme="dark"] body __ROOT__,html[data-theme="dark"] __ROOT__{ background-color:#14161d; }
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) __SCOPE__,html:not([data-theme="light"]) __SCOPE__ body,html:not([data-theme="light"]) __SCOPE__ body __ROOT__,html:not([data-theme="light"]) __ROOT__{ background-color:#14161d; }
+}
+/* 光暈掛在內容區，不用跟 body 的 background 簡寫搶 */
+__SCOPE__ [data-workspace-content],__ROOT__ [data-workspace-content],__ROOT__{ background-image:radial-gradient(820px 380px at 12% -10%, rgba(83,73,223,.055) 0%, transparent 62%); background-repeat:no-repeat; }
+html[data-theme="dark"] __ROOT__ [data-workspace-content],html[data-theme="dark"] __ROOT__{ background-image:radial-gradient(820px 380px at 12% -10%, rgba(195,186,255,.07) 0%, transparent 62%); background-repeat:no-repeat; }
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) __ROOT__ [data-workspace-content],html:not([data-theme="light"]) __ROOT__{ background-image:radial-gradient(820px 380px at 12% -10%, rgba(195,186,255,.07) 0%, transparent 62%); background-repeat:no-repeat; }
+}
+
+/* 2. 標題層級 */
+__ROOT__ .page-header,__ROOT__ .tc6-page-head,__ROOT__ .top{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; }
+__ROOT__ h1{ font-size:22px; line-height:1.25; font-weight:700; letter-spacing:-.02em; margin:0; }
+__ROOT__ h2,__ROOT__ .h2-plain{ font-size:15px; line-height:1.35; font-weight:650; letter-spacing:-.01em; margin:0; }
+__ROOT__ h3{ font-size:13.5px; font-weight:650; margin:0; }
+__ROOT__ .sub,__ROOT__ .intro-note,__ROOT__ .hint,__ROOT__ .desc,__ROOT__ .small,__ROOT__ .muted,__ROOT__ .form-help{ font-size:12.5px; line-height:1.6; color:var(--tc6-muted); }
+__ROOT__ .tc6-breadcrumb{ font-size:12px; color:var(--tc6-muted); }
+__ROOT__ .tc6-back,__ROOT__ .back-link{ display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 10px; border:1px solid var(--tc6-border); border-radius:9px; background:var(--tc6-paper); color:var(--tc6-ink); font-size:12.5px; text-decoration:none; }
+
+/* 3. 面板／卡片 */
+__ROOT__ .panel,__ROOT__ .card,__ROOT__ .record-card,__ROOT__ .recent-card,__ROOT__ .geo-card,__ROOT__ .geo-requests-card{ border:1px solid var(--tc6-border); border-radius:14px; background:var(--tc6-paper); box-shadow:0 1px 2px rgba(20,22,29,.05); }
+__ROOT__ .card-head,__ROOT__ .card-header-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+
+/* 4. 工具列 */
+__ROOT__ .toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+__ROOT__ .toolbar-right{ margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+
+/* 5. 表格 */
+__ROOT__ .table-wrap,__ROOT__ .tbl-wrap,__ROOT__ .table-scroll{ overflow-x:auto; border:1px solid var(--tc6-border); border-radius:12px; background:var(--tc6-paper); }
+__ROOT__ table{ width:100%; border-collapse:collapse; }
+__ROOT__ th{ font-size:11.5px; font-weight:600; color:var(--tc6-muted); text-align:left; padding:9px 12px; background:var(--tc6-soft); border-bottom:1px solid var(--tc6-border); white-space:nowrap; }
+__ROOT__ td{ font-size:12.5px; line-height:1.55; padding:9px 12px; border-bottom:1px solid var(--tc6-border); vertical-align:top; }
+__ROOT__ tr:last-child td{ border-bottom:0; }
+__ROOT__ tbody tr:hover td{ background:var(--tc6-soft); }
+html[data-theme="dark"] __ROOT__ th{ background-color:#20242f; }
+@media (prefers-color-scheme:dark){ html:not([data-theme="light"]) __ROOT__ th{ background-color:#20242f; } }
+
+/* 6. 按鈕 */
+/* 只統一尺寸與圓角，不動各頁自己的底色／文字色（避免壓平自訂按鈕） */
+__ROOT__ button,__ROOT__ .button,__ROOT__ .tbtn,__ROOT__ .ghost{ min-height:34px; padding:0 12px; border-radius:9px; font-size:12.5px; font-weight:600; }
+__ROOT__ button.primary,__ROOT__ .button.primary,__ROOT__ .tbtn,__ROOT__ .primary{ background:var(--tc6-accent); border-color:transparent; color:#fff; }
+__ROOT__ button.danger,__ROOT__ .button.danger,__ROOT__ .danger{ color:#c0322a; }
+html[data-theme="dark"] __ROOT__ button.primary,html[data-theme="dark"] __ROOT__ .button.primary,html[data-theme="dark"] __ROOT__ .tbtn{ color:#14161d; }
+html[data-theme="dark"] __ROOT__ button.danger,html[data-theme="dark"] __ROOT__ .button.danger,html[data-theme="dark"] __ROOT__ .danger{ color:#ff9b93; }
+__ROOT__ button:disabled{ opacity:.55; cursor:not-allowed; }
+
+/* 7. 表單 */
+__ROOT__ .form-grid{ display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+__ROOT__ label{ font-size:12px; font-weight:600; color:var(--tc6-muted); }
+__ROOT__ input,__ROOT__ select,__ROOT__ textarea{ min-height:36px; padding:7px 10px; border-radius:9px; font-size:13px; border:1px solid var(--tc6-border); background:var(--tc6-paper); color:var(--tc6-ink); }
+__ROOT__ input:focus,__ROOT__ select:focus,__ROOT__ textarea:focus{ outline:2px solid var(--tc6-accent); outline-offset:1px; border-color:var(--tc6-accent); }
+__ROOT__ .actions,__ROOT__ .form-actions{ display:flex; flex-wrap:wrap; gap:8px; }
+
+/* 8. 狀態標籤 */
+__ROOT__ .pill,__ROOT__ .badge,__ROOT__ .tag,__ROOT__ .chip,__ROOT__ .state{ display:inline-flex; align-items:center; gap:5px; min-height:22px; padding:0 9px; border-radius:999px; font-size:11.5px; font-weight:600; border:1px solid var(--tc6-border); background:var(--tc6-soft); color:var(--tc6-muted); }
+__ROOT__ .pill.ok,__ROOT__ .badge.ok,__ROOT__ .tag.ok,__ROOT__ .tag.done,__ROOT__ .state.on{ color:#12795a; background:rgba(18,121,90,.10); border-color:rgba(18,121,90,.18); }
+__ROOT__ .pill.bad,__ROOT__ .badge.bad,__ROOT__ .tag.bad,__ROOT__ .failure{ color:#c0322a; background:rgba(192,50,42,.10); border-color:rgba(192,50,42,.18); }
+__ROOT__ .pill.warn,__ROOT__ .badge.warn,__ROOT__ .tag.warn{ color:#9a6708; background:rgba(154,103,8,.10); border-color:rgba(154,103,8,.18); }
+html[data-theme="dark"] __ROOT__ .pill.ok,html[data-theme="dark"] __ROOT__ .badge.ok,html[data-theme="dark"] __ROOT__ .tag.done,html[data-theme="dark"] __ROOT__ .state.on{ color:#5fd6a8; background:rgba(95,214,168,.14); border-color:rgba(95,214,168,.26); }
+html[data-theme="dark"] __ROOT__ .pill.bad,html[data-theme="dark"] __ROOT__ .badge.bad,html[data-theme="dark"] __ROOT__ .failure{ color:#ff9b93; background:rgba(255,155,147,.14); border-color:rgba(255,155,147,.26); }
+html[data-theme="dark"] __ROOT__ .pill.warn,html[data-theme="dark"] __ROOT__ .tag.warn{ color:#e0b45f; background:rgba(224,180,95,.14); border-color:rgba(224,180,95,.26); }
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) __ROOT__ .pill.ok,html:not([data-theme="light"]) __ROOT__ .badge.ok,html:not([data-theme="light"]) __ROOT__ .tag.done,html:not([data-theme="light"]) __ROOT__ .state.on{ color:#5fd6a8; background:rgba(95,214,168,.14); border-color:rgba(95,214,168,.26); }
+  html:not([data-theme="light"]) __ROOT__ .pill.bad,html:not([data-theme="light"]) __ROOT__ .badge.bad,html:not([data-theme="light"]) __ROOT__ .failure{ color:#ff9b93; background:rgba(255,155,147,.14); border-color:rgba(255,155,147,.26); }
+  html:not([data-theme="light"]) __ROOT__ .pill.warn,html:not([data-theme="light"]) __ROOT__ .tag.warn{ color:#e0b45f; background:rgba(224,180,95,.14); border-color:rgba(224,180,95,.26); }
+}
+
+/* 9. 統計磚／空狀態 */
+__ROOT__ .stat{ border:1px solid var(--tc6-border); border-radius:12px; background:var(--tc6-paper); padding:10px 12px; }
+__ROOT__ .stat .lbl,__ROOT__ .stat .k{ font-size:11.5px; color:var(--tc6-muted); font-weight:500; }
+__ROOT__ .stat .v{ font-size:20px; font-weight:700; line-height:1.15; color:var(--tc6-ink); }
+__ROOT__ .empty{ padding:16px; border:1px dashed var(--tc6-border); border-radius:12px; color:var(--tc6-muted); font-size:12.5px; text-align:center; }
+
+/* 10. 手機 */
+@media (max-width:820px){
+  __ROOT__ h1{ font-size:20px; }
+  __ROOT__ .panel,__ROOT__ .card{ border-radius:12px; }
+  __ROOT__ .form-grid{ grid-template-columns:1fr; }
+  __ROOT__ .toolbar,__ROOT__ .toolbar-right,__ROOT__ .actions,__ROOT__ .form-actions{ width:100%; }
+  __ROOT__ .toolbar-right{ margin-left:0; }
+  __ROOT__ .actions > button,__ROOT__ .form-actions > button,__ROOT__ .actions > .button{ flex:1 1 160px; }
+  __ROOT__ button,__ROOT__ .button,__ROOT__ .tbtn{ min-height:38px; }
+  __ROOT__ input,__ROOT__ select,__ROOT__ textarea{ min-height:40px; font-size:16px; }
+}
+/* ===== PHASE 4.5 END ===== */

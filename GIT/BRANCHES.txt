@@ -1,0 +1,11 @@
+# Git 分支（HEAD = 30e6c98）
+* feat/ui-ds12-final   30e6c98 feat(phase5.2): 全站安全性、權限及資料隔離稽核（269 路由矩陣、2 個真缺陷已修）
+  fix/seo-indexability 6e4f7c1 fix(seo): 修正索引政策矛盾並補齊公開首頁內容（SEO_ROBOTS_V2 / fix140）
+  main                 8dd9bfc [origin/main] ptero auto-sync 2026-12-26T15:03:20Z
+
+# 全部 ref
+30e6c98350e17c195df08dbee54962bac2c1b99e refs/heads/feat/ui-ds12-final
+6e4f7c14063931136b0dd17aa08dd9c1958011f9 refs/heads/fix/seo-indexability
+8dd9bfc6c2d9ae47c22c2292441c9256cf1db589 refs/heads/main
+8dd9bfc6c2d9ae47c22c2292441c9256cf1db589 refs/remotes/origin/HEAD
+8dd9bfc6c2d9ae47c22c2292441c9256cf1db589 refs/remotes/origin/main

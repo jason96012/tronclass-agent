@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>帳號停權管理</title>
+<script defer src="/admin/static/js/suspensions-admin.js"></script>
+<link rel="stylesheet" href="/admin/static/mobile-navigation.css">
+<link rel="stylesheet" href="/admin/static/workspace/pages/suspensions.css">
+</head>
+<body data-tc6-page="suspensions" data-section="suspensions">
+<main class="wrap" id="suspensionsPage" data-workspace-content>
+  <h1>帳號停權管理</h1>
+  <div class="sub">管理帳號的後台存取權限，到期自動恢復，也可提前解除。
+    <p class="intro-note">停權會登出該帳號已登入的後台裝置，<strong>不影響背景監控</strong>。僅管理員可設定。</p>
+  </div>
+  <div class="toolbar">
+    <button id="refresh" class="primary" type="button">重新整理</button>
+    <a class="nav-link" href="/admin/blacklist">IP 黑名單</a>
+    <a class="nav-link back-link" href="/admin">← 返回控制台</a>
+  </div>
+
+  <details class="card suspension-form">
+    <summary>設定帳號停權</summary>
+    <div class="form-grid">
+      <label class="field">帳號
+        <select id="susAccount"><option value="">載入中…</option></select>
+      </label>
+      <label class="field">停權時長
+        <select id="susDuration">
+          <option value="1h">1 小時</option>
+          <option value="1d">1 天</option>
+          <option value="3d">3 天</option>
+          <option value="7d">7 天</option>
+          <option value="custom">自訂到期時間</option>
+        </select>
+      </label>
+      <label class="field" id="susUntilWrap" hidden>到期時間（本機時間）
+        <input type="datetime-local" id="susUntil">
+      </label>
+      <label class="field">原因（選填，最多 200 字）
+        <input type="text" id="susReason" maxlength="200" autocomplete="off" placeholder="例如：違反使用規範（可留空）">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="susSubmit" class="danger" type="button">停權並登出</button>
+      <span class="muted form-help">重新設定同一帳號，將取代原本的到期時間；最長可停權 365 天。送出前會再次請你確認。</span>
+    </div>
+    <div id="susMsg" class="msg" role="status"></div>
+  </details>
+
+  <div class="card">
+    <h2>目前停權中</h2>
+    <div class="tbl-wrap">
+      <table class="sus-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">帳號</th><th scope="col" role="columnheader">到期時間</th><th scope="col" role="columnheader">剩餘</th><th scope="col" role="columnheader">原因</th><th scope="col" role="columnheader">設定者</th><th scope="col" role="columnheader">操作</th></tr></thead>
+        <tbody id="activeBody" role="rowgroup"><tr role="row"><td role="cell" colspan="6" class="empty">載入中…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>所有帳號</h2>
+    <div class="tbl-wrap">
+      <table class="sus-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">帳號</th><th scope="col" role="columnheader">提供者</th><th scope="col" role="columnheader">角色／狀態</th><th scope="col" role="columnheader">操作</th></tr></thead>
+        <tbody id="accountsBody" role="rowgroup"><tr role="row"><td role="cell" colspan="4" class="empty">載入中…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main>
+<script defer src="/admin/static/workspace/pages/suspensions.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>

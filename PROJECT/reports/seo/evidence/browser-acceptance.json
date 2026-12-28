@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "total": 15,
+    "pass": 15
+  },
+  "results": [
+    {
+      "id": "B1",
+      "title": "桌機 1440x900 正常渲染",
+      "status": "PASS",
+      "detail": "textLen=2661 overflowX=0"
+    },
+    {
+      "id": "B2",
+      "title": "無 console error / JS 例外",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "B3",
+      "title": "DOM 內 JSON-LD 完整",
+      "status": "PASS",
+      "detail": "blocks=1"
+    },
+    {
+      "id": "B4",
+      "title": "深色外觀（系統深色偏好）文字對比同樣足夠",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "B5",
+      "title": "手機 390x844 無水平溢出",
+      "status": "PASS",
+      "detail": "overflowX=0"
+    },
+    {
+      "id": "B6",
+      "title": "手機觸控目標（WCAG 2.5.8 ≥24px；nav 內 ≥44px）",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "B7",
+      "title": "禁用 JS 後內容完整（HTML 即含全文與 FAQ）",
+      "status": "PASS",
+      "detail": "textLen=2641 details=10 status=200"
+    },
+    {
+      "id": "B8",
+      "title": "404 頁在瀏覽器正常渲染（status 404、有導覽）",
+      "status": "PASS",
+      "detail": "status=404 textLen=195"
+    },
+    {
+      "id": "B9",
+      "title": "a11y：lang／title／單一 H1",
+      "status": "PASS",
+      "detail": "{\"lang\": \"zh-Hant\", \"h1\": 1}"
+    },
+    {
+      "id": "B10",
+      "title": "a11y：圖片皆有 alt、連結皆有可讀文字",
+      "status": "PASS",
+      "detail": "imgsNoAlt=0 linksNoText=0"
+    },
+    {
+      "id": "B11",
+      "title": "a11y：標題層級不跳階",
+      "status": "PASS",
+      "detail": "[1, 2, 3, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3, 2, 3, 3, 3, 3, 2, 3, 3, 3, 3, 2, 3, 3, 3, 3, 2, 2]"
+    },
+    {
+      "id": "B12",
+      "title": "a11y：桌機文字對比 ≥ WCAG AA（截圖像素取樣）",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "B12b",
+      "title": "a11y：手機文字對比 ≥ WCAG AA（截圖像素取樣）",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "B13",
+      "title": "Web Vitals（本地、冷啟動）",
+      "status": "PASS",
+      "detail": "{\"fcp\": 280, \"lcp\": 280, \"cls\": 0}"
+    },
+    {
+      "id": "B14",
+      "title": "頁面無外部 JS／CSS 請求（自帶樣式，CSP self 相容）",
+      "status": "PASS",
+      "detail": "console=[]"
+    }
+  ]
+}

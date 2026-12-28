@@ -1,0 +1,26 @@
+===== settings
+49/49 通過
+===== blacklist
+45/45 通過
+===== update-times
+42/42 通過
+===== detection-schedule
+51/51 通過
+===== activity
+43/43 通過
+===== logs
+41/41 通過
+===== devices
+46/46 通過
+===== notifications
+48/48 通過
+===== rest-days
+44/44 通過
+===== shares
+45/45 通過
+===== suspensions
+55/55 通過
+===== health
+FAIL [desktop] E6 引導卡片與說明文字正確                             cards=0 txt=''
+FAIL [mobile] E6 引導卡片與說明文字正確                              cards=0 txt=''
+43/45 通過

@@ -1,0 +1,30 @@
+diff --git a/src/adapters/admin_web/static/workspace/pages/homework.js b/src/adapters/admin_web/static/workspace/pages/homework.js
+index 4ccc3cf..3c4446d 100644
+--- a/src/adapters/admin_web/static/workspace/pages/homework.js
++++ b/src/adapters/admin_web/static/workspace/pages/homework.js
+@@ -367,6 +367,9 @@
+   }
+ 
+   // 返回鍵／手勢：只關最上層浮層，且不再呼叫 back（否則會一路退出面板）。
++  /* PHASE51_HW_LISTENER_SCOPE_V1：這兩個是全域名稱空間的監聽器（window/document），
++     原本是裸的 addEventListener，掛載 N 次就疊 N 份，而且回呼還握著舊的 overlayStack
++     閉包；離頁後仍會攔返回鍵／Escape。改為綁在 ctx.signal，dispose 時一次解除。 */
+   window.addEventListener('popstate', function() {
+     if (ignoreNextPop) { ignoreNextPop = false; return; }
+     if (!overlayStack.length) return;
+@@ -374,13 +377,13 @@
+     const layer = overlayStack.pop();
+     syncOverlayBodyClass();
+     if (layer) layer.close();
+-  });
++  }, signal ? { signal } : undefined);
+ 
+   // Escape（桌機鍵盤）＝關掉最上層浮層，行為與返回鍵一致。
+   document.addEventListener('keydown', function(ev) {
+     if (ev.key !== 'Escape' || !overlayStack.length) return;
+     closeOverlayLayer(true);
+-  });
++  }, signal ? { signal } : undefined);
+ 
+   function hideHomeworkDetail() {
+     const mask = q('hwDetailMask');

@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "status": "PASS",
+      "name": "H1 JS 開啟直開 /admin/health 會導到 /admin#maintenance dest=['/admin', '#maintenance']",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "H2 維護分頁渲染（健康資訊按鈕與輸出區可見）",
+      "detail": "{\"visible\": true, \"boxId\": \"maintFinalSummary\", \"box\": \"服務、SQLite、記憶體、磁碟看起來正\", \"btnId\": \"maintRefresh\", \"btnVisible\": true}"
+    },
+    {
+      "status": "PASS",
+      "name": "H3 轉址流程零 pageerror／零 console error pageerror=[] console=[]",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "H4 健康資訊按鈕真的打 /admin/api/health 並渲染摘要與資源卡片 請求=2 摘要='服務、SQLite、記憶體、磁碟看起來正常' 卡片=11 前='服務、SQLite、記憶體、磁碟' url=/admin#maintenance",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "H4b 一鍵檢查會渲染檢查結果（#maintChecks 有項目）",
+      "detail": "{'items': 6, 'text': 'SQLite正常可讀寫（3 ms）教材目錄正常可寫入磁碟正常使用率 42%RAM'}"
+    },
+    {
+      "status": "PASS",
+      "name": "H5 shell 內掛載 health 不整頁替換宿主、#go 指向維護分頁",
+      "detail": "{\"sameHeader\": true, \"path\": \"/admin/health\", \"hash\": \"\", \"outletText\": 187, \"go\": \"/admin#maintenance\"}"
+    },
+    {
+      "status": "PASS",
+      "name": "H6 離開 health 頁後計時器歸零（生命週期 cleanup） 駐留時=0 離開後=0",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "H5b shell 內操作零 pageerror []",
+      "detail": ""
+    }
+  ],
+  "counts": {
+    "PASS": 8,
+    "FAIL": 0
+  }
+}

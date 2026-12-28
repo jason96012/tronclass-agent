@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>登入裝置管理｜Tronclass</title>
+<!-- LOGIN_DEVICES_V1：列出目前帳號所有有效 session，可個別登出或登出其他全部裝置 -->
+<link rel="stylesheet" href="/admin/static/workspace/pages/devices.css">
+</head>
+<body>
+<div class="shell" data-tc6-page="devices">
+  <header class="top"><div class="brand"><div class="logo">D</div><div><b>Tronclass</b><div class="meta">Login Devices</div></div></div><a id="backSettings" href="/admin/settings" aria-label="返回設定">返回設定</a></header>
+
+  <div data-workspace-content>
+<section class="hero">
+    <div>
+      <div class="eyebrow">SECURITY / SESSIONS</div>
+      <h1>登入裝置管理</h1>
+      <p>這裡列出你的帳號目前所有仍然有效的 Dashboard 登入（每個瀏覽器／裝置一筆）。看到不認識的裝置或位置時，可以直接把它登出，再到「變更 Dashboard 密碼」換一組密碼。</p>
+    </div>
+    <div class="stat">
+      <div class="k">有效登入</div>
+      <div class="v" id="statCount">-</div>
+      <div class="sub" id="statSub">讀取中…</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <h2>裝置清單</h2>
+      <div class="row-wrap">
+        <button id="refreshBtn" class="button" type="button">重新整理</button>
+        <button id="revokeOthersBtn" class="button danger" type="button" disabled>登出其他所有裝置</button>
+      </div>
+    </div>
+    <div id="list" class="list"><div class="empty">讀取中…</div></div>
+    <div id="message" class="message"></div>
+    <p class="note">「最近活動」最多每 60 秒更新一次。存取憑證每 12 小時自動更新、7 天未使用即失效；登出其他裝置後，該裝置下次操作會被要求重新登入。這一頁只會顯示並管理你自己的登入，管理員也看不到其他人的裝置。</p>
+  </section>
+
+</div>
+</div>
+
+<script defer src="/admin/static/workspace/pages/devices.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body></html>

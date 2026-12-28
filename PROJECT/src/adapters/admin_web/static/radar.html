@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://dashboard.jasoncloudserver.me/admin/radar">
+<title>雷達點名｜Tronclass</title>
+<meta name="description" content="Tronclass 雷達點名頁面：自動偵測並完成數字點名、雷達點名、QR Code 點名與自主報到。支援輔仁 FJU 與淡江 TKU 學校。">
+<link rel="stylesheet" href="/admin/static/mobile-navigation.css">
+<link rel="stylesheet" href="/admin/static/workspace/pages/radar.css">
+</head>
+<body data-tc6-page="radar" data-section="radar">
+<header class="topbar"><div class="top-inner"><div class="top-brand"><div class="top-logo">T</div><div><div class="top-title">Tronclass<br>雷達點名</div></div></div><div class="top-actions"></div></div></header>
+<div class="wrap" data-workspace-content>
+  <div class="tc6-content-actions" role="group" aria-label="頁面工具列">
+    <button class="secondary" id="reloadBtn" type="button">重新整理</button>
+    <button class="secondary back" id="dashBtn" type="button">回總覽</button>
+  </div>
+
+  <div id="pageMsg" role="status" class="msgs"></div>
+
+  <div class="grid2" id="mainGrid">
+    <div class="stack">
+      <!-- ── 狀態 ── -->
+      <section class="card">
+        <h2>目前狀態</h2>
+        <div class="hint" id="statusHint">近 90 天的雷達送出結果（來源：點名紀錄資料庫）。</div>
+        <div class="stat-grid" id="statGrid"></div>
+        <div id="accountStatus" class="list"></div>
+      </section>
+
+      <!-- ── 歷史 ── -->
+      <section class="card">
+        <div class="row">
+          <div class="grow">
+            <h2>雷達送出紀錄</h2>
+            <div class="hint" id="historyHint">最近的雷達簽到送出（成功／未成功與失敗訊息）。</div>
+          </div>
+        </div>
+        <div id="historyBox"></div>
+      </section>
+    </div>
+    <div class="stack">
+      <!-- ── 設定 ── -->
+      <section class="card">
+        <div class="row">
+          <div class="grow">
+            <h2>座標設定</h2>
+            <div class="hint">依序嘗試，最多 <span id="maxCoords">20</span> 組。</div>
+          </div>
+          <div class="provider-pick">
+            <label for="providerSelect">學校</label>
+            <select id="providerSelect"></select>
+          </div>
+        </div>
+
+        <span class="badge" id="sourceBadge"></span><div class="coords" id="coordsBox"></div>
+
+        <div class="row" style="margin-top:6px">
+          <button class="secondary" id="addCoordBtn" type="button">＋ 新增座標</button>
+          <span class="hint mobile-only" style="margin:0">座標一行一個：先緯度、再經度。</span>
+        </div>
+
+        <details class="tc-advanced"><summary>進階參數</summary>
+        <div class="row" style="margin-top:14px">
+          <div class="grow">
+            <label for="accuracyInput">精確度（公尺）</label>
+            <input id="accuracyInput" type="number" inputmode="numeric" step="1">
+          </div>
+          <div class="grow">
+            <label for="altitudeInput">海拔（公尺）</label>
+            <input id="altitudeInput" type="number" inputmode="numeric" step="1">
+          </div>
+        </div>
+
+        </details>
+        <div class="hint">儲存後，新的座標會在下次點名生效。</div>
+        <div class="row" style="margin-top:14px">
+          <button id="saveBtn" type="button">儲存設定</button>
+          <button class="secondary" id="resetBtn" type="button">回到設定檔預設</button>
+          <span class="hint grow" style="margin:0;text-align:right" id="savedHint"></span>
+        </div>
+      </section>
+
+      <!-- ── 我的位置 ── -->
+      <section class="card">
+        <h2>我的位置</h2>
+        <div class="hint" id="permissionState">取得位置前會依瀏覽器設定要求授權。</div>
+        <div class="row">
+          <button id="locateBtn" type="button">取得目前位置</button>
+          <button class="secondary" id="clearLocBtn" type="button">清除</button>
+        </div>
+        <div role="status" id="locState" class="msgs"></div>
+        <div class="row" style="margin-top:6px">
+          <label class="row" style="gap:8px;align-items:center;margin:0">
+            <input id="useDeviceChk" type="checkbox" style="width:auto">
+            <span>啟用：每次點名時，把我的位置接在座標清單最後一起嘗試</span>
+          </label>
+        </div>
+
+      </section>
+    </div>
+
+  </div>
+<div id="saveBarMobile">
+  <div class="inner">
+    <span class="state" id="saveBarState">尚無未儲存的變更</span>
+    <button class="secondary" id="saveBarReset" type="button">回預設</button>
+    <button id="saveBarSave" type="button">儲存</button>
+  </div>
+</div></div>
+
+<!-- 手機版：底部固定儲存列（電腦版隱藏；由 JS 依寬度顯示） -->
+
+
+<script defer src="/admin/static/workspace/pages/radar.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>

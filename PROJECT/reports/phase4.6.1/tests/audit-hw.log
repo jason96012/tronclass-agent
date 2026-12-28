@@ -1,0 +1,45 @@
+homework             desktop/light PASS 無 JS 例外 
+homework             desktop/light PASS 無水平溢出 docW=1440 vw=1440
+homework             desktop/light PASS 元素未超出視窗 []
+homework             desktop/light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+homework             desktop/light PASS 卡片底色符合 DS-1.2 None
+homework             desktop/light PASS 表頭底色符合 DS-1.2 None
+homework             desktop/light PASS 無 <10px 可見文字 0 []
+homework             desktop/light PASS 可見主標 <= 1 h1=0
+homework             desktop/light PASS 按鈕高度 >= 28 31
+homework             desktop/light PASS 輸入框未塌陷 0
+homework             desktop/light PASS 背景光暈存在 
+homework             desktop/dark  PASS 無 JS 例外 
+homework             desktop/dark  PASS 無水平溢出 docW=1440 vw=1440
+homework             desktop/dark  PASS 元素未超出視窗 []
+homework             desktop/dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+homework             desktop/dark  PASS 卡片底色符合 DS-1.2 None
+homework             desktop/dark  PASS 表頭底色符合 DS-1.2 None
+homework             desktop/dark  PASS 無 <10px 可見文字 0 []
+homework             desktop/dark  PASS 可見主標 <= 1 h1=0
+homework             desktop/dark  PASS 按鈕高度 >= 28 31
+homework             desktop/dark  PASS 輸入框未塌陷 0
+homework             desktop/dark  PASS 背景光暈存在 
+homework             mobile /light PASS 無 JS 例外 
+homework             mobile /light PASS 無水平溢出 docW=390 vw=390
+homework             mobile /light PASS 元素未超出視窗 []
+homework             mobile /light PASS 頁面底色符合 DS-1.2 rgb(247, 247, 250)
+homework             mobile /light PASS 卡片底色符合 DS-1.2 None
+homework             mobile /light PASS 表頭底色符合 DS-1.2 None
+homework             mobile /light PASS 無 <10px 可見文字 0 []
+homework             mobile /light PASS 可見主標 <= 1 h1=1
+homework             mobile /light PASS 按鈕高度 >= 28 44
+homework             mobile /light PASS 輸入框未塌陷 0
+homework             mobile /light PASS 背景光暈存在 
+homework             mobile /dark  PASS 無 JS 例外 
+homework             mobile /dark  PASS 無水平溢出 docW=390 vw=390
+homework             mobile /dark  PASS 元素未超出視窗 []
+homework             mobile /dark  PASS 頁面底色符合 DS-1.2 rgb(20, 22, 29)
+homework             mobile /dark  PASS 卡片底色符合 DS-1.2 None
+homework             mobile /dark  PASS 表頭底色符合 DS-1.2 None
+homework             mobile /dark  PASS 無 <10px 可見文字 0 []
+homework             mobile /dark  PASS 可見主標 <= 1 h1=1
+homework             mobile /dark  PASS 按鈕高度 >= 28 44
+homework             mobile /dark  PASS 輸入框未塌陷 0
+homework             mobile /dark  PASS 背景光暈存在 
+總計 44/44 通過

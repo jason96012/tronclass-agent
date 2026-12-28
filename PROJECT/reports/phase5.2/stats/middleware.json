@@ -1,0 +1,14 @@
+[
+  "axum::middleware::from_fn_with_state",
+  "axum::middleware::from_fn_with_state",
+  "session_cookie_to_query_middleware",
+  "https_redirect_middleware",
+  "axum::middleware::from_fn_with_state",
+  "axum::middleware::from_fn_with_state",
+  "axum::middleware::from_fn_with_state",
+  "axum::middleware::from_fn_with_state",
+  "sanitize_forwarded_headers_middleware",
+  "no_compression_for_file_streams_middleware",
+  "noindex_private_paths_middleware",
+  "admin_security_headers_middleware"
+]

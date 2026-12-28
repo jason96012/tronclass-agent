@@ -1,0 +1,123 @@
+{
+  "rows": [
+    {
+      "name": "S1 timetable：token 不落地、tronAdminToken() 空字串",
+      "status": "PASS",
+      "detail": "{\"ls\": null, \"ss\": null, \"tok\": \"\", \"url\": false}"
+    },
+    {
+      "name": "S1 health：token 不落地、tronAdminToken() 空字串",
+      "status": "PASS",
+      "detail": "{\"ls\": null, \"ss\": null, \"tok\": \"\", \"url\": false}"
+    },
+    {
+      "name": "S1 logs：token 不落地、tronAdminToken() 空字串",
+      "status": "PASS",
+      "detail": "{\"ls\": null, \"ss\": null, \"tok\": \"\", \"url\": false}"
+    },
+    {
+      "name": "S1 activity：token 不落地、tronAdminToken() 空字串",
+      "status": "PASS",
+      "detail": "{\"ls\": null, \"ss\": null, \"tok\": \"\", \"url\": false}"
+    },
+    {
+      "name": "S1 files：token 不落地、tronAdminToken() 空字串",
+      "status": "PASS",
+      "detail": "{\"ls\": null, \"ss\": null, \"tok\": \"\", \"url\": false}"
+    },
+    {
+      "name": "S1 homework：token 不落地、tronAdminToken() 空字串",
+      "status": "PASS",
+      "detail": "{\"ls\": null, \"ss\": null, \"tok\": \"\", \"url\": true}"
+    },
+    {
+      "name": "S1 credits：token 不落地、tronAdminToken() 空字串",
+      "status": "PASS",
+      "detail": "{\"ls\": null, \"ss\": null, \"tok\": \"\", \"url\": true}"
+    },
+    {
+      "name": "S2 session-security.js：Storage 攔截會清掉 token 與密碼",
+      "status": "PASS",
+      "detail": "{\"ls\": null, \"ss\": null, \"pw\": null}"
+    },
+    {
+      "name": "S3 session-security.js：非 GET /admin/api/* 會附 X-CSRF-Token（GET 不附）",
+      "status": "PASS",
+      "detail": "{\"post\": [{\"url\": \"http://127.0.0.1:8790/admin/api/logs\", \"method\": \"POST\", \"csrf\": \"TEST-CSRF-VALUE\"}], \"get\": []}"
+    },
+    {
+      "name": "S4 頁面 DOM 無 inline 事件屬性（CSP 不放行 script-src-attr）",
+      "status": "PASS",
+      "detail": "{\"dashboard\": 0, \"files\": 0, \"timetable\": 0, \"homework\": 0, \"notifications\": 0, \"settings\": 0}"
+    },
+    {
+      "name": "S5 只載入同源／白名單 script",
+      "status": "PASS",
+      "detail": "{\"dashboard\": [], \"files\": [], \"ai\": [], \"homework\": []}"
+    },
+    {
+      "name": "S6 target=_blank 連結都帶 rel=noopener",
+      "status": "PASS",
+      "detail": "{\"dashboard\": 0, \"files\": 0, \"bulletins\": 0, \"credits\": 0}"
+    },
+    {
+      "name": "S7 API 回應不含 password／token／secret 欄位",
+      "status": "PASS",
+      "detail": "{\"leaks\": [], \"checked\": [\"/admin/api/files/list\", \"/admin/api/shares\", \"/admin/api/homework\", \"/admin/api/status\"]}"
+    },
+    {
+      "name": "S8 未登入 GET /admin/api/waf/stats 應回 401",
+      "status": "BLOCKED",
+      "detail": "fixture 沒有這條路由；修復在 Rust 層"
+    },
+    {
+      "name": "S9 檢視者（viewer）不得寫入 /admin/api/*",
+      "status": "BLOCKED",
+      "detail": "需要真實 session 與 SQLite 角色欄位"
+    },
+    {
+      "name": "S10 未登入存取 /admin/api/files/download 應回 401",
+      "status": "BLOCKED",
+      "detail": "fixture 的 API 一律注入授權成功"
+    },
+    {
+      "name": "S11 路徑穿越（../、絕對路徑、symlink）對檔案端點的防護",
+      "status": "BLOCKED",
+      "detail": "檔案端點在 Rust + 真實檔案系統"
+    },
+    {
+      "name": "S12 分享連結簽章／過期／撤銷與 IDOR",
+      "status": "BLOCKED",
+      "detail": "HMAC 簽章驗證在 Rust 層"
+    },
+    {
+      "name": "S13 CSRF 缺失時伺服器回 403",
+      "status": "BLOCKED",
+      "detail": "fixture 不實作 admin_same_origin_middleware"
+    },
+    {
+      "name": "S14 CSP／HSTS／X-Frame-Options／COOP 實際回應標頭",
+      "status": "BLOCKED",
+      "detail": "fixture 不送安全標頭；標頭由 Rust 中介層產生"
+    },
+    {
+      "name": "S15 登入速率限制與 IP 黑名單",
+      "status": "BLOCKED",
+      "detail": "需要真實登入處理器"
+    },
+    {
+      "name": "S16 OIDC／Passkey 認證邊界",
+      "status": "BLOCKED",
+      "detail": "需要真實 IdP／WebAuthn"
+    },
+    {
+      "name": "S17 審計紀錄（activity_events）寫入內容與遮罩",
+      "status": "BLOCKED",
+      "detail": "fixture 不寫 DB"
+    }
+  ],
+  "counts": {
+    "PASS": 13,
+    "BLOCKED": 10
+  }
+}

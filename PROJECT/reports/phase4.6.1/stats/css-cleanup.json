@@ -1,0 +1,414 @@
+{
+ "generated_at": "2026-12-28",
+ "baseline": "deb9908（Phase 4.5/4.6 checkpoint）vs 工作區（Phase 4.6.1）",
+ "scope": "src/adapters/admin_web/static/workspace/pages/*.css（22 檔）",
+ "totals": {
+  "before": {
+   "lines": 10096,
+   "hex": 2279,
+   "rgba": 456,
+   "important": 1498,
+   "dsVar": 284,
+   "paletteDecls": 625
+  },
+  "after": {
+   "lines": 10160,
+   "hex": 1341,
+   "rgba": 455,
+   "important": 1490,
+   "dsVar": 826,
+   "paletteDecls": 513
+  }
+ },
+ "delta": {
+  "lines": 64,
+  "hex": -938,
+  "rgba": -1,
+  "important": -8,
+  "dsVar": 542,
+  "paletteDecls": -112
+ },
+ "changed_files": 19,
+ "files": [
+  {
+   "file": "activity.css",
+   "before": {
+    "lines": 509,
+    "hex": 87,
+    "rgba": 18,
+    "important": 115,
+    "dsVar": 14,
+    "paletteDecls": 51
+   },
+   "after": {
+    "lines": 509,
+    "hex": 51,
+    "rgba": 18,
+    "important": 115,
+    "dsVar": 50,
+    "paletteDecls": 51
+   }
+  },
+  {
+   "file": "ai.css",
+   "before": {
+    "lines": 1686,
+    "hex": 81,
+    "rgba": 16,
+    "important": 7,
+    "dsVar": 0,
+    "paletteDecls": 3
+   },
+   "after": {
+    "lines": 1709,
+    "hex": 21,
+    "rgba": 19,
+    "important": 7,
+    "dsVar": 60,
+    "paletteDecls": 3
+   }
+  },
+  {
+   "file": "blacklist.css",
+   "before": {
+    "lines": 216,
+    "hex": 91,
+    "rgba": 34,
+    "important": 13,
+    "dsVar": 10,
+    "paletteDecls": 48
+   },
+   "after": {
+    "lines": 216,
+    "hex": 55,
+    "rgba": 34,
+    "important": 13,
+    "dsVar": 46,
+    "paletteDecls": 48
+   }
+  },
+  {
+   "file": "bulletins.css",
+   "before": {
+    "lines": 408,
+    "hex": 58,
+    "rgba": 6,
+    "important": 18,
+    "dsVar": 0,
+    "paletteDecls": 40
+   },
+   "after": {
+    "lines": 422,
+    "hex": 11,
+    "rgba": 9,
+    "important": 18,
+    "dsVar": 31,
+    "paletteDecls": 26
+   }
+  },
+  {
+   "file": "credits.css",
+   "before": {
+    "lines": 374,
+    "hex": 79,
+    "rgba": 14,
+    "important": 15,
+    "dsVar": 0,
+    "paletteDecls": 40
+   },
+   "after": {
+    "lines": 386,
+    "hex": 24,
+    "rgba": 17,
+    "important": 15,
+    "dsVar": 22,
+    "paletteDecls": 16
+   }
+  },
+  {
+   "file": "detection-schedule.css",
+   "before": {
+    "lines": 267,
+    "hex": 99,
+    "rgba": 17,
+    "important": 13,
+    "dsVar": 16,
+    "paletteDecls": 18
+   },
+   "after": {
+    "lines": 267,
+    "hex": 72,
+    "rgba": 17,
+    "important": 13,
+    "dsVar": 43,
+    "paletteDecls": 18
+   }
+  },
+  {
+   "file": "devices.css",
+   "before": {
+    "lines": 149,
+    "hex": 108,
+    "rgba": 21,
+    "important": 11,
+    "dsVar": 10,
+    "paletteDecls": 24
+   },
+   "after": {
+    "lines": 149,
+    "hex": 72,
+    "rgba": 21,
+    "important": 11,
+    "dsVar": 46,
+    "paletteDecls": 24
+   }
+  },
+  {
+   "file": "files.css",
+   "before": {
+    "lines": 2429,
+    "hex": 243,
+    "rgba": 81,
+    "important": 668,
+    "dsVar": 0,
+    "paletteDecls": 28
+   },
+   "after": {
+    "lines": 2438,
+    "hex": 195,
+    "rgba": 78,
+    "important": 668,
+    "dsVar": 39,
+    "paletteDecls": 22
+   }
+  },
+  {
+   "file": "health.css",
+   "before": {
+    "lines": 73,
+    "hex": 0,
+    "rgba": 6,
+    "important": 0,
+    "dsVar": 23,
+    "paletteDecls": 6
+   },
+   "after": {
+    "lines": 73,
+    "hex": 0,
+    "rgba": 6,
+    "important": 0,
+    "dsVar": 23,
+    "paletteDecls": 6
+   }
+  },
+  {
+   "file": "homework.css",
+   "before": {
+    "lines": 772,
+    "hex": 257,
+    "rgba": 65,
+    "important": 118,
+    "dsVar": 123,
+    "paletteDecls": 42
+   },
+   "after": {
+    "lines": 774,
+    "hex": 157,
+    "rgba": 65,
+    "important": 118,
+    "dsVar": 32,
+    "paletteDecls": 0
+   }
+  },
+  {
+   "file": "logs.css",
+   "before": {
+    "lines": 406,
+    "hex": 92,
+    "rgba": 18,
+    "important": 51,
+    "dsVar": 14,
+    "paletteDecls": 51
+   },
+   "after": {
+    "lines": 406,
+    "hex": 56,
+    "rgba": 18,
+    "important": 51,
+    "dsVar": 50,
+    "paletteDecls": 51
+   }
+  },
+  {
+   "file": "notifications.css",
+   "before": {
+    "lines": 203,
+    "hex": 80,
+    "rgba": 10,
+    "important": 6,
+    "dsVar": 10,
+    "paletteDecls": 48
+   },
+   "after": {
+    "lines": 203,
+    "hex": 44,
+    "rgba": 10,
+    "important": 6,
+    "dsVar": 46,
+    "paletteDecls": 48
+   }
+  },
+  {
+   "file": "radar-input.css",
+   "before": {
+    "lines": 202,
+    "hex": 84,
+    "rgba": 9,
+    "important": 1,
+    "dsVar": 0,
+    "paletteDecls": 0
+   },
+   "after": {
+    "lines": 199,
+    "hex": 0,
+    "rgba": 4,
+    "important": 1,
+    "dsVar": 30,
+    "paletteDecls": 6
+   }
+  },
+  {
+   "file": "radar.css",
+   "before": {
+    "lines": 282,
+    "hex": 86,
+    "rgba": 9,
+    "important": 3,
+    "dsVar": 0,
+    "paletteDecls": 0
+   },
+   "after": {
+    "lines": 279,
+    "hex": 2,
+    "rgba": 4,
+    "important": 3,
+    "dsVar": 30,
+    "paletteDecls": 6
+   }
+  },
+  {
+   "file": "rest-days.css",
+   "before": {
+    "lines": 266,
+    "hex": 142,
+    "rgba": 29,
+    "important": 13,
+    "dsVar": 12,
+    "paletteDecls": 24
+   },
+   "after": {
+    "lines": 266,
+    "hex": 106,
+    "rgba": 29,
+    "important": 13,
+    "dsVar": 48,
+    "paletteDecls": 24
+   }
+  },
+  {
+   "file": "settings.css",
+   "before": {
+    "lines": 304,
+    "hex": 83,
+    "rgba": 9,
+    "important": 33,
+    "dsVar": 11,
+    "paletteDecls": 46
+   },
+   "after": {
+    "lines": 304,
+    "hex": 47,
+    "rgba": 9,
+    "important": 33,
+    "dsVar": 47,
+    "paletteDecls": 46
+   }
+  },
+  {
+   "file": "shares.css",
+   "before": {
+    "lines": 163,
+    "hex": 102,
+    "rgba": 17,
+    "important": 6,
+    "dsVar": 11,
+    "paletteDecls": 33
+   },
+   "after": {
+    "lines": 163,
+    "hex": 66,
+    "rgba": 17,
+    "important": 6,
+    "dsVar": 47,
+    "paletteDecls": 33
+   }
+  },
+  {
+   "file": "suspensions.css",
+   "before": {
+    "lines": 222,
+    "hex": 110,
+    "rgba": 15,
+    "important": 39,
+    "dsVar": 10,
+    "paletteDecls": 32
+   },
+   "after": {
+    "lines": 222,
+    "hex": 74,
+    "rgba": 15,
+    "important": 39,
+    "dsVar": 46,
+    "paletteDecls": 32
+   }
+  },
+  {
+   "file": "timetable.css",
+   "before": {
+    "lines": 998,
+    "hex": 277,
+    "rgba": 27,
+    "important": 360,
+    "dsVar": 0,
+    "paletteDecls": 67
+   },
+   "after": {
+    "lines": 1008,
+    "hex": 204,
+    "rgba": 30,
+    "important": 352,
+    "dsVar": 34,
+    "paletteDecls": 29
+   }
+  },
+  {
+   "file": "update-times.css",
+   "before": {
+    "lines": 167,
+    "hex": 120,
+    "rgba": 35,
+    "important": 8,
+    "dsVar": 20,
+    "paletteDecls": 24
+   },
+   "after": {
+    "lines": 167,
+    "hex": 84,
+    "rgba": 35,
+    "important": 8,
+    "dsVar": 56,
+    "paletteDecls": 24
+   }
+  }
+ ]
+}

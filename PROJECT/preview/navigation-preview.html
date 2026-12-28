@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant" data-auth="ok" data-admin="1" data-tc6-shell data-workspace-route="overview">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V6 App Shell 導覽預覽（Phase 2.1）</title>
+<!-- CSP_FIDELITY_V1：本頁刻意沒有任何 inline <script>／<style>，
+     因此可以直接套用正式環境那一條 CSP（含 require-trusted-types-for）。
+     樣式與腳本都是同源外部檔，與正式頁面一致。 -->
+<link rel="stylesheet" href="/pvw/workspace.css">
+<link rel="stylesheet" href="/pvw/host.css">
+<script src="/admin/static/js/trusted-types-init.js"></script>
+</head>
+<body>
+
+<p class="pvw-note">
+  <span class="tag">PHASE 2.1</span>
+  <span>
+    這個頁面跑的是<b>正式環境同一份</b> <code>navigation.js</code>：
+    路由解析、掛載／卸載、dirty 保護、history、捲動還原、資源白名單全部是真的。
+    離線的只有伺服器端 —— 頁面文件與 <code>/admin/api/*</code> 由
+    <code>tools/preview_server.py</code> 這個 fixture 提供，內容都標了
+    <code>[FIXTURE]</code>。若你直接把檔案用 <code>file://</code> 或沙箱 iframe 打開，
+    瀏覽器會把 origin 變成 <code>null</code>，控制器依設計不會啟動（下方狀態列會顯示
+    「未啟動」），這不是 bug。
+  </span>
+</p>
+
+<header class="pvw-top">
+  <div class="brand"><span class="logo">T</span><span>Tronclass<span class="meta"> ｜ V6 App Shell 預覽</span></span></div>
+  <div class="meta">Header／Sidebar 在切頁時不會重繪</div>
+</header>
+
+<div class="pvw-layout">
+  <aside class="pvw-side">
+    <div class="grp">總覽</div>
+    <a href="/admin#overview">總覽</a>
+    <a href="/admin#accounts">帳號</a>
+    <a href="/admin#rollcall">點名</a>
+    <a href="/admin#timetable">課表</a>
+    <a href="/admin#materials">教材</a>
+    <a href="/admin#maintenance">維護</a>
+    <div class="grp">頁面（已遷移）</div>
+    <a href="/admin/detection-schedule">點名偵測排程</a>
+    <div class="grp">保持獨立頁面（不攔截）</div>
+    <a href="/admin/files">雲端硬碟</a>
+  </aside>
+
+  <main class="pvw-main">
+    <div class="protected">
+      <!-- 與真實 dashboard 同構：分頁是 <button class="tab" data-view="…">，
+           「點名排程」是 <a href>（會被 navigation.js 攔截成 shell 掛載）。 -->
+      <nav class="tabs" aria-label="分頁">
+        <button type="button" class="tab active" data-view="overview">總覽</button>
+        <button type="button" class="tab" data-view="accounts">帳號</button>
+        <button type="button" class="tab" data-view="rollcall">點名</button>
+        <button type="button" class="tab" data-view="timetable">課表</button>
+        <button type="button" class="tab" data-view="materials">教材</button>
+        <button type="button" class="tab" data-view="maintenance">維護</button>
+        <a class="tab detection-schedule-desktop-link" href="/admin/detection-schedule">點名排程</a>
+      </nav>
+
+      <section class="view active" id="view-overview">
+        <div class="pvw-card"><h2>總覽（宿主分頁示意）</h2>
+          <p>真實 dashboard 的六個分頁在這裡以等價結構代替：<code>main &gt; .protected</code>、
+          <code>nav.tabs a[data-view]</code>、<code>.view#view-*</code>。控制器只認這些契約節點，
+          所以換成真正的 dashboard 時行為相同。</p></div>
+      </section>
+      <section class="view" id="view-accounts"><div class="pvw-card"><h2>帳號</h2><p>宿主分頁。</p></div></section>
+      <section class="view" id="view-rollcall"><div class="pvw-card"><h2>點名</h2><p>宿主分頁。</p></div></section>
+      <section class="view" id="view-timetable"><div class="pvw-card"><h2>課表</h2><p>宿主分頁。</p></div></section>
+      <section class="view" id="view-materials"><div class="pvw-card"><h2>教材</h2><p>宿主分頁。</p></div></section>
+      <section class="view" id="view-maintenance"><div class="pvw-card"><h2>維護</h2><p>宿主分頁。</p></div></section>
+    </div>
+  </main>
+</div>
+
+<section class="pvw-status" aria-label="控制器狀態">
+  <h3>控制器狀態（讀公開 API）</h3>
+  <dl>
+    <dt>route</dt><dd id="pvw-route">—</dd>
+    <dt>mounted</dt><dd id="pvw-mounted">—</dd>
+    <dt>dirty</dt><dd id="pvw-dirty">—</dd>
+    <dt>active 連結</dt><dd id="pvw-count">—</dd>
+    <dt>URL</dt><dd id="pvw-url">—</dd>
+  </dl>
+</section>
+
+<script src="/admin/static/workspace/navigation.js"></script>
+<script src="/pvw/host.js"></script>
+<script src="/pvw/status.js"></script>
+</body>
+</html>

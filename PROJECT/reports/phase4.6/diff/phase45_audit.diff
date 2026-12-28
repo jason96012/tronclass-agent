@@ -1,0 +1,42 @@
+--- /home/user/deliverables/phase4.5/source/phase45_audit.py	2026-12-27 18:26:47.451031382 +0000
++++ tools/phase45_audit.py	2026-12-28 02:04:23.233800748 +0000
+@@ -5,8 +5,13 @@
+ import asyncio, json, pathlib, sys
+ from playwright.async_api import async_playwright
+ 
+-PAGES = ["shares","detection-schedule","settings","notifications","devices","rest-days",
+-         "update-times","health","logs","activity","blacklist","suspensions"]
++# PHASE 4.6：涵蓋 routes.json 中全部 shell=true 的 20 個頁面（原本 12 頁）。
++# 需要只跑子集合時：PHASE46_PAGES=files,ai python3 tools/phase45_audit.py <log>
++import os
++_ALL_SHELL_PAGES = ["shares","detection-schedule","settings","notifications","devices","rest-days",
++                    "update-times","health","logs","activity","blacklist","suspensions",
++                    "files","radar","radar-input","timetable","homework","bulletins","credits","ai"]
++PAGES = [p for p in os.environ.get("PHASE46_PAGES", "").split(",") if p] or _ALL_SHELL_PAGES
+ BASE = "http://127.0.0.1:8790"
+ EXPECT = {
+     "light": {"bg": "rgb(247, 247, 250)", "card": "rgb(255, 255, 255)", "th": "rgb(244, 244, 247)"},
+@@ -39,7 +44,7 @@
+   minBtn:btns.length?Math.round(Math.min(...btns.map(b=>b.getBoundingClientRect().height))):null,
+   tinyInputs:small.length}}"""
+ 
+-LEGACY_SURFACE = {"health"}
++LEGACY_SURFACE = set()  # PHASE 4.6：health 已接入 DS-1.2，不再豁免表面色檢查
+ 
+ async def main(log_path):
+     rows, errs = [], []
+@@ -52,8 +57,13 @@
+         for page in PAGES:
+             for view, vp in (("desktop", (1440, 900)), ("mobile", (390, 844))):
+                 for scheme in ("light", "dark"):
++                    # PHASE 4.6：health 是「導向 Dashboard 維護分頁」的中繼頁（行為由
++                    # verify_shell_page E11 鎖定），JS 一執行就會轉走。這裡關掉 JS，
++                    # 量測的是這一頁自己的 CSS 表面（DS-1.2／光暈），而不是轉址後的
++                    # Dashboard —— 測試標準提高而非放寬。
+                     c = await b.new_context(viewport={"width": vp[0], "height": vp[1]}, color_scheme=scheme,
+-                                            is_mobile=(view == "mobile"), has_touch=(view == "mobile"))
++                                            is_mobile=(view == "mobile"), has_touch=(view == "mobile"),
++                                            java_script_enabled=(page != "health"))
+                     p = await c.new_page()
+                     perrs = []
+                     p.on("pageerror", lambda e: perrs.append(str(e)[:120]))

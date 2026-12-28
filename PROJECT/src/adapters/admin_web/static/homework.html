@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>作業截止時間｜Tronclass</title>
+<link rel="stylesheet" href="/admin/static/mobile-navigation.css">
+<link rel="stylesheet" href="/admin/static/workspace/pages/homework.css">
+</head>
+<body data-section="homework">
+<div class="shell" data-tc6-page="homework">
+  <header class="top hw-page-header">
+    <div class="brand hw-page-brand">
+      <div class="logo hw-page-logo">T</div>
+      <div class="brand-text">
+        <b><span class="hw-brand-pre">Tronclass</span>作業截止時間</b>
+        <div class="meta">即時倒數與未繳提醒</div>
+      </div>
+    </div>
+    <a class="hw-back" id="backDashboard" href="/admin#overview" title="回總覽">返回</a>
+  </header>
+
+  <div data-workspace-content>
+<div class="hw-overview">
+    <h1>作業進度</h1>
+  <section class="hw-statusbar">
+    <div class="hw-statusbar-info">
+      <span class="dot good" aria-hidden="true"></span>
+      <div class="hw-statusbar-text">
+        <div class="hw-statusbar-title">作業追蹤已啟用</div>
+        <div class="hw-statusbar-sub">最後更新：<span id="lastUpdated">—</span></div>
+        <div class="hw-statusbar-sub" id="brandSub">即時倒數與未繳提醒</div>
+      </div>
+    </div>
+    <div class="hw-statusbar-actions">
+      <button class="pill-btn refresh" id="refreshBtn" aria-label="重新整理" type="button" title="重新整理">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 11-3.5-7.1"/><path d="M21 3v6h-6"/></svg>
+        <span>重新整理</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="hw-group hidden-init" id="accountSelectorWrap">
+    <h2 class="hw-group-title">帳號</h2>
+    <div class="hw-group-body">
+      <div class="hw-row">
+        <label class="hw-row-key" for="accountSelect">目前帳號</label>
+        <select id="accountSelect" aria-label="切換帳號" class="hw-row-select"></select>
+      </div>
+    </div>
+  </section>
+
+    <section id="hwProgress" aria-label="繳交概況">
+      <div class="hw-ring" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" stroke-width="7">
+          <circle cx="40" cy="40" r="35" stroke="#ffffff29"/>
+          <circle id="hwBar" cx="40" cy="40" r="35" stroke="#7be4c9" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 40 40)"/>
+        </svg>
+        <strong id="hwPercent"></strong>
+      </div>
+      <div>
+        <strong id="hwFraction">讀取中</strong>
+        <div id="hwTotals"></div>
+      </div>
+    </section>
+  </div>
+  <div class="hw-tools">
+    <span class="hw-list-label">作業清單</span>
+    <button id="hwFilters" type="button" aria-expanded="false" aria-controls="hwOptions">篩選</button>
+    <div class="hw-switch">
+      <button data-state="all">全部</button><button data-state="pending">待繳</button>
+      <button data-state="submitted">完成</button><button data-state="overdue">逾期</button>
+    </div>
+  </div>
+  <section class="hw-group">
+    <h2 class="hw-group-title">繳交概況</h2>
+    <div class="hw-group-body">
+
+      <div class="hw-row">
+        <span class="hw-row-key">24 小時內即將截止</span>
+        <b class="hw-row-val urgent" id="statUrgent">—</b>
+      </div>
+      <div class="hw-row">
+        <span class="hw-row-key">7 天內待辦作業</span>
+        <b class="hw-row-val warn" id="statWeek">—</b>
+      </div>
+      <div class="hw-row">
+        <span class="hw-row-key">未繳交作業（尚未逾期）</span>
+        <b class="hw-row-val pending" id="statPending">—</b>
+      </div>
+      <div class="hw-row">
+        <span class="hw-row-key">已繳交 / 已評分</span>
+        <b class="hw-row-val good" id="statSubmitted">—</b>
+      </div>
+    </div>
+  </section>
+
+  <section class="hw-group" id="hwOptions">
+    <h2 class="hw-group-title">篩選</h2>
+    <div class="hw-group-body">
+    <div class="controls">
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="pending" type="button">⏳ 未繳交 <span class="badge-count" id="countPending">0</span></button>
+      <button class="filter-tab" data-filter="urgent" type="button">🚨 24h 緊急 <span class="badge-count" id="countUrgent">0</span></button>
+      <button class="filter-tab" data-filter="all" type="button">📋 全部 <span class="badge-count" id="countAll">0</span></button>
+      <button class="filter-tab" data-filter="submitted" type="button">已繳交 <span class="badge-count" id="countSubmitted">0</span></button>
+      <button class="filter-tab" data-filter="overdue" type="button">🚫 已逾期 <span class="badge-count" id="countOverdue">0</span></button>
+      <button class="filter-tab" data-filter="nolimit" type="button">🔓 無期限 <span class="badge-count" id="countNolimit">0</span></button>
+    </div>
+
+    <div class="hw-week" id="hwWeek"></div>
+    <div class="filter-dropdowns">
+      <!-- HOMEWORK_PAGE_CURRENT_ONLY_V1（fix45）：預設只顯示當學期作業。
+           判定在伺服器端做（semester_current），這裡只是「要看哪個範圍」的開關。 -->
+      <select id="hwState" aria-label="作業狀態"></select>
+      <select id="semesterScope" aria-label="學期範圍" title="預設只顯示本學期作業">
+        <option value="current">只看當學期</option>
+        <option value="all">含舊學期作業</option>
+      </select>
+      <select id="courseFilter" aria-label="課程篩選">
+        <option value="">全部課程</option>
+      </select>
+      <select id="sortFilter" aria-label="排序依據">
+        <option value="deadline_asc">截止時間（由近到遠）</option>
+        <option value="deadline_desc">截止時間（由遠到近）</option>
+        <option value="course">課程名稱</option>
+      </select>
+      <input type="search" id="searchInput" placeholder="搜尋作業名稱 / 課程..." aria-label="搜尋作業">
+    </div>
+    <div class="hw-semester-note" id="semesterNote" hidden></div>
+    </div>
+    </div>
+  </section>
+
+
+
+  <div id="homeworkContainer" class="hw-grid mt14">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      正在向 Tronclass 獲取最新作業待辦清單…
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script defer src="/admin/static/workspace/pages/homework.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>

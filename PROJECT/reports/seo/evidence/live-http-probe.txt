@@ -1,0 +1,40 @@
+normal|/|200|0|https://dashboard.jasoncloudserver.me/|24589|text/html; charset=utf-8|0.628335|xrobots=index, follow, max-image-preview:large, max-snippet:-1|location=|cache=public, max-age=3600, stale-while-revalidate=86400|metarobots=<meta name="robots" content="index, follow, max-image-preview:large, max-snippet
+googlebot|/|200|0|https://dashboard.jasoncloudserver.me/|24589|text/html; charset=utf-8|0.203999|xrobots=index, follow, max-image-preview:large, max-snippet:-1|location=|cache=public, max-age=3600, stale-while-revalidate=86400|metarobots=<meta name="robots" content="index, follow, max-image-preview:large, max-snippet
+normal|/sitemap.xml|200|0|https://dashboard.jasoncloudserver.me/sitemap.xml|181|application/xml; charset=utf-8|0.457739|xrobots=|location=|cache=public, max-age=3600|metarobots=
+googlebot|/sitemap.xml|200|0|https://dashboard.jasoncloudserver.me/sitemap.xml|181|application/xml; charset=utf-8|0.519436|xrobots=|location=|cache=public, max-age=3600|metarobots=
+normal|/robots.txt|200|0|https://dashboard.jasoncloudserver.me/robots.txt|4219|text/plain; charset=utf-8|0.115047|xrobots=|location=|cache=public, max-age=14400|metarobots=
+googlebot|/robots.txt|200|0|https://dashboard.jasoncloudserver.me/robots.txt|4219|text/plain; charset=utf-8|0.051091|xrobots=|location=|cache=public, max-age=14400|metarobots=
+normal|/admin|403|0|https://dashboard.jasoncloudserver.me/admin|29|application/json|0.450401|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+googlebot|/admin|403|0|https://dashboard.jasoncloudserver.me/admin|29|application/json|0.450335|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+normal|/admin/|403|0|https://dashboard.jasoncloudserver.me/admin/|29|application/json|0.527907|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+googlebot|/admin/|403|0|https://dashboard.jasoncloudserver.me/admin/|29|application/json|0.209033|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+normal|/admin/timetable|403|0|https://dashboard.jasoncloudserver.me/admin/timetable|29|application/json|0.184983|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+googlebot|/admin/timetable|403|0|https://dashboard.jasoncloudserver.me/admin/timetable|29|application/json|0.226790|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+normal|/admin/health|403|0|https://dashboard.jasoncloudserver.me/admin/health|29|application/json|0.580258|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+googlebot|/admin/health|403|0|https://dashboard.jasoncloudserver.me/admin/health|29|application/json|0.248484|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+normal|/admin/api/health|403|0|https://dashboard.jasoncloudserver.me/admin/api/health|29|application/json|0.228667|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+googlebot|/admin/api/health|403|0|https://dashboard.jasoncloudserver.me/admin/api/health|29|application/json|0.186064|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+normal|/admin/api/status|403|0|https://dashboard.jasoncloudserver.me/admin/api/status|29|application/json|0.225987|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+googlebot|/admin/api/status|403|0|https://dashboard.jasoncloudserver.me/admin/api/status|29|application/json|0.487144|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+normal|/login|404|0|https://dashboard.jasoncloudserver.me/login|0||0.233029|xrobots=|location=|cache=|metarobots=
+googlebot|/login|404|0|https://dashboard.jasoncloudserver.me/login|0||0.536399|xrobots=|location=|cache=|metarobots=
+normal|/pub/|404|0|https://dashboard.jasoncloudserver.me/pub/|0||0.444544|xrobots=noindex, nofollow|location=|cache=|metarobots=
+googlebot|/pub/|404|0|https://dashboard.jasoncloudserver.me/pub/|0||0.428301|xrobots=noindex, nofollow|location=|cache=|metarobots=
+normal|/api/|403|0|https://dashboard.jasoncloudserver.me/api/|32|text/plain; charset=utf-8|0.529378|xrobots=|location=|cache=no-store|metarobots=
+googlebot|/api/|403|0|https://dashboard.jasoncloudserver.me/api/|32|text/plain; charset=utf-8|0.446151|xrobots=|location=|cache=no-store|metarobots=
+normal|/nonexistent-xyz|404|0|https://dashboard.jasoncloudserver.me/nonexistent-xyz|0||0.231569|xrobots=|location=|cache=|metarobots=
+googlebot|/nonexistent-xyz|404|0|https://dashboard.jasoncloudserver.me/nonexistent-xyz|0||0.231233|xrobots=|location=|cache=|metarobots=
+normal|/admin/nonexistent|403|0|https://dashboard.jasoncloudserver.me/admin/nonexistent|29|application/json|0.224640|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+googlebot|/admin/nonexistent|403|0|https://dashboard.jasoncloudserver.me/admin/nonexistent|29|application/json|0.235132|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+normal|/favicon.ico|200|0|https://dashboard.jasoncloudserver.me/favicon.ico|4784|image/png|0.598672|xrobots=|location=|cache=max-age=14400|metarobots=
+googlebot|/favicon.ico|200|0|https://dashboard.jasoncloudserver.me/favicon.ico|4784|image/png|0.587410|xrobots=|location=|cache=max-age=14400|metarobots=
+normal|/favicon.png|200|0|https://dashboard.jasoncloudserver.me/favicon.png|4784|image/png|0.447098|xrobots=|location=|cache=public, max-age=604800, immutable|metarobots=
+googlebot|/favicon.png|200|0|https://dashboard.jasoncloudserver.me/favicon.png|4784|image/png|0.045849|xrobots=|location=|cache=public, max-age=604800, immutable|metarobots=
+normal|/og-image.png|200|0|https://dashboard.jasoncloudserver.me/og-image.png|358866|image/png|0.955196|xrobots=|location=|cache=public, max-age=604800, immutable|metarobots=
+googlebot|/og-image.png|200|0|https://dashboard.jasoncloudserver.me/og-image.png|358866|image/png|0.081291|xrobots=|location=|cache=public, max-age=604800, immutable|metarobots=
+normal|/apple-touch-icon.png|200|0|https://dashboard.jasoncloudserver.me/apple-touch-icon.png|4818|image/png|0.451542|xrobots=|location=|cache=max-age=14400|metarobots=
+googlebot|/apple-touch-icon.png|200|0|https://dashboard.jasoncloudserver.me/apple-touch-icon.png|4818|image/png|0.193553|xrobots=|location=|cache=max-age=14400|metarobots=
+normal|/manifest.webmanifest|200|0|https://dashboard.jasoncloudserver.me/manifest.webmanifest|841|application/manifest+json; charset=utf-8|0.180666|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+googlebot|/manifest.webmanifest|200|0|https://dashboard.jasoncloudserver.me/manifest.webmanifest|841|application/manifest+json; charset=utf-8|0.194680|xrobots=noindex, nofollow|location=|cache=no-store|metarobots=
+normal|/a445cd7899914c1491d5c0dfc8e2b02d.txt|200|0|https://dashboard.jasoncloudserver.me/a445cd7899914c1491d5c0dfc8e2b02d.txt|32|text/plain; charset=utf-8|0.178324|xrobots=|location=|cache=public, max-age=3600|metarobots=
+googlebot|/a445cd7899914c1491d5c0dfc8e2b02d.txt|200|0|https://dashboard.jasoncloudserver.me/a445cd7899914c1491d5c0dfc8e2b02d.txt|32|text/plain; charset=utf-8|0.187097|xrobots=|location=|cache=public, max-age=3600|metarobots=

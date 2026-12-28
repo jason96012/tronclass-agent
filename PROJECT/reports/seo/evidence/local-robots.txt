@@ -1,0 +1,24 @@
+# jasonserver — 公開介紹頁允許檢索；後台、API、教材與代理路徑不允許爬取。
+# 私人路徑同時以 X-Robots-Tag: noindex 標示：robots.txt 只擋爬取，
+# noindex 才是要求「不要收錄」，兩件事分開做才不會互相抵銷。
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /pub/
+Disallow: /tc/
+Disallow: /course/
+Disallow: /uploads/
+Disallow: /static/
+Disallow: /bulletin-list
+Disallow: /homework
+Disallow: /scanner
+Disallow: /number
+Disallow: /radar
+Disallow: /healthz
+Disallow: /csp-report
+Disallow: /manifest.webmanifest
+Disallow: /service-worker.js
+Disallow: /.well-known/
+
+Sitemap: https://dashboard.jasoncloudserver.me/sitemap.xml

@@ -1,0 +1,38 @@
+V6 App Shell — Phase 2.3 交付清單（只含本階段新增／修改的檔案）
+產出日期：2026-12-26
+
+【測試工具（新增）】
+tools/integration_server.py      fixture 站台：真實 dashboard.html / detection_schedule.html /
+                                 真實靜態資產 / 正式 CSP，只把後端 API 換成假資料（回應帶 _fixture:true）。
+                                 ?legacy=off = 抽掉課表 legacy handler（事件順序判別測試）。
+tools/integration_acceptance.py  14 組 / 187 項斷言，全部跑真實 dashboard 與真實 switchView()。
+tools/rust_static_mirror.py      從 Rust 原始碼解析 pages.rs 常數 / static 路由 / 檔名（含 concat! bundle）。
+
+【產品程式（修改）】
+src/adapters/admin_web/static/workspace/navigation.js
+    - nativeRedirect：hostViews() 跳過、navigateTo()/onClick() 由控制器送出整頁、同網址 no-op
+    - VIEW_TRIGGER / viewTriggerOf()：手機 button[data-view] 也走控制器
+    - activateHostView()：以 #view-<name>.active 判斷，修掉「上一頁後網址與畫面不一致」
+    - finish()：導覽完成後發 tronclass:shell:navigated
+src/adapters/admin_web/static/workspace/routes.json
+    - 每條路由加 nativeRedirect（僅 timetable-view → /admin/timetable）
+src/adapters/admin_web/static/dashboard.html
+    - openTab()：canNavigate() 為真就交給 navigate()（SHELL_OWNED_V1，修掉「按取消仍被帶走」）
+    - 課表 legacy capture handler：先問控制器，問不到才自己 location.href
+src/adapters/admin_web/static/js/timetable.js
+    - 課表 capture handler：先問控制器（第二個 owner 也收斂到同一決策）
+src/adapters/admin_web/static/js/mobile-nav.js
+    - 收到 tronclass:shell:navigated 就收起「更多」面板
+
+【文件】
+NAVIGATION_ARCHITECTURE.md   §8.6 重寫（canNavigate/navigate 契約）、新增 §8.7（nativeRedirect）、
+                             §10 入口表、§12 驗證狀態
+HANDOVER.md                  新增 §1.6 Phase 2.3、更新未完成項與風險、補驗證指令
+PHASE2.3-ACCEPTANCE.md       本階段驗收報告（測試結果、6 個修掉的缺陷、TT 實測、未執行項）
+
+【重跑方式】
+python3 tools/integration_server.py --port 8790 &
+PLAYWRIGHT_BROWSERS_PATH=/opt/playwright/browsers \
+  python3 tools/integration_acceptance.py --base http://127.0.0.1:8790    # 187/187
+node tools/v6_navigation_selftest.mjs                                     # 50/50
+PLAYWRIGHT_BROWSERS_PATH=/opt/playwright/browsers python3 tools/preview_acceptance.py  # 16/16

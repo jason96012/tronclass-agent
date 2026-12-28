@@ -1,0 +1,3458 @@
+[
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=20"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 997, 'x': 260, 'y': 140} centerOffset=0"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=53 h=997 tallest=997（standalone visible=53 h=917）"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=164/294 (56%) dead=['[data-tc6-page=\"settings\"] .top', '[data-tc6-page=\"settings\"] .brand']"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=11 unresolved=[]"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=20"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 997, 'x': 260, 'y': 140} centerOffset=0"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=53 h=997 tallest=997（standalone visible=53 h=917）"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=176/294 (60%) dead=['[data-tc6-page=\"settings\"] .top', '[data-tc6-page=\"settings\"] .brand']"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=11 unresolved=[]"
+ },
+ {
+  "page": "settings",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 776, 'x': 20, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=207 h=776 tallest=384（standalone visible=207 h=776）"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=137/294 (47%) dead=['[data-tc6-page=\"settings\"] .top', '[data-tc6-page=\"settings\"] .brand']"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=11 unresolved=[]"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 776, 'x': 20, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=207 h=776 tallest=384（standalone visible=207 h=776）"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=149/294 (51%) dead=['[data-tc6-page=\"settings\"] .top', '[data-tc6-page=\"settings\"] .brand']"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=11 unresolved=[]"
+ },
+ {
+  "page": "settings",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=20"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 1058, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=153 h=1058 tallest=218（standalone visible=153 h=1113）"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=105/193 (54%) dead=['[data-tc6-page=\"blacklist\"] .top', '[data-tc6-page=\"blacklist\"] .top']"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=20"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 1058, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=153 h=1058 tallest=218（standalone visible=153 h=1113）"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=119/193 (62%) dead=['[data-tc6-page=\"blacklist\"] .top', '[data-tc6-page=\"blacklist\"] .top']"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "blacklist",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 2626, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=126 h=2626 tallest=635（standalone visible=126 h=2567）"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=105/193 (54%) dead=['[data-tc6-page=\"blacklist\"] .top', '[data-tc6-page=\"blacklist\"] .top']"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 2626, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=126 h=2626 tallest=635（standalone visible=126 h=2567）"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=119/193 (62%) dead=['[data-tc6-page=\"blacklist\"] .top', '[data-tc6-page=\"blacklist\"] .top']"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "blacklist",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 857, 'x': 260, 'y': 155} centerOffset=0"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=113 h=857 tallest=314（standalone visible=113 h=846）"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=89/145 (61%) dead=['html[data-theme=\"dark\"] [data-tc6-page=\"update-times\"]', '[data-tc6-page=\"update-times\"].shell']"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=18 unresolved=[]"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 857, 'x': 260, 'y': 155} centerOffset=0"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=113 h=857 tallest=314（standalone visible=113 h=846）"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=103/145 (71%) dead=['html[data-theme=\"light\"] [data-tc6-page=\"update-times\"]', '[data-tc6-page=\"update-times\"].shell']"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=18 unresolved=[]"
+ },
+ {
+  "page": "update-times",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1814, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=117 h=1814 tallest=760（standalone visible=117 h=1793）"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=89/145 (61%) dead=['html[data-theme=\"dark\"] [data-tc6-page=\"update-times\"]', '[data-tc6-page=\"update-times\"].shell']"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=18 unresolved=[]"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1814, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=117 h=1814 tallest=760（standalone visible=117 h=1793）"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=103/145 (71%) dead=['html[data-theme=\"light\"] [data-tc6-page=\"update-times\"]', '[data-tc6-page=\"update-times\"].shell']"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=18 unresolved=[]"
+ },
+ {
+  "page": "update-times",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 896, 'x': 260, 'y': 142} centerOffset=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=73 h=896 tallest=776（standalone visible=73 h=968）"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=127/179 (71%) dead=['body[data-tc6-page=\"detection-schedule\"]', '[data-tc6-page=\"detection-schedule\"] .top']"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 896, 'x': 260, 'y': 142} centerOffset=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=73 h=896 tallest=776（standalone visible=73 h=968）"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=134/179 (75%) dead=['body[data-tc6-page=\"detection-schedule\"]', '[data-tc6-page=\"detection-schedule\"] .top']"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1142, 'x': 20, 'y': 137} centerOffset=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=73 h=1142 tallest=1036（standalone visible=73 h=1278）"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=127/179 (71%) dead=['body[data-tc6-page=\"detection-schedule\"]', '[data-tc6-page=\"detection-schedule\"] .top']"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1142, 'x': 20, 'y': 137} centerOffset=0"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=73 h=1142 tallest=1036（standalone visible=73 h=1278）"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=134/179 (75%) dead=['body[data-tc6-page=\"detection-schedule\"]', '[data-tc6-page=\"detection-schedule\"] .top']"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "detection-schedule",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=20"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 411, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=62 h=411 tallest=680（standalone visible=62 h=491）"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=142/237 (60%) dead=['html.tron-auth-logged-out [data-tc6-page=\"activity\"]', '[data-tc6-page=\"activity\"] #loginCard .login-grid']"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=20 unresolved=[]"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=20"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 411, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=62 h=411 tallest=680（standalone visible=62 h=491）"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=150/237 (63%) dead=['html.tron-auth-logged-out [data-tc6-page=\"activity\"]', '[data-tc6-page=\"activity\"] #loginCard .login-grid']"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=20 unresolved=[]"
+ },
+ {
+  "page": "activity",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 920, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=44 h=920 tallest=473（standalone visible=48 h=884）"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=142/237 (60%) dead=['html.tron-auth-logged-out [data-tc6-page=\"activity\"]', '[data-tc6-page=\"activity\"] #loginCard .login-grid']"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=20 unresolved=[]"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 920, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=44 h=920 tallest=473（standalone visible=48 h=884）"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=150/237 (63%) dead=['html.tron-auth-logged-out [data-tc6-page=\"activity\"]', '[data-tc6-page=\"activity\"] #loginCard .login-grid']"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=20 unresolved=[]"
+ },
+ {
+  "page": "activity",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=20"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 392, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=42 h=392 tallest=201（standalone visible=42 h=418）"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=93/197 (47%) dead=['html.tron-auth-logged-out [data-tc6-page=\"logs\"]', '[data-tc6-page=\"logs\"] #loginCard .login-grid']"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=20 unresolved=[]"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=20"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 392, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=42 h=392 tallest=201（standalone visible=42 h=418）"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=101/197 (51%) dead=['html.tron-auth-logged-out [data-tc6-page=\"logs\"]', '[data-tc6-page=\"logs\"] #loginCard .login-grid']"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=20 unresolved=[]"
+ },
+ {
+  "page": "logs",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 783, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=32 h=783 tallest=296（standalone visible=32 h=765）"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=93/197 (47%) dead=['html.tron-auth-logged-out [data-tc6-page=\"logs\"]', '[data-tc6-page=\"logs\"] #loginCard .login-grid']"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=20 unresolved=[]"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 783, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=32 h=783 tallest=296（standalone visible=32 h=765）"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=101/197 (51%) dead=['html.tron-auth-logged-out [data-tc6-page=\"logs\"]', '[data-tc6-page=\"logs\"] #loginCard .login-grid']"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=20 unresolved=[]"
+ },
+ {
+  "page": "logs",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 604, 'x': 260, 'y': 155} centerOffset=0"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=33 h=604 tallest=402（standalone visible=33 h=588）"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=63/120 (52%) dead=['html[data-theme=\"dark\"] [data-tc6-page=\"devices\"]', '[data-tc6-page=\"devices\"].shell']"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 604, 'x': 260, 'y': 155} centerOffset=0"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=33 h=604 tallest=402（standalone visible=33 h=588）"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=74/120 (62%) dead=['html[data-theme=\"light\"] [data-tc6-page=\"devices\"]', '[data-tc6-page=\"devices\"].shell']"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "devices",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1011, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=33 h=1011 tallest=672（standalone visible=33 h=1001）"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=63/120 (52%) dead=['html[data-theme=\"dark\"] [data-tc6-page=\"devices\"]', '[data-tc6-page=\"devices\"].shell']"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1011, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=33 h=1011 tallest=672（standalone visible=33 h=1001）"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=74/120 (62%) dead=['html[data-theme=\"light\"] [data-tc6-page=\"devices\"]', '[data-tc6-page=\"devices\"].shell']"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "devices",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=24 standalone=20"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1140, 'h': 2710, 'x': 266, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=156 h=2710 tallest=1600（standalone visible=156 h=2601）"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=115/170 (68%) dead=['[data-tc6-page=\"notifications\"] .top', '[data-tc6-page=\"notifications\"] .brand']"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=24 standalone=20"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1140, 'h': 2710, 'x': 266, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=156 h=2710 tallest=1600（standalone visible=156 h=2601）"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=122/170 (72%) dead=['[data-tc6-page=\"notifications\"] .top', '[data-tc6-page=\"notifications\"] .brand']"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "notifications",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=12 standalone=12"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 4382, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=156 h=4382 tallest=2505（standalone visible=156 h=4251）"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=115/170 (68%) dead=['[data-tc6-page=\"notifications\"] .top', '[data-tc6-page=\"notifications\"] .brand']"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=12 standalone=12"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 4382, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=156 h=4382 tallest=2505（standalone visible=156 h=4251）"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=122/170 (72%) dead=['[data-tc6-page=\"notifications\"] .top', '[data-tc6-page=\"notifications\"] .brand']"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=10 unresolved=[]"
+ },
+ {
+  "page": "notifications",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 2025, 'x': 260, 'y': 155} centerOffset=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=169 h=2025 tallest=1232（standalone visible=169 h=2023）"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=149/231 (65%) dead=['html[data-theme=\"dark\"] [data-tc6-page=\"rest-days\"]', '[data-tc6-page=\"rest-days\"].shell']"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=18 unresolved=[]"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 2025, 'x': 260, 'y': 155} centerOffset=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=169 h=2025 tallest=1232（standalone visible=169 h=2023）"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=157/231 (68%) dead=['html[data-theme=\"light\"] [data-tc6-page=\"rest-days\"]', '[data-tc6-page=\"rest-days\"].shell']"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=18 unresolved=[]"
+ },
+ {
+  "page": "rest-days",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 935, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=84 h=935 tallest=701（standalone visible=84 h=962）"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=149/231 (65%) dead=['html[data-theme=\"dark\"] [data-tc6-page=\"rest-days\"]', '[data-tc6-page=\"rest-days\"].shell']"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=18 unresolved=[]"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=0 standalone=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 935, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=84 h=935 tallest=701（standalone visible=84 h=962）"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=157/231 (68%) dead=['html[data-theme=\"light\"] [data-tc6-page=\"rest-days\"]', '[data-tc6-page=\"rest-days\"].shell']"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=18 unresolved=[]"
+ },
+ {
+  "page": "rest-days",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=16 standalone=16"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 900, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=44 h=900 tallest=210（standalone visible=49 h=900）"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=67/121 (55%) dead=['[data-tc6-page=\"shares\"]::before', '[data-tc6-page=\"shares\"]::before']"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=16 standalone=16"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 900, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=44 h=900 tallest=210（standalone visible=49 h=900）"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=78/121 (64%) dead=['[data-tc6-page=\"shares\"]::before', '[data-tc6-page=\"shares\"]::before']"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "shares",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=16 standalone=16"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1029, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=35 h=1029 tallest=745（standalone visible=40 h=1076）"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=67/121 (55%) dead=['[data-tc6-page=\"shares\"]::before', '[data-tc6-page=\"shares\"]::before']"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=16 standalone=16"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1029, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=35 h=1029 tallest=745（standalone visible=40 h=1076）"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=78/121 (64%) dead=['[data-tc6-page=\"shares\"]::before', '[data-tc6-page=\"shares\"]::before']"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "shares",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=16 standalone=20"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 621, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=82 h=621 tallest=191（standalone visible=90 h=684）"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=122/169 (72%) dead=['[data-tc6-page=\"suspensions\"]::before', '[data-tc6-page=\"suspensions\"]::before']"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=16 standalone=20"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 621, 'x': 260, 'y': 153} centerOffset=0"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=82 h=621 tallest=191（standalone visible=90 h=684）"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=133/169 (79%) dead=['[data-tc6-page=\"suspensions\"]::before', '[data-tc6-page=\"suspensions\"]::before']"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "suspensions",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=14 standalone=14"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1482, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=90 h=1482 tallest=530（standalone visible=98 h=1539）"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=122/169 (72%) dead=['[data-tc6-page=\"suspensions\"]::before', '[data-tc6-page=\"suspensions\"]::before']"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=14 standalone=14"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 1482, 'x': 20, 'y': 150} centerOffset=0"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=90 h=1482 tallest=530（standalone visible=98 h=1539）"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=133/169 (79%) dead=['[data-tc6-page=\"suspensions\"]::before', '[data-tc6-page=\"suspensions\"]::before']"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=0 unresolved=[]"
+ },
+ {
+  "page": "suspensions",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=18 standalone=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 900, 'x': 260, 'y': 171} centerOffset=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=17 h=900 tallest=315（standalone visible=136 h=848）"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=27/41 (66%) dead=['html:not([data-theme=\"light\"]) [data-tc6-page=\"health\"] .she', 'html[data-theme=\"dark\"] [data-tc6-page=\"health\"] .shell']"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=6 unresolved=[]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=18 standalone=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 900, 'x': 260, 'y': 171} centerOffset=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=17 h=900 tallest=315（standalone visible=136 h=848）"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=29/41 (71%) dead=['[data-tc6-page=\"health\"] a:focus-visible', '[data-tc6-page=\"health\"] .rollcall-alert-v2-backdrop.visible']"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=6 unresolved=[]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=18 standalone=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 844, 'x': 20, 'y': 168} centerOffset=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=17 h=844 tallest=508（standalone visible=91 h=1382）"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=27/41 (66%) dead=['html:not([data-theme=\"light\"]) [data-tc6-page=\"health\"] .she', 'html[data-theme=\"dark\"] [data-tc6-page=\"health\"] .shell']"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=6 unresolved=[]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=18 standalone=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 844, 'x': 20, 'y': 168} centerOffset=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=17 h=844 tallest=508（standalone visible=91 h=1382）"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=29/41 (71%) dead=['[data-tc6-page=\"health\"] a:focus-visible', '[data-tc6-page=\"health\"] .rollcall-alert-v2-backdrop.visible']"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=6 unresolved=[]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ }
+]

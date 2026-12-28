@@ -1,0 +1,14 @@
+# 各分支 HEAD
+main                       8dd9bfc  ptero auto-sync 2026-12-26T15:03:20Z
+feat/ui-ds12-final         30e6c98  feat(phase5.2): 全站安全性、權限及資料隔離稽核（269 路由矩陣、2 個真缺陷已修）
+fix/seo-indexability       6e4f7c1  fix(seo): 修正索引政策矛盾並補齊公開首頁內容（SEO_ROBOTS_V2 / fix140）
+
+# 未 push 的 commit（main..feat/ui-ds12-final）
+30e6c98 2026-12-28 feat(phase5.2): 全站安全性、權限及資料隔離稽核（269 路由矩陣、2 個真缺陷已修）
+5536217 2026-12-28 feat(phase5.1): 全站功能與使用者情境驗收（76 PASS／4 BLOCKED，修 2 個真缺陷）
+01ce6cd 2026-12-28 docs(phase4.6.1): ACCEPTANCE 補上程式碼 commit 98beaf2 與交付位置
+98beaf2 2026-12-28 feat(ui): Phase 4.6.1 全站 DS-1.2 統一（8 頁接入 --ds-* 色票層、20 頁稽核 880/880）
+deb9908 2026-12-28 chore(ui): Phase 4.5/4.6 checkpoint（12 頁 DS-1.2、CSS 收斂、測試與預覽）
+6e4f7c1 2026-12-28 fix(seo): 修正索引政策矛盾並補齊公開首頁內容（SEO_ROBOTS_V2 / fix140）
+
+# 全歷史 commit 數：461（起點 d967922 2026-08-22）

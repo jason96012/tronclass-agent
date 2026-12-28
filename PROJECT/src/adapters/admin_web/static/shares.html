@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>分享連結管理</title>
+<script defer src="/admin/static/js/qrcode.min.js"></script>
+<script defer src="/admin/static/js/shares-admin.js"></script>
+<link rel="stylesheet" href="/admin/static/workspace/pages/shares.css">
+</head>
+<body>
+<div class="wrap" data-tc6-page="shares" data-workspace-content>
+  <h1>分享連結管理</h1>
+  <div class="sub">此頁僅管理員可見。列出所有已發出的免登入分享連結，可複製、產生 QR code 或撤銷。</div>
+  <div class="toolbar">
+    <button id="refresh" class="primary" type="button">重新整理</button>
+    <a href="/admin/files"><button type="button">回雲端硬碟</button></a>
+  </div>
+  <div id="content"><div class="empty">載入中…</div></div>
+</div>
+<script defer src="/admin/static/workspace/pages/shares.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>

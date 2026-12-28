@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://dashboard.jasoncloudserver.me/admin/bulletins">
+<title>課程公告｜Tronclass Dashboard</title>
+<meta name="description" content="Tronclass 課程公告頁面：查看課程公告、AI 摘要與翻譯、附件下載與預覽。支援 LINE、Discord 推播通知。">
+<link rel="stylesheet" href="/admin/static/mobile-navigation.css">
+<link rel="stylesheet" href="/admin/static/workspace/pages/bulletins.css">
+</head>
+<body data-section="bulletins">
+<div class="wrap" data-tc6-page="bulletins">
+  <header class="top">
+    <h1 class="bl-mobile-title">學校公告</h1>
+    <div class="bl-brand"><span class="bl-logo" aria-hidden="true">T</span><div><h1>Tronclass</h1><small>課程公告</small></div></div>
+    <a class="back" href="/admin/dashboard" title="回控制台"><span class="txt">回控制台</span></a>
+  </header>
+  <div data-workspace-content>
+  <div class="bl-page-toolbar" role="group" aria-label="公告工具列">
+    <span class="count" id="count"></span>
+    <button class="btn hidden-init" id="publishBtn" type="button">＋ 發佈</button>
+    <button class="btn primary" id="refresh" aria-label="重新整理" type="button"><svg style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7"/></svg>重新整理</button>
+  </div>
+<div class="pubform hidden-init" id="pubForm">
+    <input id="pubTitle" placeholder="公告標題" maxlength="80">
+    <textarea id="pubContent" rows="4" placeholder="公告內容"></textarea>
+    <div class="pubrow"><span class="spacer"></span><button class="btn" id="pubCancel" type="button">取消</button><button class="btn primary" id="pubSubmit" type="button">發佈</button></div>
+  </div>
+  <div class="bl-tools">
+    <button type="button" id="blUnread">未讀</button>
+    <button type="button" id="blAll">全部</button>
+    <select id="blCourse" aria-label="選擇課程"></select>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="list" id="list"><div class="skel"></div><div class="skel"></div></div>
+</div>
+
+</div>
+<!-- BULLETIN_PANEL_V1（fix53）：公告卡片改為面板內閱讀（原本是開新分頁走 /admin/tc-go 代理）。 -->
+<script defer src="/admin/static/workspace/pages/bulletins.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>

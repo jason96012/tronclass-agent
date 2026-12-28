@@ -1,0 +1,290 @@
+[
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=18 standalone=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 900, 'x': 260, 'y': 171} centerOffset=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=17 h=900 tallest=315（standalone visible=136 h=848）"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=26/40 (65%) dead=['html:not([data-theme=\"light\"]) [data-tc6-page=\"health\"] .she', 'html[data-theme=\"dark\"] [data-tc6-page=\"health\"] .shell']"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=6 unresolved=[]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=18 standalone=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 1152, 'h': 900, 'x': 260, 'y': 171} centerOffset=0"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=17 h=900 tallest=315（standalone visible=136 h=848）"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=28/40 (70%) dead=['[data-tc6-page=\"health\"] a:focus-visible', '[data-tc6-page=\"health\"] .rollcall-alert-v2-backdrop.visible']"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=6 unresolved=[]"
+ },
+ {
+  "page": "health",
+  "view": "desktop",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=18 standalone=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 844, 'x': 20, 'y': 168} centerOffset=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=17 h=844 tallest=508（standalone visible=91 h=1382）"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=26/40 (65%) dead=['html:not([data-theme=\"light\"]) [data-tc6-page=\"health\"] .she', 'html[data-theme=\"dark\"] [data-tc6-page=\"health\"] .shell']"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=6 unresolved=[]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "light",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "零 pageerror（standalone＋shell）",
+  "ok": true,
+  "detail": "[][]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "水平溢出 = 0",
+  "ok": true,
+  "detail": "overflowX=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面根節點內距未被宿主 CSS 汙染（差 < 32px）",
+  "ok": true,
+  "detail": "shell=18 standalone=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區寬度 >= 70% 視窗（或水平置中）",
+  "ok": true,
+  "detail": "{'w': 350, 'h': 844, 'x': 20, 'y': 168} centerOffset=0"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "內容區有可見節點且未塌陷",
+  "ok": true,
+  "detail": "visible=17 h=844 tallest=508（standalone visible=91 h=1382）"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 已載入",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 CSS 規則實際命中 >= 25%（且 >= 20 條）",
+  "ok": true,
+  "detail": "hit=28/40 (70%) dead=['[data-tc6-page=\"health\"] a:focus-visible', '[data-tc6-page=\"health\"] .rollcall-alert-v2-backdrop.visible']"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "頁面 root 自訂屬性全部解析得到值",
+  "ok": true,
+  "detail": "found=6 unresolved=[]"
+ },
+ {
+  "page": "health",
+  "view": "mobile",
+  "scheme": "dark",
+  "check": "隱藏控制項沒有露出來",
+  "ok": true,
+  "detail": "[]"
+ }
+]

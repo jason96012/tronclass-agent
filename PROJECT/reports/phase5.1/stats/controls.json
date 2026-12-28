@@ -1,0 +1,4052 @@
+{
+ "dashboard": {
+  "url": "/admin/dashboard",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.tc-icon[切換深淺主題]",
+     "label": "切換深淺主題",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-icon[帳號與系統狀態]",
+     "label": "帳號與系統狀態",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#logoutBtn.secondary[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#railToggle[收合側欄]",
+     "label": "收合側欄",
+     "disabled": false,
+     "id": "railToggle"
+    },
+    {
+     "key": "button.tab.active[總覽]",
+     "label": "總覽",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[帳號管理]",
+     "label": "帳號管理",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[點名監控]",
+     "label": "點名監控",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "disabled": false,
+     "id": "radarDesktopLink"
+    },
+    {
+     "key": "button.tab[課表]",
+     "label": "課表",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "disabled": false,
+     "id": "homeworkReminderTab"
+    },
+    {
+     "key": "button.tab[教材]",
+     "label": "教材",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "disabled": false,
+     "id": "bulletinsTab"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "disabled": false,
+     "id": "creditsTab"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "disabled": false,
+     "id": "aiChatTab"
+    },
+    {
+     "key": "button#appSettingsGearTab.tab.app-settings-tab[設定]",
+     "label": "設定",
+     "disabled": false,
+     "id": "appSettingsGearTab"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "disabled": false,
+     "id": "detectionScheduleDesktopLink"
+    },
+    {
+     "key": "button.tab[系統維護]",
+     "label": "系統維護",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看課表 ↗]",
+     "label": "查看課表 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看全部 ↗]",
+     "label": "查看全部 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#forceAll[立即檢查全部帳號]",
+     "label": "立即檢查全部帳號",
+     "disabled": false,
+     "id": "forceAll"
+    },
+    {
+     "key": "button#startAll[全部開始監控]",
+     "label": "全部開始監控",
+     "disabled": false,
+     "id": "startAll"
+    },
+    {
+     "key": "button#reauthAll[全部重新登入]",
+     "label": "全部重新登入",
+     "disabled": false,
+     "id": "reauthAll"
+    },
+    {
+     "key": "button[帳號管理 ↗]",
+     "label": "帳號管理 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obClose.ob-close[關閉]",
+     "label": "關閉",
+     "disabled": false,
+     "id": "obClose"
+    },
+    {
+     "key": "button.ob-dot.active[第 1 步]",
+     "label": "第 1 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 2 步]",
+     "label": "第 2 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 3 步]",
+     "label": "第 3 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 4 步]",
+     "label": "第 4 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 5 步]",
+     "label": "第 5 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 6 步]",
+     "label": "第 6 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obNext.ob-btn.primary[下一步]",
+     "label": "下一步",
+     "disabled": false,
+     "id": "obNext"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc-icon[通知設定]",
+     "label": "通知設定",
+     "href": "/admin/notifications"
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "href": "/admin/radar"
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "href": "/admin/bulletins"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "href": "/admin/ai"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "href": "/admin/detection-schedule"
+    },
+    {
+     "key": "a#homeworkQuickLink.ov-feature[作業截止倒數↗]",
+     "label": "作業截止倒數↗",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#creditsQuickLink.ov-feature[學分狀態↗]",
+     "label": "學分狀態↗",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#activityLink.ov-feature[登入與檔案紀錄↗]",
+     "label": "登入與檔案紀錄↗",
+     "href": "/admin/activity"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#overviewPause[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "overviewPause"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#overviewAmbient[關閉極淡柔和]",
+     "label": "關閉極淡柔和",
+     "id": "overviewAmbient",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "files": {
+  "url": "/admin/files",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#refresh.button.secondary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refresh"
+    },
+    {
+     "key": "button#newBtn.new-btn[＋ 新增教材]",
+     "label": "＋ 新增教材",
+     "disabled": false,
+     "id": "newBtn"
+    },
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#navAll.active[全部教材]",
+     "label": "全部教材",
+     "disabled": false,
+     "id": "navAll"
+    },
+    {
+     "key": "button#importHere.button.secondary[從 iClass 自動下載當學期教材]",
+     "label": "從 iClass 自動下載當學期教材",
+     "disabled": false,
+     "id": "importHere"
+    },
+    {
+     "key": "button#manageShares.button.secondary[管理所有分享連結]",
+     "label": "管理所有分享連結",
+     "disabled": false,
+     "id": "manageShares"
+    },
+    {
+     "key": "button[[FIXTURE]]",
+     "label": "[FIXTURE]",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[ch01]",
+     "label": "ch01",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#uploadHere.button.primary[上傳檔案（可一次選多個）]",
+     "label": "上傳檔案（可一次選多個）",
+     "disabled": false,
+     "id": "uploadHere"
+    },
+    {
+     "key": "button.drive-menu[資料夾操作]",
+     "label": "資料夾操作",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#gridView.button.secondary[格狀]",
+     "label": "格狀",
+     "disabled": false,
+     "id": "gridView"
+    },
+    {
+     "key": "button#listView.button.secondary[清單]",
+     "label": "清單",
+     "disabled": false,
+     "id": "listView"
+    },
+    {
+     "key": "button.drive-menu[檔案操作]",
+     "label": "檔案操作",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.file-head[報告.docx]",
+     "label": "報告.docx",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.drive-menu[檔案操作]",
+     "label": "檔案操作",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.file-head[講義.pdf]",
+     "label": "講義.pdf",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.drive-menu[檔案操作]",
+     "label": "檔案操作",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.file-head[講義.txt]",
+     "label": "講義.txt",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a#dashboardLink.button.primary[回總覽 控制台]",
+     "label": "回總覽 控制台",
+     "href": "/admin#overview"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#search[搜尋教材與資料夾]",
+     "label": "搜尋教材與資料夾",
+     "type": "search",
+     "id": "search"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#sortBy[排序方式]",
+     "label": "排序方式",
+     "id": "sortBy",
+     "options": 6
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "ai": {
+  "url": "/admin/ai",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button.tab.active[對話紀錄]",
+     "label": "對話紀錄",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[模型]",
+     "label": "模型",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[opencode]",
+     "label": "opencode",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#newSessionBtn.btn.btn-primary[新增對話]",
+     "label": "新增對話",
+     "disabled": false,
+     "id": "newSessionBtn"
+    },
+    {
+     "key": "button#menuBtn.icon-btn.mobile-menu-btn[開啟選單]",
+     "label": "開啟選單",
+     "disabled": false,
+     "id": "menuBtn"
+    },
+    {
+     "key": "button#modelPickerBtn.btn.btn-secondary[nvidia/nemotron-3-super-120b-a12b ▾]",
+     "label": "nvidia/nemotron-3-super-120b-a12b ▾",
+     "disabled": false,
+     "id": "modelPickerBtn"
+    },
+    {
+     "key": "button#opencodeToggle.icon-btn[開啟 opencode 面板]",
+     "label": "開啟 opencode 面板",
+     "disabled": false,
+     "id": "opencodeToggle"
+    },
+    {
+     "key": "button#rightSidebarToggle.icon-btn[切換右側面板]",
+     "label": "切換右側面板",
+     "disabled": false,
+     "id": "rightSidebarToggle"
+    },
+    {
+     "key": "button.suggestion-chip[列出工作區的檔案結構]",
+     "label": "列出工作區的檔案結構",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.suggestion-chip[讀取 AGENTS.md 並摘要其中的規則]",
+     "label": "讀取 AGENTS.md 並摘要其中的規則",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.suggestion-chip[寫一個計算平均數的 Python 腳本]",
+     "label": "寫一個計算平均數的 Python 腳本",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.suggestion-chip[解釋這個專案目前有哪些檔案]",
+     "label": "解釋這個專案目前有哪些檔案",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#attachBtn.icon-btn[附加檔案]",
+     "label": "附加檔案",
+     "disabled": false,
+     "id": "attachBtn"
+    },
+    {
+     "key": "button#sendBtn.icon-btn.send-btn[發送訊息]",
+     "label": "發送訊息",
+     "disabled": false,
+     "id": "sendBtn"
+    }
+   ],
+   "links": [],
+   "inputs": [
+    {
+     "key": "input#sessionSearch.input.input-sm[搜尋對話]",
+     "label": "搜尋對話",
+     "type": "search",
+     "id": "sessionSearch"
+    },
+    {
+     "key": "textarea#composerInput[訊息輸入]",
+     "label": "訊息輸入",
+     "type": "textarea",
+     "id": "composerInput"
+    }
+   ],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "detection-schedule": {
+  "url": "/admin/detection-schedule",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#save.primary[儲存設定]",
+     "label": "儲存設定",
+     "disabled": false,
+     "id": "save"
+    },
+    {
+     "key": "button#reload.button[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "reload"
+    }
+   ],
+   "links": [
+    {
+     "key": "a#backDashboard[回總覽 總覽]",
+     "label": "回總覽 總覽",
+     "href": "/admin#overview"
+    },
+    {
+     "key": "a.button[編輯課表]",
+     "label": "編輯課表",
+     "href": "/admin/timetable"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#enabled[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "enabled"
+    },
+    {
+     "key": "input#dsBefore[]",
+     "label": "",
+     "type": "number",
+     "id": "dsBefore"
+    },
+    {
+     "key": "input#dsAfter[]",
+     "label": "",
+     "type": "number",
+     "id": "dsAfter"
+    },
+    {
+     "key": "input#outside[]",
+     "label": "",
+     "type": "number",
+     "id": "outside"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#account[demo-account · [FIXTURE] 示範帳號 Ademo-acco]",
+     "label": "demo-account · [FIXTURE] 示範帳號 Ademo-acco",
+     "id": "account",
+     "options": 2
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "health": {
+  "url": "/admin/health",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.tc-icon[切換深淺主題]",
+     "label": "切換深淺主題",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-icon[帳號與系統狀態]",
+     "label": "帳號與系統狀態",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#logoutBtn.secondary[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#railToggle[收合側欄]",
+     "label": "收合側欄",
+     "disabled": false,
+     "id": "railToggle"
+    },
+    {
+     "key": "button.tab[總覽]",
+     "label": "總覽",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[帳號管理]",
+     "label": "帳號管理",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[點名監控]",
+     "label": "點名監控",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "disabled": false,
+     "id": "radarDesktopLink"
+    },
+    {
+     "key": "button.tab[課表]",
+     "label": "課表",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "disabled": false,
+     "id": "homeworkReminderTab"
+    },
+    {
+     "key": "button.tab[教材]",
+     "label": "教材",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "disabled": false,
+     "id": "bulletinsTab"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "disabled": false,
+     "id": "creditsTab"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "disabled": false,
+     "id": "aiChatTab"
+    },
+    {
+     "key": "button#appSettingsGearTab.tab.app-settings-tab[設定]",
+     "label": "設定",
+     "disabled": false,
+     "id": "appSettingsGearTab"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "disabled": false,
+     "id": "detectionScheduleDesktopLink"
+    },
+    {
+     "key": "button.tab.active[系統維護]",
+     "label": "系統維護",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#maintRefresh.secondary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "maintRefresh"
+    },
+    {
+     "key": "button#maintCheck[一鍵檢查]",
+     "label": "一鍵檢查",
+     "disabled": false,
+     "id": "maintCheck"
+    },
+    {
+     "key": "button#maintReloadAll.secondary[重新整理全部]",
+     "label": "重新整理全部",
+     "disabled": false,
+     "id": "maintReloadAll"
+    },
+    {
+     "key": "button#maintCopyDiag.secondary[複製診斷摘要]",
+     "label": "複製診斷摘要",
+     "disabled": false,
+     "id": "maintCopyDiag"
+    },
+    {
+     "key": "button#maintStopAll.danger[全部暫停]",
+     "label": "全部暫停",
+     "disabled": false,
+     "id": "maintStopAll"
+    },
+    {
+     "key": "button#maintToggleRaw.secondary[顯示/隱藏]",
+     "label": "顯示/隱藏",
+     "disabled": false,
+     "id": "maintToggleRaw"
+    },
+    {
+     "key": "button#obClose.ob-close[關閉]",
+     "label": "關閉",
+     "disabled": false,
+     "id": "obClose"
+    },
+    {
+     "key": "button.ob-dot.active[第 1 步]",
+     "label": "第 1 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 2 步]",
+     "label": "第 2 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 3 步]",
+     "label": "第 3 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 4 步]",
+     "label": "第 4 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 5 步]",
+     "label": "第 5 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 6 步]",
+     "label": "第 6 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obNext.ob-btn.primary[下一步]",
+     "label": "下一步",
+     "disabled": false,
+     "id": "obNext"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc-icon[通知設定]",
+     "label": "通知設定",
+     "href": "/admin/notifications"
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "href": "/admin/radar"
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "href": "/admin/bulletins"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "href": "/admin/ai"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "href": "/admin/detection-schedule"
+    },
+    {
+     "key": "a#maintLogs.button.secondary[登入與檔案紀錄]",
+     "label": "登入與檔案紀錄",
+     "href": "/admin/activity"
+    },
+    {
+     "key": "a#maintBlacklist.button.secondary[黑名單]",
+     "label": "黑名單",
+     "href": "/admin/blacklist"
+    }
+   ],
+   "inputs": [],
+   "selects": [
+    {
+     "key": "select#maintTrendRange[最近 1 小時最近 6 小時最近 24 小時]",
+     "label": "最近 1 小時最近 6 小時最近 24 小時",
+     "id": "maintTrendRange",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "logs": {
+  "url": "/admin/logs",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#logoutBtn.button.danger[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#refresh.button.secondary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refresh"
+    }
+   ],
+   "links": [
+    {
+     "key": "a#backDashboardBtn.button.primary[返回控制台]",
+     "label": "返回控制台",
+     "href": "/admin"
+    },
+    {
+     "key": "a.tc6-back[← 返回維護工具]",
+     "label": "← 返回維護工具",
+     "href": "http://127.0.0.1:8790/admin#maintenance"
+    },
+    {
+     "key": "a[維護工具]",
+     "label": "維護工具",
+     "href": "http://127.0.0.1:8790/admin#maintenance"
+    },
+    {
+     "key": "a#pageBackDashboardBtn.button.secondary[返回控制台]",
+     "label": "返回控制台",
+     "href": "/admin#overview"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#sysSearch[]",
+     "label": "",
+     "type": "search",
+     "id": "sysSearch"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#sysLevelFilter[全部等級 INFO (正常) WARN (警告) ERROR (錯誤)]",
+     "label": "全部等級 INFO (正常) WARN (警告) ERROR (錯誤)",
+     "id": "sysLevelFilter",
+     "options": 4
+    },
+    {
+     "key": "select#sysSourceFilter[全部來源 前端錯誤回報 監控看門狗 程式 panic]",
+     "label": "全部來源 前端錯誤回報 監控看門狗 程式 panic",
+     "id": "sysSourceFilter",
+     "options": 4
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "radar": {
+  "url": "/admin/radar",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#reloadBtn.secondary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "reloadBtn"
+    },
+    {
+     "key": "button#dashBtn.secondary.back[回總覽]",
+     "label": "回總覽",
+     "disabled": false,
+     "id": "dashBtn"
+    },
+    {
+     "key": "button.secondary[上移]",
+     "label": "上移",
+     "disabled": true,
+     "id": ""
+    },
+    {
+     "key": "button.secondary[下移]",
+     "label": "下移",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.secondary[刪除這一組]",
+     "label": "刪除這一組",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.secondary[上移]",
+     "label": "上移",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.secondary[下移]",
+     "label": "下移",
+     "disabled": true,
+     "id": ""
+    },
+    {
+     "key": "button.secondary[刪除這一組]",
+     "label": "刪除這一組",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.secondary[把這一組變成一般的座標]",
+     "label": "把這一組變成一般的座標",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#addCoordBtn.secondary[＋ 新增座標]",
+     "label": "＋ 新增座標",
+     "disabled": false,
+     "id": "addCoordBtn"
+    },
+    {
+     "key": "button#saveBtn[儲存設定]",
+     "label": "儲存設定",
+     "disabled": false,
+     "id": "saveBtn"
+    },
+    {
+     "key": "button#resetBtn.secondary[回到設定檔預設]",
+     "label": "回到設定檔預設",
+     "disabled": false,
+     "id": "resetBtn"
+    },
+    {
+     "key": "button#locateBtn[取得目前位置]",
+     "label": "取得目前位置",
+     "disabled": false,
+     "id": "locateBtn"
+    },
+    {
+     "key": "button#clearLocBtn.secondary[清除]",
+     "label": "清除",
+     "disabled": false,
+     "id": "clearLocBtn"
+    }
+   ],
+   "links": [],
+   "inputs": [
+    {
+     "key": "input[緯度（第 1 組）]",
+     "label": "緯度（第 1 組）",
+     "type": "number",
+     "id": ""
+    },
+    {
+     "key": "input[經度（第 1 組）]",
+     "label": "經度（第 1 組）",
+     "type": "number",
+     "id": ""
+    },
+    {
+     "key": "input[緯度（第 2 組）]",
+     "label": "緯度（第 2 組）",
+     "type": "number",
+     "id": ""
+    },
+    {
+     "key": "input[經度（第 2 組）]",
+     "label": "經度（第 2 組）",
+     "type": "number",
+     "id": ""
+    },
+    {
+     "key": "input#accuracyInput[]",
+     "label": "",
+     "type": "number",
+     "id": "accuracyInput"
+    },
+    {
+     "key": "input#altitudeInput[]",
+     "label": "",
+     "type": "number",
+     "id": "altitudeInput"
+    },
+    {
+     "key": "input#useDeviceChk[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "useDeviceChk"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#providerSelect[[FIXTURE] 台灣科技大學[FIXTURE] 台北商業大學]",
+     "label": "[FIXTURE] 台灣科技大學[FIXTURE] 台北商業大學",
+     "id": "providerSelect",
+     "options": 2
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "radar-input": {
+  "url": "/admin/radar/input",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#reloadBtn.secondary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "reloadBtn"
+    },
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button[1. 25.037300, 121.431500]",
+     "label": "1. 25.037300, 121.431500",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#locateBtn.secondary[使用目前位置]",
+     "label": "使用目前位置",
+     "disabled": false,
+     "id": "locateBtn"
+    },
+    {
+     "key": "button#submitBtn[送出座標]",
+     "label": "送出座標",
+     "disabled": false,
+     "id": "submitBtn"
+    },
+    {
+     "key": "button.secondary[帶入已送出座標]",
+     "label": "帶入已送出座標",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[只送這一場]",
+     "label": "只送這一場",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.secondary[帶入已送出座標]",
+     "label": "帶入已送出座標",
+     "disabled": true,
+     "id": ""
+    },
+    {
+     "key": "button[只送這一場]",
+     "label": "只送這一場",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc6-back[← 返回雷達點名]",
+     "label": "← 返回雷達點名",
+     "href": "http://127.0.0.1:8790/admin/radar"
+    },
+    {
+     "key": "a[雷達點名]",
+     "label": "雷達點名",
+     "href": "http://127.0.0.1:8790/admin/radar"
+    },
+    {
+     "key": "a#backRadar.btn.secondary[回雷達設定]",
+     "label": "回雷達設定",
+     "href": "/admin/radar"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#latInput[]",
+     "label": "",
+     "type": "text",
+     "id": "latInput"
+    },
+    {
+     "key": "input#lonInput[]",
+     "label": "",
+     "type": "text",
+     "id": "lonInput"
+    },
+    {
+     "key": "input#addToPanel[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "addToPanel"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#providerSelect[[FIXTURE] 台灣科技大學[FIXTURE] 台北商業大學]",
+     "label": "[FIXTURE] 台灣科技大學[FIXTURE] 台北商業大學",
+     "id": "providerSelect",
+     "options": 2
+    },
+    {
+     "key": "select#targetSelect[目前所有等待中的雷達點名 指定一場點名 只存進面板設定（不送）]",
+     "label": "目前所有等待中的雷達點名 指定一場點名 只存進面板設定（不送）",
+     "id": "targetSelect",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "timetable": {
+  "url": "/admin/timetable",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#reloadBtn[重新讀取]",
+     "label": "重新讀取",
+     "disabled": false,
+     "id": "reloadBtn"
+    },
+    {
+     "key": "button#wallpaperBtn[匯出桌布]",
+     "label": "匯出桌布",
+     "disabled": false,
+     "id": "wallpaperBtn"
+    },
+    {
+     "key": "button#editBtn.primary[編輯課表]",
+     "label": "編輯課表",
+     "disabled": false,
+     "id": "editBtn"
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 演算法 ｜ A101 ｜ [FIXTURE] 王老師]",
+     "label": "[FIXTURE] 演算法 ｜ A101 ｜ [FIXTURE] 王老師",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 作業系統 ｜ A203 ｜ [FIXTURE] 張老師]",
+     "label": "[FIXTURE] 作業系統 ｜ A203 ｜ [FIXTURE] 張老師",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 通識：邏輯與思辨 ｜ C305 ｜ [FIXTURE] 陳老]",
+     "label": "[FIXTURE] 通識：邏輯與思辨 ｜ C305 ｜ [FIXTURE] 陳老",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 資料庫系統 ｜ B202 ｜ [FIXTURE] 李老師]",
+     "label": "[FIXTURE] 資料庫系統 ｜ B202 ｜ [FIXTURE] 李老師",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 專題實作 ｜ D108 ｜ [FIXTURE] 林老師]",
+     "label": "[FIXTURE] 專題實作 ｜ D108 ｜ [FIXTURE] 林老師",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a#backDashboard.button.primary[回控制台]",
+     "label": "回控制台",
+     "href": "/admin"
+    }
+   ],
+   "inputs": [],
+   "selects": [
+    {
+     "key": "select#accountSelect[課表帳號]",
+     "label": "課表帳號",
+     "id": "accountSelect",
+     "options": 2
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "homework": {
+  "url": "/admin/homework",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#refreshBtn.pill-btn.refresh[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refreshBtn"
+    },
+    {
+     "key": "button.filter-tab.active[⏳ 未繳交 1]",
+     "label": "⏳ 未繳交 1",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.filter-tab[🚨 24h 緊急 0]",
+     "label": "🚨 24h 緊急 0",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.filter-tab[📋 全部 3]",
+     "label": "📋 全部 3",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.filter-tab[已繳交 1]",
+     "label": "已繳交 1",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.filter-tab[🚫 已逾期 1]",
+     "label": "🚫 已逾期 1",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.filter-tab[🔓 無期限 0]",
+     "label": "🔓 無期限 0",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.hw-complete-btn[標記為已完成，停止截止提醒]",
+     "label": "標記為已完成，停止截止提醒",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-open-btn[在面板內查看作業內容與附件（不需登入 iClass）]",
+     "label": "在面板內查看作業內容與附件（不需登入 iClass）",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a#backDashboard.hw-back[回總覽]",
+     "label": "回總覽",
+     "href": "/admin#overview"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#searchInput[搜尋作業]",
+     "label": "搜尋作業",
+     "type": "search",
+     "id": "searchInput"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#accountSelect.hw-row-select[切換帳號]",
+     "label": "切換帳號",
+     "id": "accountSelect",
+     "options": 2
+    },
+    {
+     "key": "select#semesterScope[學期範圍]",
+     "label": "學期範圍",
+     "id": "semesterScope",
+     "options": 2
+    },
+    {
+     "key": "select#courseFilter[課程篩選]",
+     "label": "課程篩選",
+     "id": "courseFilter",
+     "options": 3
+    },
+    {
+     "key": "select#sortFilter[排序依據]",
+     "label": "排序依據",
+     "id": "sortFilter",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "bulletins": {
+  "url": "/admin/bulletins",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#publishBtn.btn.hidden-init[＋ 發佈]",
+     "label": "＋ 發佈",
+     "disabled": false,
+     "id": "publishBtn"
+    },
+    {
+     "key": "button#refresh.btn.primary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refresh"
+    },
+    {
+     "key": "button#showReadChip.chip.ghost[顯示已閱讀（1）]",
+     "label": "顯示已閱讀（1）",
+     "disabled": false,
+     "id": "showReadChip"
+    },
+    {
+     "key": "button.chip.active[全部]",
+     "label": "全部",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.chip[[FIXTURE] 演算法]",
+     "label": "[FIXTURE] 演算法",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.chip[[FIXTURE] 資料結構]",
+     "label": "[FIXTURE] 資料結構",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.smbtn[摘要]",
+     "label": "摘要",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tcinfo[在面板內看這則公告的完整內容（不開新分頁、不需登入 iClass）]",
+     "label": "在面板內看這則公告的完整內容（不開新分頁、不需登入 iClass）",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.trbtn[翻譯]",
+     "label": "翻譯",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.readbtn[✓ 已閱讀]",
+     "label": "✓ 已閱讀",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a.back[回控制台]",
+     "label": "回控制台",
+     "href": "/admin/dashboard"
+    }
+   ],
+   "inputs": [],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "credits": {
+  "url": "/admin/credits",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#syncBtn.primary[立即同步]",
+     "label": "立即同步",
+     "disabled": false,
+     "id": "syncBtn"
+    }
+   ],
+   "links": [
+    {
+     "key": "a[回總覽 總覽]",
+     "label": "回總覽 總覽",
+     "href": "/admin#overview"
+    }
+   ],
+   "inputs": [],
+   "selects": [
+    {
+     "key": "select#accountSel[選擇帳號]",
+     "label": "選擇帳號",
+     "id": "accountSel",
+     "options": 2
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "devices": {
+  "url": "/admin/devices",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#refreshBtn.button[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refreshBtn"
+    },
+    {
+     "key": "button#revokeOthersBtn.button.danger[登出其他所有裝置]",
+     "label": "登出其他所有裝置",
+     "disabled": false,
+     "id": "revokeOthersBtn"
+    },
+    {
+     "key": "button.button.danger[登出此裝置]",
+     "label": "登出此裝置",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc6-back[← 返回個人設定]",
+     "label": "← 返回個人設定",
+     "href": "http://127.0.0.1:8790/admin/settings"
+    },
+    {
+     "key": "a[個人設定]",
+     "label": "個人設定",
+     "href": "http://127.0.0.1:8790/admin/settings"
+    },
+    {
+     "key": "a#backSettings[返回設定]",
+     "label": "返回設定",
+     "href": "/admin/settings"
+    }
+   ],
+   "inputs": [],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "blacklist": {
+  "url": "/admin/blacklist",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#reload[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "reload"
+    },
+    {
+     "key": "button#geoRequestsClearAll.danger[清空並恢復通知]",
+     "label": "清空並恢復通知",
+     "disabled": true,
+     "id": "geoRequestsClearAll"
+    },
+    {
+     "key": "button.copy-ip[複製 IP]",
+     "label": "複製 IP",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.danger[解除封鎖]",
+     "label": "解除封鎖",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.copy-ip[複製 IP]",
+     "label": "複製 IP",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.danger[解除封鎖]",
+     "label": "解除封鎖",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.danger[放行 30 天]",
+     "label": "放行 30 天",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.danger[放行 30 天]",
+     "label": "放行 30 天",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#blockAll.danger[一鍵封鎖未封鎖的 IP]",
+     "label": "一鍵封鎖未封鎖的 IP",
+     "disabled": true,
+     "id": "blockAll"
+    }
+   ],
+   "links": [
+    {
+     "key": "a#blacklistBackDashboard[回總覽 總覽]",
+     "label": "回總覽 總覽",
+     "href": "/admin#overview"
+    },
+    {
+     "key": "a.tc6-back[← 返回維護工具]",
+     "label": "← 返回維護工具",
+     "href": "http://127.0.0.1:8790/admin#maintenance"
+    },
+    {
+     "key": "a[維護工具]",
+     "label": "維護工具",
+     "href": "http://127.0.0.1:8790/admin#maintenance"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#geoToggle[僅限台灣 IP 存取管理後台]",
+     "label": "僅限台灣 IP 存取管理後台",
+     "type": "checkbox",
+     "id": "geoToggle"
+    },
+    {
+     "key": "input#hostingToggle[封鎖雲端／VPS機房 IP]",
+     "label": "封鎖雲端／VPS機房 IP",
+     "type": "checkbox",
+     "id": "hostingToggle"
+    }
+   ],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "suspensions": {
+  "url": "/admin/suspensions",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#refresh.primary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refresh"
+    },
+    {
+     "key": "button#susSubmit.danger[停權並登出]",
+     "label": "停權並登出",
+     "disabled": false,
+     "id": "susSubmit"
+    },
+    {
+     "key": "button.small[提前解除]",
+     "label": "提前解除",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.small[提前解除]",
+     "label": "提前解除",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc6-back[← 返回黑名單]",
+     "label": "← 返回黑名單",
+     "href": "http://127.0.0.1:8790/admin/blacklist"
+    },
+    {
+     "key": "a[維護工具]",
+     "label": "維護工具",
+     "href": "http://127.0.0.1:8790/admin#maintenance"
+    },
+    {
+     "key": "a[黑名單]",
+     "label": "黑名單",
+     "href": "http://127.0.0.1:8790/admin/blacklist"
+    },
+    {
+     "key": "a.nav-link[IP 黑名單]",
+     "label": "IP 黑名單",
+     "href": "/admin/blacklist"
+    },
+    {
+     "key": "a.nav-link.back-link[← 返回控制台]",
+     "label": "← 返回控制台",
+     "href": "/admin"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#susReason[]",
+     "label": "",
+     "type": "text",
+     "id": "susReason"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#susAccount[請選擇帳號demo-a（[FIXTURE]） · 已停用（自己，不可停權）dem]",
+     "label": "請選擇帳號demo-a（[FIXTURE]） · 已停用（自己，不可停權）dem",
+     "id": "susAccount",
+     "options": 3
+    },
+    {
+     "key": "select#susDuration[1 小時 1 天 3 天 7 天 自訂到期時間]",
+     "label": "1 小時 1 天 3 天 7 天 自訂到期時間",
+     "id": "susDuration",
+     "options": 5
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "shares": {
+  "url": "/admin/shares",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#refresh.primary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refresh"
+    },
+    {
+     "key": "button[回雲端硬碟]",
+     "label": "回雲端硬碟",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[QR／複製]",
+     "label": "QR／複製",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[紀錄（3）]",
+     "label": "紀錄（3）",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.danger[撤銷]",
+     "label": "撤銷",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[QR／複製]",
+     "label": "QR／複製",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[紀錄（0）]",
+     "label": "紀錄（0）",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.danger[撤銷]",
+     "label": "撤銷",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc6-back[← 返回教材雲端硬碟]",
+     "label": "← 返回教材雲端硬碟",
+     "href": "http://127.0.0.1:8790/admin/files"
+    },
+    {
+     "key": "a[教材雲端硬碟]",
+     "label": "教材雲端硬碟",
+     "href": "http://127.0.0.1:8790/admin/files"
+    },
+    {
+     "key": "a[回雲端硬碟]",
+     "label": "回雲端硬碟",
+     "href": "/admin/files"
+    }
+   ],
+   "inputs": [],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "rest-days": {
+  "url": "/admin/rest-days",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#prevMonth.button[上一個月]",
+     "label": "上一個月",
+     "disabled": true,
+     "id": "prevMonth"
+    },
+    {
+     "key": "button#nextMonth.button[下一個月]",
+     "label": "下一個月",
+     "disabled": true,
+     "id": "nextMonth"
+    },
+    {
+     "key": "div.day[2026-12-01（週二）：上課日]",
+     "label": "2026-12-01（週二）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-02（週三）：上課日]",
+     "label": "2026-12-02（週三）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-03（週四）：上課日]",
+     "label": "2026-12-03（週四）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-04（週五）：上課日]",
+     "label": "2026-12-04（週五）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-05（週六）：上課日]",
+     "label": "2026-12-05（週六）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-06（週日）：上課日]",
+     "label": "2026-12-06（週日）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-07（週一）：上課日]",
+     "label": "2026-12-07（週一）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-08（週二）：上課日]",
+     "label": "2026-12-08（週二）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-09（週三）：上課日]",
+     "label": "2026-12-09（週三）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-10（週四）：上課日]",
+     "label": "2026-12-10（週四）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-11（週五）：上課日]",
+     "label": "2026-12-11（週五）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-12（週六）：上課日]",
+     "label": "2026-12-12（週六）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-13（週日）：上課日]",
+     "label": "2026-12-13（週日）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-14（週一）：上課日]",
+     "label": "2026-12-14（週一）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-15（週二）：上課日]",
+     "label": "2026-12-15（週二）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-16（週三）：上課日]",
+     "label": "2026-12-16（週三）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-17（週四）：上課日]",
+     "label": "2026-12-17（週四）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-18（週五）：上課日]",
+     "label": "2026-12-18（週五）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-19（週六）：上課日]",
+     "label": "2026-12-19（週六）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-20（週日）：上課日]",
+     "label": "2026-12-20（週日）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-21（週一）：上課日]",
+     "label": "2026-12-21（週一）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-22（週二）：上課日]",
+     "label": "2026-12-22（週二）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-23（週三）：上課日]",
+     "label": "2026-12-23（週三）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-24（週四）：上課日]",
+     "label": "2026-12-24（週四）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-25（週五）：holiday・行憲紀念日]",
+     "label": "2026-12-25（週五）：holiday・行憲紀念日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day.today[2026-12-26（週六）：上課日]",
+     "label": "2026-12-26（週六）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-27（週日）：上課日]",
+     "label": "2026-12-27（週日）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-28（週一）：上課日]",
+     "label": "2026-12-28（週一）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-29（週二）：上課日]",
+     "label": "2026-12-29（週二）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-30（週三）：上課日]",
+     "label": "2026-12-30（週三）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "div.day[2026-12-31（週四）：上課日]",
+     "label": "2026-12-31（週四）：上課日",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#rangeToggle.button[選取範圍]",
+     "label": "選取範圍",
+     "disabled": false,
+     "id": "rangeToggle"
+    },
+    {
+     "key": "button#rangeReset.button[清除選取]",
+     "label": "清除選取",
+     "disabled": false,
+     "id": "rangeReset"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc6-back[← 返回個人設定]",
+     "label": "← 返回個人設定",
+     "href": "http://127.0.0.1:8790/admin/settings"
+    },
+    {
+     "key": "a[個人設定]",
+     "label": "個人設定",
+     "href": "http://127.0.0.1:8790/admin/settings"
+    },
+    {
+     "key": "a#backDashboard[返回 Dashboard 總覽]",
+     "label": "返回 Dashboard 總覽",
+     "href": "/admin#overview"
+    }
+   ],
+   "inputs": [],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "notifications": {
+  "url": "/admin/notifications",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#bindingReload.sec[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "bindingReload"
+    },
+    {
+     "key": "button#bindingSave.primary[儲存綁定]",
+     "label": "儲存綁定",
+     "disabled": false,
+     "id": "bindingSave"
+    },
+    {
+     "key": "button#notifyReload.sec[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "notifyReload"
+    },
+    {
+     "key": "button#notifySave.primary[儲存通知設定]",
+     "label": "儲存通知設定",
+     "disabled": false,
+     "id": "notifySave"
+    },
+    {
+     "key": "button#notifyAllOn.sec[全部開啟]",
+     "label": "全部開啟",
+     "disabled": false,
+     "id": "notifyAllOn"
+    },
+    {
+     "key": "button#notifyAllOff.sec[全部關閉]",
+     "label": "全部關閉",
+     "disabled": false,
+     "id": "notifyAllOff"
+    },
+    {
+     "key": "button#classReminderReload.sec[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "classReminderReload"
+    },
+    {
+     "key": "button[5 分鐘]",
+     "label": "5 分鐘",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[10 分鐘]",
+     "label": "10 分鐘",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[15 分鐘]",
+     "label": "15 分鐘",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[30 分鐘]",
+     "label": "30 分鐘",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#classReminderSave.primary[儲存上課提醒設定]",
+     "label": "儲存上課提醒設定",
+     "disabled": false,
+     "id": "classReminderSave"
+    },
+    {
+     "key": "button#digestPrefReload.sec[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "digestPrefReload"
+    },
+    {
+     "key": "button#digestPrefSave.primary[儲存晨間摘要設定]",
+     "label": "儲存晨間摘要設定",
+     "disabled": false,
+     "id": "digestPrefSave"
+    },
+    {
+     "key": "button#hwLadderReload.sec[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "hwLadderReload"
+    },
+    {
+     "key": "button[標準推薦 24/6/1]",
+     "label": "標準推薦 24/6/1",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[密集提醒 48/24/12/6/2/1]",
+     "label": "密集提醒 48/24/12/6/2/1",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[當日衝刺 12/6/2/1]",
+     "label": "當日衝刺 12/6/2/1",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[極簡 6/1]",
+     "label": "極簡 6/1",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#hwLadderAdd[+ 新增階段]",
+     "label": "+ 新增階段",
+     "disabled": false,
+     "id": "hwLadderAdd"
+    },
+    {
+     "key": "button[恢復預設]",
+     "label": "恢復預設",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#hwLadderSave.primary[儲存提醒階梯]",
+     "label": "儲存提醒階梯",
+     "disabled": false,
+     "id": "hwLadderSave"
+    },
+    {
+     "key": "button#rollcallSoundTest.sec[測試音效]",
+     "label": "測試音效",
+     "disabled": false,
+     "id": "rollcallSoundTest"
+    }
+   ],
+   "links": [
+    {
+     "key": "a[返回 Dashboard 總覽]",
+     "label": "返回 Dashboard 總覽",
+     "href": "/admin#overview"
+    },
+    {
+     "key": "a.tc6-back[← 返回個人設定]",
+     "label": "← 返回個人設定",
+     "href": "http://127.0.0.1:8790/admin/settings"
+    },
+    {
+     "key": "a[個人設定]",
+     "label": "個人設定",
+     "href": "http://127.0.0.1:8790/admin/settings"
+    },
+    {
+     "key": "a.sec[前往課表]",
+     "label": "前往課表",
+     "href": "/admin#timetable"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#bindingDiscord[]",
+     "label": "",
+     "type": "text",
+     "id": "bindingDiscord"
+    },
+    {
+     "key": "input#bindingLine[]",
+     "label": "",
+     "type": "text",
+     "id": "bindingLine"
+    },
+    {
+     "key": "input[]",
+     "label": "",
+     "type": "checkbox",
+     "id": ""
+    },
+    {
+     "key": "input[]",
+     "label": "",
+     "type": "checkbox",
+     "id": ""
+    },
+    {
+     "key": "input[]",
+     "label": "",
+     "type": "checkbox",
+     "id": ""
+    },
+    {
+     "key": "input#classReminderEnabled[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "classReminderEnabled"
+    },
+    {
+     "key": "input#classReminderPush[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "classReminderPush"
+    },
+    {
+     "key": "input#classReminderMinutes[]",
+     "label": "",
+     "type": "number",
+     "id": "classReminderMinutes"
+    },
+    {
+     "key": "input#digestPrefEnabled[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "digestPrefEnabled"
+    },
+    {
+     "key": "input#rollcallSoundEnabled[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "rollcallSoundEnabled"
+    },
+    {
+     "key": "input#rollcallSoundVolume[]",
+     "label": "",
+     "type": "range",
+     "id": "rollcallSoundVolume"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#bindingAccount[demo-account [FIXTURE] 示範帳號 Ademo-accoun]",
+     "label": "demo-account [FIXTURE] 示範帳號 Ademo-accoun",
+     "id": "bindingAccount",
+     "options": 2
+    },
+    {
+     "key": "select#notifyAccount[demo-account [FIXTURE] 示範帳號 Ademo-accoun]",
+     "label": "demo-account [FIXTURE] 示範帳號 Ademo-accoun",
+     "id": "notifyAccount",
+     "options": 2
+    },
+    {
+     "key": "select#classReminderAccount[demo-account [FIXTURE] 示範帳號 Ademo-accoun]",
+     "label": "demo-account [FIXTURE] 示範帳號 Ademo-accoun",
+     "id": "classReminderAccount",
+     "options": 2
+    },
+    {
+     "key": "select#digestPrefAccount[demo-account [FIXTURE] 示範帳號 Ademo-accoun]",
+     "label": "demo-account [FIXTURE] 示範帳號 Ademo-accoun",
+     "id": "digestPrefAccount",
+     "options": 2
+    },
+    {
+     "key": "select#hwLadderAccount[demo-account [FIXTURE] 示範帳號 Ademo-accoun]",
+     "label": "demo-account [FIXTURE] 示範帳號 Ademo-accoun",
+     "id": "hwLadderAccount",
+     "options": 2
+    },
+    {
+     "key": "select#rollcallSoundPattern[雙提示音 三音提示]",
+     "label": "雙提示音 三音提示",
+     "id": "rollcallSoundPattern",
+     "options": 2
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "activity": {
+  "url": "/admin/activity",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#refresh.button.secondary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refresh"
+    },
+    {
+     "key": "button.tab.active[登入審計紀錄]",
+     "label": "登入審計紀錄",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[教材檔案操作紀錄]",
+     "label": "教材檔案操作紀錄",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[系統執行日誌]",
+     "label": "系統執行日誌",
+     "disabled": false,
+     "id": ""
+    }
+   ],
+   "links": [
+    {
+     "key": "a#backDashboardBtn.button.secondary[返回控制台]",
+     "label": "返回控制台",
+     "href": "/admin"
+    },
+    {
+     "key": "a.tc6-back[← 返回維護工具]",
+     "label": "← 返回維護工具",
+     "href": "http://127.0.0.1:8790/admin#maintenance"
+    },
+    {
+     "key": "a[維護工具]",
+     "label": "維護工具",
+     "href": "http://127.0.0.1:8790/admin#maintenance"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#loginSearch[]",
+     "label": "",
+     "type": "search",
+     "id": "loginSearch"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#loginStatusFilter[全部結果 成功 失敗]",
+     "label": "全部結果 成功 失敗",
+     "id": "loginStatusFilter",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "settings": {
+  "url": "/admin/settings",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.ghost[上一學期：民國114下（1142）]",
+     "label": "上一學期：民國114下（1142）",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ghost[本學期：民國115上（1151）]",
+     "label": "本學期：民國115上（1151）",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ghost[下一學期：民國115下（1152）]",
+     "label": "下一學期：民國115下（1152）",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#semesterAuto.ghost[恢復自動]",
+     "label": "恢復自動",
+     "disabled": false,
+     "id": "semesterAuto"
+    },
+    {
+     "key": "button#semesterApply.tbtn[套用]",
+     "label": "套用",
+     "disabled": false,
+     "id": "semesterApply"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.back[回總覽]",
+     "label": "回總覽",
+     "href": "/admin#overview"
+    },
+    {
+     "key": "a[學校與課程]",
+     "label": "學校與課程",
+     "href": "#grp-school"
+    },
+    {
+     "key": "a[點名]",
+     "label": "點名",
+     "href": "#grp-roll"
+    },
+    {
+     "key": "a[通知]",
+     "label": "通知",
+     "href": "#grp-notify"
+    },
+    {
+     "key": "a[帳號與安全]",
+     "label": "帳號與安全",
+     "href": "#grp-security"
+    },
+    {
+     "key": "a[搜尋引擎]",
+     "label": "搜尋引擎",
+     "href": "#grp-seo"
+    },
+    {
+     "key": "a[其他]",
+     "label": "其他",
+     "href": "#grp-misc"
+    },
+    {
+     "key": "a[裝置外觀]",
+     "label": "裝置外觀",
+     "href": "#grp-ui"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#semesterInput.input[]",
+     "label": "",
+     "type": "text",
+     "id": "semesterInput"
+    }
+   ],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "update-times": {
+  "url": "/admin/update-times",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button#refreshBtn.button[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "refreshBtn"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc6-back[← 返回個人設定]",
+     "label": "← 返回個人設定",
+     "href": "http://127.0.0.1:8790/admin/settings"
+    },
+    {
+     "key": "a[個人設定]",
+     "label": "個人設定",
+     "href": "http://127.0.0.1:8790/admin/settings"
+    },
+    {
+     "key": "a#backSettings[返回設定]",
+     "label": "返回設定",
+     "href": "/admin/settings"
+    }
+   ],
+   "inputs": [],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "passkey": {
+  "url": "/admin/passkey",
+  "controls": {
+   "buttons": [],
+   "links": [],
+   "inputs": [],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "password": {
+  "url": "/admin/password",
+  "controls": {
+   "buttons": [],
+   "links": [],
+   "inputs": [],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "push-status": {
+  "url": "/admin/push-status",
+  "controls": {
+   "buttons": [],
+   "links": [],
+   "inputs": [],
+   "selects": [],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "dashboard#overview": {
+  "url": "/admin/dashboard#overview",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.tc-icon[切換深淺主題]",
+     "label": "切換深淺主題",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-icon[帳號與系統狀態]",
+     "label": "帳號與系統狀態",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#logoutBtn.secondary[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#railToggle[收合側欄]",
+     "label": "收合側欄",
+     "disabled": false,
+     "id": "railToggle"
+    },
+    {
+     "key": "button.tab.active[總覽]",
+     "label": "總覽",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[帳號管理]",
+     "label": "帳號管理",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[點名監控]",
+     "label": "點名監控",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "disabled": false,
+     "id": "radarDesktopLink"
+    },
+    {
+     "key": "button.tab[課表]",
+     "label": "課表",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "disabled": false,
+     "id": "homeworkReminderTab"
+    },
+    {
+     "key": "button.tab[教材]",
+     "label": "教材",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "disabled": false,
+     "id": "bulletinsTab"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "disabled": false,
+     "id": "creditsTab"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "disabled": false,
+     "id": "aiChatTab"
+    },
+    {
+     "key": "button#appSettingsGearTab.tab.app-settings-tab[設定]",
+     "label": "設定",
+     "disabled": false,
+     "id": "appSettingsGearTab"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "disabled": false,
+     "id": "detectionScheduleDesktopLink"
+    },
+    {
+     "key": "button.tab[系統維護]",
+     "label": "系統維護",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看課表 ↗]",
+     "label": "查看課表 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看全部 ↗]",
+     "label": "查看全部 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#forceAll[立即檢查全部帳號]",
+     "label": "立即檢查全部帳號",
+     "disabled": false,
+     "id": "forceAll"
+    },
+    {
+     "key": "button#startAll[全部開始監控]",
+     "label": "全部開始監控",
+     "disabled": false,
+     "id": "startAll"
+    },
+    {
+     "key": "button#reauthAll[全部重新登入]",
+     "label": "全部重新登入",
+     "disabled": false,
+     "id": "reauthAll"
+    },
+    {
+     "key": "button[帳號管理 ↗]",
+     "label": "帳號管理 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obClose.ob-close[關閉]",
+     "label": "關閉",
+     "disabled": false,
+     "id": "obClose"
+    },
+    {
+     "key": "button.ob-dot.active[第 1 步]",
+     "label": "第 1 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 2 步]",
+     "label": "第 2 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 3 步]",
+     "label": "第 3 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 4 步]",
+     "label": "第 4 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 5 步]",
+     "label": "第 5 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 6 步]",
+     "label": "第 6 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obNext.ob-btn.primary[下一步]",
+     "label": "下一步",
+     "disabled": false,
+     "id": "obNext"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc-icon[通知設定]",
+     "label": "通知設定",
+     "href": "/admin/notifications"
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "href": "/admin/radar"
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "href": "/admin/bulletins"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "href": "/admin/ai"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "href": "/admin/detection-schedule"
+    },
+    {
+     "key": "a#homeworkQuickLink.ov-feature[作業截止倒數↗]",
+     "label": "作業截止倒數↗",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#creditsQuickLink.ov-feature[學分狀態↗]",
+     "label": "學分狀態↗",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#activityLink.ov-feature[登入與檔案紀錄↗]",
+     "label": "登入與檔案紀錄↗",
+     "href": "/admin/activity"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#overviewPause[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "overviewPause"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#overviewAmbient[關閉極淡柔和]",
+     "label": "關閉極淡柔和",
+     "id": "overviewAmbient",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "dashboard#accounts": {
+  "url": "/admin/dashboard#accounts",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.tc-icon[切換深淺主題]",
+     "label": "切換深淺主題",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-icon[帳號與系統狀態]",
+     "label": "帳號與系統狀態",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#logoutBtn.secondary[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#railToggle[收合側欄]",
+     "label": "收合側欄",
+     "disabled": false,
+     "id": "railToggle"
+    },
+    {
+     "key": "button.tab.active[總覽]",
+     "label": "總覽",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[帳號管理]",
+     "label": "帳號管理",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[點名監控]",
+     "label": "點名監控",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "disabled": false,
+     "id": "radarDesktopLink"
+    },
+    {
+     "key": "button.tab[課表]",
+     "label": "課表",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "disabled": false,
+     "id": "homeworkReminderTab"
+    },
+    {
+     "key": "button.tab[教材]",
+     "label": "教材",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "disabled": false,
+     "id": "bulletinsTab"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "disabled": false,
+     "id": "creditsTab"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "disabled": false,
+     "id": "aiChatTab"
+    },
+    {
+     "key": "button#appSettingsGearTab.tab.app-settings-tab[設定]",
+     "label": "設定",
+     "disabled": false,
+     "id": "appSettingsGearTab"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "disabled": false,
+     "id": "detectionScheduleDesktopLink"
+    },
+    {
+     "key": "button.tab[系統維護]",
+     "label": "系統維護",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看課表 ↗]",
+     "label": "查看課表 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看全部 ↗]",
+     "label": "查看全部 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#forceAll[立即檢查全部帳號]",
+     "label": "立即檢查全部帳號",
+     "disabled": false,
+     "id": "forceAll"
+    },
+    {
+     "key": "button#startAll[全部開始監控]",
+     "label": "全部開始監控",
+     "disabled": false,
+     "id": "startAll"
+    },
+    {
+     "key": "button#reauthAll[全部重新登入]",
+     "label": "全部重新登入",
+     "disabled": false,
+     "id": "reauthAll"
+    },
+    {
+     "key": "button[帳號管理 ↗]",
+     "label": "帳號管理 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obClose.ob-close[關閉]",
+     "label": "關閉",
+     "disabled": false,
+     "id": "obClose"
+    },
+    {
+     "key": "button.ob-dot.active[第 1 步]",
+     "label": "第 1 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 2 步]",
+     "label": "第 2 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 3 步]",
+     "label": "第 3 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 4 步]",
+     "label": "第 4 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 5 步]",
+     "label": "第 5 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 6 步]",
+     "label": "第 6 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obNext.ob-btn.primary[下一步]",
+     "label": "下一步",
+     "disabled": false,
+     "id": "obNext"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc-icon[通知設定]",
+     "label": "通知設定",
+     "href": "/admin/notifications"
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "href": "/admin/radar"
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "href": "/admin/bulletins"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "href": "/admin/ai"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "href": "/admin/detection-schedule"
+    },
+    {
+     "key": "a#homeworkQuickLink.ov-feature[作業截止倒數↗]",
+     "label": "作業截止倒數↗",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#creditsQuickLink.ov-feature[學分狀態↗]",
+     "label": "學分狀態↗",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#activityLink.ov-feature[登入與檔案紀錄↗]",
+     "label": "登入與檔案紀錄↗",
+     "href": "/admin/activity"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#overviewPause[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "overviewPause"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#overviewAmbient[關閉極淡柔和]",
+     "label": "關閉極淡柔和",
+     "id": "overviewAmbient",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "dashboard#materials": {
+  "url": "/admin/dashboard#materials",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.tc-icon[切換深淺主題]",
+     "label": "切換深淺主題",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-icon[帳號與系統狀態]",
+     "label": "帳號與系統狀態",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#logoutBtn.secondary[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#railToggle[收合側欄]",
+     "label": "收合側欄",
+     "disabled": false,
+     "id": "railToggle"
+    },
+    {
+     "key": "button.tab.active[總覽]",
+     "label": "總覽",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[帳號管理]",
+     "label": "帳號管理",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[點名監控]",
+     "label": "點名監控",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "disabled": false,
+     "id": "radarDesktopLink"
+    },
+    {
+     "key": "button.tab[課表]",
+     "label": "課表",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "disabled": false,
+     "id": "homeworkReminderTab"
+    },
+    {
+     "key": "button.tab[教材]",
+     "label": "教材",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "disabled": false,
+     "id": "bulletinsTab"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "disabled": false,
+     "id": "creditsTab"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "disabled": false,
+     "id": "aiChatTab"
+    },
+    {
+     "key": "button#appSettingsGearTab.tab.app-settings-tab[設定]",
+     "label": "設定",
+     "disabled": false,
+     "id": "appSettingsGearTab"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "disabled": false,
+     "id": "detectionScheduleDesktopLink"
+    },
+    {
+     "key": "button.tab[系統維護]",
+     "label": "系統維護",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看課表 ↗]",
+     "label": "查看課表 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看全部 ↗]",
+     "label": "查看全部 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#forceAll[立即檢查全部帳號]",
+     "label": "立即檢查全部帳號",
+     "disabled": false,
+     "id": "forceAll"
+    },
+    {
+     "key": "button#startAll[全部開始監控]",
+     "label": "全部開始監控",
+     "disabled": false,
+     "id": "startAll"
+    },
+    {
+     "key": "button#reauthAll[全部重新登入]",
+     "label": "全部重新登入",
+     "disabled": false,
+     "id": "reauthAll"
+    },
+    {
+     "key": "button[帳號管理 ↗]",
+     "label": "帳號管理 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obClose.ob-close[關閉]",
+     "label": "關閉",
+     "disabled": false,
+     "id": "obClose"
+    },
+    {
+     "key": "button.ob-dot.active[第 1 步]",
+     "label": "第 1 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 2 步]",
+     "label": "第 2 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 3 步]",
+     "label": "第 3 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 4 步]",
+     "label": "第 4 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 5 步]",
+     "label": "第 5 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 6 步]",
+     "label": "第 6 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obNext.ob-btn.primary[下一步]",
+     "label": "下一步",
+     "disabled": false,
+     "id": "obNext"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc-icon[通知設定]",
+     "label": "通知設定",
+     "href": "/admin/notifications"
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "href": "/admin/radar"
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "href": "/admin/bulletins"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "href": "/admin/ai"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "href": "/admin/detection-schedule"
+    },
+    {
+     "key": "a#homeworkQuickLink.ov-feature[作業截止倒數↗]",
+     "label": "作業截止倒數↗",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#creditsQuickLink.ov-feature[學分狀態↗]",
+     "label": "學分狀態↗",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#activityLink.ov-feature[登入與檔案紀錄↗]",
+     "label": "登入與檔案紀錄↗",
+     "href": "/admin/activity"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#overviewPause[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "overviewPause"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#overviewAmbient[關閉極淡柔和]",
+     "label": "關閉極淡柔和",
+     "id": "overviewAmbient",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "dashboard#rollcall": {
+  "url": "/admin/dashboard#rollcall",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.tc-icon[切換深淺主題]",
+     "label": "切換深淺主題",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-icon[帳號與系統狀態]",
+     "label": "帳號與系統狀態",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#logoutBtn.secondary[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#railToggle[收合側欄]",
+     "label": "收合側欄",
+     "disabled": false,
+     "id": "railToggle"
+    },
+    {
+     "key": "button.tab.active[總覽]",
+     "label": "總覽",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[帳號管理]",
+     "label": "帳號管理",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[點名監控]",
+     "label": "點名監控",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "disabled": false,
+     "id": "radarDesktopLink"
+    },
+    {
+     "key": "button.tab[課表]",
+     "label": "課表",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "disabled": false,
+     "id": "homeworkReminderTab"
+    },
+    {
+     "key": "button.tab[教材]",
+     "label": "教材",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "disabled": false,
+     "id": "bulletinsTab"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "disabled": false,
+     "id": "creditsTab"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "disabled": false,
+     "id": "aiChatTab"
+    },
+    {
+     "key": "button#appSettingsGearTab.tab.app-settings-tab[設定]",
+     "label": "設定",
+     "disabled": false,
+     "id": "appSettingsGearTab"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "disabled": false,
+     "id": "detectionScheduleDesktopLink"
+    },
+    {
+     "key": "button.tab[系統維護]",
+     "label": "系統維護",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看課表 ↗]",
+     "label": "查看課表 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button[查看全部 ↗]",
+     "label": "查看全部 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#forceAll[立即檢查全部帳號]",
+     "label": "立即檢查全部帳號",
+     "disabled": false,
+     "id": "forceAll"
+    },
+    {
+     "key": "button#startAll[全部開始監控]",
+     "label": "全部開始監控",
+     "disabled": false,
+     "id": "startAll"
+    },
+    {
+     "key": "button#reauthAll[全部重新登入]",
+     "label": "全部重新登入",
+     "disabled": false,
+     "id": "reauthAll"
+    },
+    {
+     "key": "button[帳號管理 ↗]",
+     "label": "帳號管理 ↗",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obClose.ob-close[關閉]",
+     "label": "關閉",
+     "disabled": false,
+     "id": "obClose"
+    },
+    {
+     "key": "button.ob-dot.active[第 1 步]",
+     "label": "第 1 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 2 步]",
+     "label": "第 2 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 3 步]",
+     "label": "第 3 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 4 步]",
+     "label": "第 4 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 5 步]",
+     "label": "第 5 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 6 步]",
+     "label": "第 6 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obNext.ob-btn.primary[下一步]",
+     "label": "下一步",
+     "disabled": false,
+     "id": "obNext"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc-icon[通知設定]",
+     "label": "通知設定",
+     "href": "/admin/notifications"
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "href": "/admin/radar"
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "href": "/admin/bulletins"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "href": "/admin/ai"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "href": "/admin/detection-schedule"
+    },
+    {
+     "key": "a#homeworkQuickLink.ov-feature[作業截止倒數↗]",
+     "label": "作業截止倒數↗",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#creditsQuickLink.ov-feature[學分狀態↗]",
+     "label": "學分狀態↗",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#activityLink.ov-feature[登入與檔案紀錄↗]",
+     "label": "登入與檔案紀錄↗",
+     "href": "/admin/activity"
+    }
+   ],
+   "inputs": [
+    {
+     "key": "input#overviewPause[]",
+     "label": "",
+     "type": "checkbox",
+     "id": "overviewPause"
+    }
+   ],
+   "selects": [
+    {
+     "key": "select#overviewAmbient[關閉極淡柔和]",
+     "label": "關閉極淡柔和",
+     "id": "overviewAmbient",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "dashboard#timetable": {
+  "url": "/admin/dashboard#timetable",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.tc-icon[切換深淺主題]",
+     "label": "切換深淺主題",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-icon[帳號與系統狀態]",
+     "label": "帳號與系統狀態",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#logoutBtn.secondary[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#reloadBtn[重新讀取]",
+     "label": "重新讀取",
+     "disabled": false,
+     "id": "reloadBtn"
+    },
+    {
+     "key": "button#wallpaperBtn[匯出桌布]",
+     "label": "匯出桌布",
+     "disabled": false,
+     "id": "wallpaperBtn"
+    },
+    {
+     "key": "button#editBtn.primary[編輯課表]",
+     "label": "編輯課表",
+     "disabled": false,
+     "id": "editBtn"
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 演算法 ｜ A101 ｜ [FIXTURE] 王老師]",
+     "label": "[FIXTURE] 演算法 ｜ A101 ｜ [FIXTURE] 王老師",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 作業系統 ｜ A203 ｜ [FIXTURE] 張老師]",
+     "label": "[FIXTURE] 作業系統 ｜ A203 ｜ [FIXTURE] 張老師",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 通識：邏輯與思辨 ｜ C305 ｜ [FIXTURE] 陳老]",
+     "label": "[FIXTURE] 通識：邏輯與思辨 ｜ C305 ｜ [FIXTURE] 陳老",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 資料庫系統 ｜ B202 ｜ [FIXTURE] 李老師]",
+     "label": "[FIXTURE] 資料庫系統 ｜ B202 ｜ [FIXTURE] 李老師",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tt-poster-course[[FIXTURE] 專題實作 ｜ D108 ｜ [FIXTURE] 林老師]",
+     "label": "[FIXTURE] 專題實作 ｜ D108 ｜ [FIXTURE] 林老師",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obClose.ob-close[關閉]",
+     "label": "關閉",
+     "disabled": false,
+     "id": "obClose"
+    },
+    {
+     "key": "button.ob-dot.active[第 1 步]",
+     "label": "第 1 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 2 步]",
+     "label": "第 2 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 3 步]",
+     "label": "第 3 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 4 步]",
+     "label": "第 4 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 5 步]",
+     "label": "第 5 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 6 步]",
+     "label": "第 6 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obNext.ob-btn.primary[下一步]",
+     "label": "下一步",
+     "disabled": false,
+     "id": "obNext"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc-icon[通知設定]",
+     "label": "通知設定",
+     "href": "/admin/notifications"
+    }
+   ],
+   "inputs": [],
+   "selects": [
+    {
+     "key": "select#accountSelect[課表帳號]",
+     "label": "課表帳號",
+     "id": "accountSelect",
+     "options": 2
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ },
+ "dashboard#maintenance": {
+  "url": "/admin/dashboard#maintenance",
+  "controls": {
+   "buttons": [
+    {
+     "key": "button#tcLauncher.tc-launch[搜尋頁面與帳號選單]",
+     "label": "搜尋頁面與帳號選單",
+     "disabled": false,
+     "id": "tcLauncher"
+    },
+    {
+     "key": "button.tc-icon[切換深淺主題]",
+     "label": "切換深淺主題",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tc-icon[帳號與系統狀態]",
+     "label": "帳號與系統狀態",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#logoutBtn.secondary[登出]",
+     "label": "登出",
+     "disabled": false,
+     "id": "logoutBtn"
+    },
+    {
+     "key": "button#railToggle[收合側欄]",
+     "label": "收合側欄",
+     "disabled": false,
+     "id": "railToggle"
+    },
+    {
+     "key": "button.tab[總覽]",
+     "label": "總覽",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[帳號管理]",
+     "label": "帳號管理",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.tab[點名監控]",
+     "label": "點名監控",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "disabled": false,
+     "id": "radarDesktopLink"
+    },
+    {
+     "key": "button.tab[課表]",
+     "label": "課表",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "disabled": false,
+     "id": "homeworkReminderTab"
+    },
+    {
+     "key": "button.tab[教材]",
+     "label": "教材",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "disabled": false,
+     "id": "bulletinsTab"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "disabled": false,
+     "id": "creditsTab"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "disabled": false,
+     "id": "aiChatTab"
+    },
+    {
+     "key": "button#appSettingsGearTab.tab.app-settings-tab[設定]",
+     "label": "設定",
+     "disabled": false,
+     "id": "appSettingsGearTab"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "disabled": false,
+     "id": "detectionScheduleDesktopLink"
+    },
+    {
+     "key": "button.tab.active[系統維護]",
+     "label": "系統維護",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#maintRefresh.secondary[重新整理]",
+     "label": "重新整理",
+     "disabled": false,
+     "id": "maintRefresh"
+    },
+    {
+     "key": "button#maintCheck[一鍵檢查]",
+     "label": "一鍵檢查",
+     "disabled": false,
+     "id": "maintCheck"
+    },
+    {
+     "key": "button#maintReloadAll.secondary[重新整理全部]",
+     "label": "重新整理全部",
+     "disabled": false,
+     "id": "maintReloadAll"
+    },
+    {
+     "key": "button#maintCopyDiag.secondary[複製診斷摘要]",
+     "label": "複製診斷摘要",
+     "disabled": false,
+     "id": "maintCopyDiag"
+    },
+    {
+     "key": "button#maintStopAll.danger[全部暫停]",
+     "label": "全部暫停",
+     "disabled": false,
+     "id": "maintStopAll"
+    },
+    {
+     "key": "button#maintToggleRaw.secondary[顯示/隱藏]",
+     "label": "顯示/隱藏",
+     "disabled": false,
+     "id": "maintToggleRaw"
+    },
+    {
+     "key": "button#obClose.ob-close[關閉]",
+     "label": "關閉",
+     "disabled": false,
+     "id": "obClose"
+    },
+    {
+     "key": "button.ob-dot.active[第 1 步]",
+     "label": "第 1 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 2 步]",
+     "label": "第 2 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 3 步]",
+     "label": "第 3 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 4 步]",
+     "label": "第 4 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 5 步]",
+     "label": "第 5 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button.ob-dot[第 6 步]",
+     "label": "第 6 步",
+     "disabled": false,
+     "id": ""
+    },
+    {
+     "key": "button#obNext.ob-btn.primary[下一步]",
+     "label": "下一步",
+     "disabled": false,
+     "id": "obNext"
+    }
+   ],
+   "links": [
+    {
+     "key": "a.tc-icon[通知設定]",
+     "label": "通知設定",
+     "href": "/admin/notifications"
+    },
+    {
+     "key": "a#radarDesktopLink.tab.detection-schedule-desktop-link[前往雷達點名設定與紀錄]",
+     "label": "前往雷達點名設定與紀錄",
+     "href": "/admin/radar"
+    },
+    {
+     "key": "a#homeworkReminderTab.tab.detection-schedule-desktop-link[前往作業提醒（作業截止追蹤）]",
+     "label": "前往作業提醒（作業截止追蹤）",
+     "href": "/admin/homework"
+    },
+    {
+     "key": "a#bulletinsTab.tab.detection-schedule-desktop-link[前往課程公告]",
+     "label": "前往課程公告",
+     "href": "/admin/bulletins"
+    },
+    {
+     "key": "a#creditsTab.tab.detection-schedule-desktop-link[前往學分狀態]",
+     "label": "前往學分狀態",
+     "href": "/admin/credits"
+    },
+    {
+     "key": "a#aiChatTab.tab.detection-schedule-desktop-link[前往 AI 對話]",
+     "label": "前往 AI 對話",
+     "href": "/admin/ai"
+    },
+    {
+     "key": "a#detectionScheduleDesktopLink.tab.detection-schedule-desktop-link[前往點名偵測排程]",
+     "label": "前往點名偵測排程",
+     "href": "/admin/detection-schedule"
+    },
+    {
+     "key": "a#maintLogs.button.secondary[登入與檔案紀錄]",
+     "label": "登入與檔案紀錄",
+     "href": "/admin/activity"
+    },
+    {
+     "key": "a#maintBlacklist.button.secondary[黑名單]",
+     "label": "黑名單",
+     "href": "/admin/blacklist"
+    }
+   ],
+   "inputs": [],
+   "selects": [
+    {
+     "key": "select#maintTrendRange[最近 1 小時最近 6 小時最近 24 小時]",
+     "label": "最近 1 小時最近 6 小時最近 24 小時",
+     "id": "maintTrendRange",
+     "options": 3
+    }
+   ],
+   "forms": 0
+  },
+  "errors": []
+ }
+}

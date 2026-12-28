@@ -1,0 +1,3704 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "method": "GET",
+      "handler": "pages::admin_root_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 37
+    },
+    {
+      "path": "/robots.txt",
+      "method": "GET",
+      "handler": "seo::robots_txt_handler",
+      "file": "src/adapters/admin_web/seo.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 31
+    },
+    {
+      "path": "/sitemap.xml",
+      "method": "GET",
+      "handler": "seo::sitemap_xml_handler",
+      "file": "src/adapters/admin_web/seo.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 28
+    },
+    {
+      "path": "/healthz",
+      "method": "GET",
+      "handler": "health::healthz_handler",
+      "file": "src/adapters/admin_web/health.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 167
+    },
+    {
+      "path": "/csp-report",
+      "method": "POST",
+      "handler": "health::csp_report_handler",
+      "file": "src/adapters/admin_web/health.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 91
+    },
+    {
+      "path": "/tc/{*path}",
+      "method": "ANY",
+      "handler": "tc_proxy::tc_proxy_handler",
+      "file": "src/adapters/admin_web/tc_proxy.rs",
+      "auth": "proxy_token",
+      "evidence": [
+        "proxy:tc_grant"
+      ],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 442
+    },
+    {
+      "path": "/static/{*path}",
+      "method": "ANY",
+      "handler": "tc_proxy::tc_proxy_handler",
+      "file": "src/adapters/admin_web/tc_proxy.rs",
+      "auth": "proxy_token",
+      "evidence": [
+        "proxy:tc_grant"
+      ],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 442
+    },
+    {
+      "path": "/api/{*path}",
+      "method": "ANY",
+      "handler": "tc_proxy::tc_proxy_handler",
+      "file": "src/adapters/admin_web/tc_proxy.rs",
+      "auth": "proxy_token",
+      "evidence": [
+        "proxy:tc_grant"
+      ],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 442
+    },
+    {
+      "path": "/course/{*path}",
+      "method": "ANY",
+      "handler": "tc_proxy::tc_proxy_handler",
+      "file": "src/adapters/admin_web/tc_proxy.rs",
+      "auth": "proxy_token",
+      "evidence": [
+        "proxy:tc_grant"
+      ],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 442
+    },
+    {
+      "path": "/uploads/{*path}",
+      "method": "ANY",
+      "handler": "tc_proxy::tc_proxy_handler",
+      "file": "src/adapters/admin_web/tc_proxy.rs",
+      "auth": "proxy_token",
+      "evidence": [
+        "proxy:tc_grant"
+      ],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 442
+    },
+    {
+      "path": "/bulletin-list",
+      "method": "ANY",
+      "handler": "tc_proxy::tc_proxy_handler",
+      "file": "src/adapters/admin_web/tc_proxy.rs",
+      "auth": "proxy_token",
+      "evidence": [
+        "proxy:tc_grant"
+      ],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 442
+    },
+    {
+      "path": "/bulletin-list/{*path}",
+      "method": "ANY",
+      "handler": "tc_proxy::tc_proxy_handler",
+      "file": "src/adapters/admin_web/tc_proxy.rs",
+      "auth": "proxy_token",
+      "evidence": [
+        "proxy:tc_grant"
+      ],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 442
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "method": "GET",
+      "handler": "pwa::manifest_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 65
+    },
+    {
+      "path": "/service-worker.js",
+      "method": "GET",
+      "handler": "pwa::service_worker_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 128
+    },
+    {
+      "path": "/admin/pwa/icon.svg",
+      "method": "GET",
+      "handler": "pwa::icon_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 17
+    },
+    {
+      "path": "/admin/pwa/icon-192.png",
+      "method": "GET",
+      "handler": "pwa::icon_192_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 14
+    },
+    {
+      "path": "/admin/pwa/icon-512.png",
+      "method": "GET",
+      "handler": "pwa::icon_512_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 14
+    },
+    {
+      "path": "/admin/pwa/apple-touch-icon.png",
+      "method": "GET",
+      "handler": "pwa::apple_touch_icon_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 14
+    },
+    {
+      "path": "/apple-touch-icon.png",
+      "method": "GET",
+      "handler": "pwa::root_apple_touch_icon_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 16
+    },
+    {
+      "path": "/apple-touch-icon-precomposed.png",
+      "method": "GET",
+      "handler": "pwa::root_apple_touch_icon_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 16
+    },
+    {
+      "path": "/apple-touch-icon-180x180.png",
+      "method": "GET",
+      "handler": "pwa::root_apple_touch_icon_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 16
+    },
+    {
+      "path": "/favicon.ico",
+      "method": "GET",
+      "handler": "pwa::favicon_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 16
+    },
+    {
+      "path": "/favicon.png",
+      "method": "GET",
+      "handler": "pwa::icon_192_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 14
+    },
+    {
+      "path": "/og-image.png",
+      "method": "GET",
+      "handler": "pwa::og_image_handler",
+      "file": "src/adapters/admin_web/pwa.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 14
+    },
+    {
+      "path": "/admin/static/theme.css",
+      "method": "GET",
+      "handler": "static_assets::admin_theme_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/session-security.js",
+      "method": "GET",
+      "handler": "static_assets::admin_session_security_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/app-settings.js",
+      "method": "GET",
+      "handler": "static_assets::admin_app_settings_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/notifications-page.js",
+      "method": "GET",
+      "handler": "static_assets::admin_notifications_page_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/core-api.js",
+      "method": "GET",
+      "handler": "static_assets::admin_core_api_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/web-push.js",
+      "method": "GET",
+      "handler": "static_assets::admin_web_push_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/subpage-fetch.js",
+      "method": "GET",
+      "handler": "static_assets::admin_subpage_fetch_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/client-log.js",
+      "method": "GET",
+      "handler": "static_assets::admin_client_log_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/api/client-log",
+      "method": "POST",
+      "handler": "health::client_log_handler",
+      "file": "src/adapters/admin_web/health.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 139
+    },
+    {
+      "path": "/admin/static/live-events.js",
+      "method": "GET",
+      "handler": "static_assets::admin_live_events_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/url-safety.js",
+      "method": "GET",
+      "handler": "static_assets::admin_url_safety_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/rollcall-detect.js",
+      "method": "GET",
+      "handler": "static_assets::admin_rollcall_detect_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/rollcall-pending-fab.js",
+      "method": "GET",
+      "handler": "static_assets::admin_rollcall_pending_fab_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dompurify.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dompurify_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/trusted-types-init.js",
+      "method": "GET",
+      "handler": "static_assets::admin_trusted_types_init_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/js/jszip.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_jszip_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/material-preview.js",
+      "method": "GET",
+      "handler": "static_assets::material_preview_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/css/material-preview.css",
+      "method": "GET",
+      "handler": "static_assets::material_preview_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/office-view.js",
+      "method": "GET",
+      "handler": "static_assets::admin_office_view_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/qrcode.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_qrcode_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/shares-admin.js",
+      "method": "GET",
+      "handler": "static_assets::admin_shares_admin_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/suspensions-admin.js",
+      "method": "GET",
+      "handler": "static_assets::admin_suspensions_admin_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-particles.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_particles_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-login-card.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_login_card_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-live-alerts.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_live_alerts_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-permissions.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_permissions_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-cookie-badge.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_cookie_badge_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-modal.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_modal_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-header-more.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_header_more_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-more-buttons.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_more_buttons_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-more-links.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_more_links_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-more-pages.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_more_pages_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-notify-purge.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_notify_purge_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-desktop-size.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_desktop_size_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-header-spacious.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_header_spacious_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-more-actions.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_more_actions_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/mobile-nav.js",
+      "method": "GET",
+      "handler": "static_assets::shared_mobile_nav_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-onboarding.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_onboarding_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/pdf.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_pdf_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/pdf.module.mjs",
+      "method": "GET",
+      "handler": "static_assets::admin_pdf_module_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/pdf.worker.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_pdf_worker_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/accounts.js",
+      "method": "GET",
+      "handler": "static_assets::admin_accounts_module_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/mock-rollcall.js",
+      "method": "GET",
+      "handler": "static_assets::admin_mock_rollcall_module_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/timetable.js",
+      "method": "GET",
+      "handler": "static_assets::admin_timetable_ui_module_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/credits.js",
+      "method": "GET",
+      "handler": "static_assets::admin_credits_page_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/maintenance-implementation.js",
+      "method": "GET",
+      "handler": "static_assets::admin_maintenance_implementation_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/maintenance.js",
+      "method": "GET",
+      "handler": "static_assets::admin_maintenance_module_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/maintenance-components.css",
+      "method": "GET",
+      "handler": "static_assets::admin_maintenance_components_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/account-components.css",
+      "method": "GET",
+      "handler": "static_assets::admin_account_components_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/mobile-timetable.css",
+      "method": "GET",
+      "handler": "static_assets::admin_mobile_timetable_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/mobile-navigation.css",
+      "method": "GET",
+      "handler": "static_assets::admin_mobile_navigation_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/dashboard.css",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/dashboard-late-fixes.css",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_late_fixes_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/dashboard-mobile.css",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_mobile_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/dashboard-components.css",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_components_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/dashboard-access.css",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_access_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/js/dashboard-ui.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_ui_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/dashboard-extras.css",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_extras_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/static/dashboard-runtime.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_runtime_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/dashboard-modules.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dashboard_modules_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 24
+    },
+    {
+      "path": "/admin/static/workspace/routes.json",
+      "method": "GET",
+      "handler": "workspace::registry",
+      "file": "src/adapters/admin_web/workspace.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 3
+    },
+    {
+      "path": "/admin/static/workspace/pages/{file}",
+      "method": "GET",
+      "handler": "workspace::page_asset",
+      "file": "src/adapters/admin_web/workspace.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 9
+    },
+    {
+      "path": "/admin/static/workspace/navigation.js",
+      "method": "GET",
+      "handler": "workspace::controller",
+      "file": "src/adapters/admin_web/workspace.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 6
+    },
+    {
+      "path": "/admin/static/workspace/workspace.css",
+      "method": "GET",
+      "handler": "workspace::styles",
+      "file": "src/adapters/admin_web/workspace.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 6
+    },
+    {
+      "path": "/admin/static/workspace/glow.png",
+      "method": "GET",
+      "handler": "workspace::glow",
+      "file": "src/adapters/admin_web/workspace.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 12
+    },
+    {
+      "path": "/admin",
+      "method": "GET",
+      "handler": "pages::admin_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 154
+    },
+    {
+      "path": "/admin/logout",
+      "method": "POST",
+      "handler": "auth::admin_logout_redirect_handler",
+      "file": "src/adapters/admin_web/auth.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 73
+    },
+    {
+      "path": "/admin/activity",
+      "method": "GET",
+      "handler": "pages::admin_activity_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 90
+    },
+    {
+      "path": "/admin/blacklist",
+      "method": "GET",
+      "handler": "blacklist::admin_blacklist_page_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:resolve_page_session(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 19
+    },
+    {
+      "path": "/admin/homework",
+      "method": "GET",
+      "handler": "pages::admin_homework_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 97
+    },
+    {
+      "path": "/homework",
+      "method": "GET",
+      "handler": "pages::admin_homework_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 97
+    },
+    {
+      "path": "/admin/dashboard",
+      "method": "GET",
+      "handler": "pages::admin_dashboard_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 100
+    },
+    {
+      "path": "/admin/me",
+      "method": "GET",
+      "handler": "pages::admin_dashboard_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 100
+    },
+    {
+      "path": "/admin/detection-schedule",
+      "method": "GET",
+      "handler": "detection_schedule::page_handler",
+      "file": "src/adapters/admin_web/detection_schedule.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 14
+    },
+    {
+      "path": "/admin/radar",
+      "method": "GET",
+      "handler": "radar::page_handler",
+      "file": "src/adapters/admin_web/radar.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 30
+    },
+    {
+      "path": "/admin/radar/input",
+      "method": "GET",
+      "handler": "radar_input::page_handler",
+      "file": "src/adapters/admin_web/radar_input.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 27
+    },
+    {
+      "path": "/admin/api/radar",
+      "method": "GET",
+      "handler": "radar::get_handler",
+      "file": "src/adapters/admin_web/radar.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:require_admin(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 182
+    },
+    {
+      "path": "/admin/api/radar",
+      "method": "POST",
+      "handler": "radar::post_handler",
+      "file": "src/adapters/admin_web/radar.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:require_admin(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 139
+    },
+    {
+      "path": "/admin/api/radar/input",
+      "method": "GET",
+      "handler": "radar_input::get_handler",
+      "file": "src/adapters/admin_web/radar_input.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:require_admin(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 121
+    },
+    {
+      "path": "/admin/api/radar/input",
+      "method": "POST",
+      "handler": "radar_input::post_handler",
+      "file": "src/adapters/admin_web/radar_input.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:require_admin(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 288
+    },
+    {
+      "path": "/admin/rest-days",
+      "method": "GET",
+      "handler": "rest_days::page_handler",
+      "file": "src/adapters/admin_web/rest_days.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 14
+    },
+    {
+      "path": "/admin/devices",
+      "method": "GET",
+      "handler": "devices::page_handler",
+      "file": "src/adapters/admin_web/devices.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 14
+    },
+    {
+      "path": "/admin/api/devices",
+      "method": "GET",
+      "handler": "devices::list_handler",
+      "file": "src/adapters/admin_web/devices.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 124
+    },
+    {
+      "path": "/admin/update-times",
+      "method": "GET",
+      "handler": "update_times::page_handler",
+      "file": "src/adapters/admin_web/update_times.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 17
+    },
+    {
+      "path": "/admin/api/update-times",
+      "method": "GET",
+      "handler": "update_times::api_handler",
+      "file": "src/adapters/admin_web/update_times.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 164
+    },
+    {
+      "path": "/admin/api/devices/revoke",
+      "method": "POST",
+      "handler": "devices::revoke_handler",
+      "file": "src/adapters/admin_web/devices.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 90
+    },
+    {
+      "path": "/admin/api/rest-days",
+      "method": "GET",
+      "handler": "rest_days::get_handler",
+      "file": "src/adapters/admin_web/rest_days.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 17
+    },
+    {
+      "path": "/admin/api/rest-days",
+      "method": "POST",
+      "handler": "rest_days::update_handler",
+      "file": "src/adapters/admin_web/rest_days.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 123
+    },
+    {
+      "path": "/admin/api/waf/stats",
+      "method": "GET",
+      "handler": "waf::waf_stats_handler",
+      "file": "src/adapters/admin_web/waf/telemetry.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 42
+    },
+    {
+      "path": "/admin/bulletins",
+      "method": "GET",
+      "handler": "bulletins::page_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 18
+    },
+    {
+      "path": "/admin/api/bulletins",
+      "method": "GET",
+      "handler": "bulletins::list_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 378
+    },
+    {
+      "path": "/admin/api/bulletins/attachment",
+      "method": "GET",
+      "handler": "bulletins::admin_bulletin_attachment_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 239
+    },
+    {
+      "path": "/admin/api/bulletins/read",
+      "method": "POST",
+      "handler": "bulletins::read_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 53
+    },
+    {
+      "path": "/admin/api/bulletins/test",
+      "method": "POST",
+      "handler": "bulletins::test_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 27
+    },
+    {
+      "path": "/admin/api/bulletins/admin",
+      "method": "POST",
+      "handler": "bulletins::admin_create_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 110
+    },
+    {
+      "path": "/admin/api/bulletins/admin/delete",
+      "method": "POST",
+      "handler": "bulletins::admin_delete_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 33
+    },
+    {
+      "path": "/admin/api/bulletins/translate",
+      "method": "POST",
+      "handler": "bulletins::translate_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 143
+    },
+    {
+      "path": "/admin/api/bulletins/translate/status",
+      "method": "GET",
+      "handler": "bulletins::translate_status_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 62
+    },
+    {
+      "path": "/admin/api/bulletins/translate/selftest",
+      "method": "GET",
+      "handler": "bulletins::translate_selftest_handler",
+      "file": "src/adapters/admin_web/bulletins.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 137
+    },
+    {
+      "path": "/admin/ai",
+      "method": "GET",
+      "handler": "ai_chat::page_handler",
+      "file": "src/adapters/admin_web/ai_chat.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 14
+    },
+    {
+      "path": "/admin/api/ai/summarize",
+      "method": "POST",
+      "handler": "ai_chat::summarize_handler",
+      "file": "src/adapters/admin_web/ai_chat.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 138
+    },
+    {
+      "path": "/admin/api/ai/chat/status",
+      "method": "GET",
+      "handler": "ai_chat::chat_status_handler",
+      "file": "src/adapters/admin_web/ai_chat.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 55
+    },
+    {
+      "path": "/admin/api/ai/opencode/state",
+      "method": "GET",
+      "handler": "opencode::state_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 151
+    },
+    {
+      "path": "/admin/api/ai/opencode/config",
+      "method": "POST",
+      "handler": "opencode::config_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 176
+    },
+    {
+      "path": "/admin/api/ai/opencode/custom",
+      "method": "POST",
+      "handler": "opencode::custom_provider_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 156
+    },
+    {
+      "path": "/admin/api/ai/opencode/access",
+      "method": "POST",
+      "handler": "opencode::access_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 115
+    },
+    {
+      "path": "/admin/api/ai/opencode/models",
+      "method": "POST",
+      "handler": "opencode::models_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 243
+    },
+    {
+      "path": "/admin/api/ai/opencode/sessions",
+      "method": "GET",
+      "handler": "opencode::sessions_list_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 66
+    },
+    {
+      "path": "/admin/api/ai/opencode/sessions",
+      "method": "POST",
+      "handler": "opencode::sessions_action_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 200
+    },
+    {
+      "path": "/admin/api/ai/opencode/abort",
+      "method": "POST",
+      "handler": "opencode::abort_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 121
+    },
+    {
+      "path": "/admin/api/ai/opencode/chat/status",
+      "method": "GET",
+      "handler": "opencode::chat_status_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 63
+    },
+    {
+      "path": "/admin/api/ai/opencode/chat",
+      "method": "POST",
+      "handler": "opencode::chat_handler",
+      "file": "src/adapters/admin_web/opencode.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorize_caller(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 245
+    },
+    {
+      "path": "/admin/static/ai/{*path}",
+      "method": "GET",
+      "handler": "ai_chat::ai_static_handler",
+      "file": "src/adapters/admin_web/ai_chat.rs",
+      "auth": "public",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 19
+    },
+    {
+      "path": "/admin/push-status",
+      "method": "GET",
+      "handler": "web_push::page_handler",
+      "file": "src/adapters/admin_web/web_push.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 14
+    },
+    {
+      "path": "/admin/health",
+      "method": "GET",
+      "handler": "health::admin_health_page_handler",
+      "file": "src/adapters/admin_web/health.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 14
+    },
+    {
+      "path": "/admin/mock",
+      "method": "GET",
+      "handler": "mock::admin_mock_page_handler",
+      "file": "src/adapters/admin_web/mock.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 5
+    },
+    {
+      "path": "/admin/files",
+      "method": "GET",
+      "handler": "pages::admin_files_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 97
+    },
+    {
+      "path": "/admin/shares",
+      "method": "GET",
+      "handler": "pages::admin_shares_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 94
+    },
+    {
+      "path": "/admin/api/shares",
+      "method": "GET",
+      "handler": "files::admin_shares_list_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 86
+    },
+    {
+      "path": "/admin/api/shares/revoke",
+      "method": "POST",
+      "handler": "files::admin_shares_revoke_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 43
+    },
+    {
+      "path": "/admin/suspensions",
+      "method": "GET",
+      "handler": "pages::admin_suspensions_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 92
+    },
+    {
+      "path": "/admin/api/suspensions",
+      "method": "GET",
+      "handler": "suspensions::admin_suspensions_list_handler",
+      "file": "src/adapters/admin_web/suspensions.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 64
+    },
+    {
+      "path": "/admin/api/suspensions/set",
+      "method": "POST",
+      "handler": "suspensions::admin_suspensions_set_handler",
+      "file": "src/adapters/admin_web/suspensions.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 146
+    },
+    {
+      "path": "/admin/api/suspensions/clear",
+      "method": "POST",
+      "handler": "suspensions::admin_suspensions_clear_handler",
+      "file": "src/adapters/admin_web/suspensions.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 66
+    },
+    {
+      "path": "/.well-known/openid-configuration",
+      "method": "GET",
+      "handler": "oidc::discovery_handler",
+      "file": "src/adapters/admin_web/oidc.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 7
+    },
+    {
+      "path": "/admin/oidc/.well-known/openid-configuration",
+      "method": "GET",
+      "handler": "oidc::discovery_handler",
+      "file": "src/adapters/admin_web/oidc.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 7
+    },
+    {
+      "path": "/admin/oidc/authorize",
+      "method": "GET",
+      "handler": "oidc::authorize_handler",
+      "file": "src/adapters/admin_web/oidc.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 3
+    },
+    {
+      "path": "/admin/oidc/token",
+      "method": "POST",
+      "handler": "oidc::token_handler",
+      "file": "src/adapters/admin_web/oidc.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 7
+    },
+    {
+      "path": "/admin/oidc/userinfo",
+      "method": "GET",
+      "handler": "oidc::userinfo_handler",
+      "file": "src/adapters/admin_web/oidc.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 7
+    },
+    {
+      "path": "/admin/oidc/jwks",
+      "method": "GET",
+      "handler": "oidc::jwks_handler",
+      "file": "src/adapters/admin_web/oidc.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 3
+    },
+    {
+      "path": "/admin/password",
+      "method": "GET",
+      "handler": "pages::admin_password_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 30
+    },
+    {
+      "path": "/admin/settings",
+      "method": "GET",
+      "handler": "pages::admin_settings_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 89
+    },
+    {
+      "path": "/admin/notifications",
+      "method": "GET",
+      "handler": "pages::admin_notifications_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 89
+    },
+    {
+      "path": "/admin/passkey",
+      "method": "GET",
+      "handler": "pages::admin_passkey_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 27
+    },
+    {
+      "path": "/admin/logs",
+      "method": "GET",
+      "handler": "logs::admin_logs_page_handler",
+      "file": "src/adapters/admin_web/logs.rs",
+      "auth": "session",
+      "evidence": [
+        "session:resolve_page_session("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 14
+    },
+    {
+      "path": "/admin/api/public_status",
+      "method": "GET",
+      "handler": "status::admin_public_status_handler",
+      "file": "src/adapters/admin_web/status.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 51
+    },
+    {
+      "path": "/admin/api/blacklist",
+      "method": "GET",
+      "handler": "blacklist::admin_blacklist_list_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 62
+    },
+    {
+      "path": "/admin/api/blacklist/recent-logins",
+      "method": "GET",
+      "handler": "blacklist::admin_blacklist_recent_logins_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 112
+    },
+    {
+      "path": "/admin/api/blacklist/block",
+      "method": "POST",
+      "handler": "blacklist::admin_blacklist_block_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 56
+    },
+    {
+      "path": "/admin/api/blacklist/unblock",
+      "method": "POST",
+      "handler": "blacklist::admin_blacklist_unblock_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 38
+    },
+    {
+      "path": "/admin/api/blacklist/fingerprints",
+      "method": "GET",
+      "handler": "blacklist::admin_fingerprint_list_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 48
+    },
+    {
+      "path": "/admin/api/blacklist/fingerprints/release",
+      "method": "POST",
+      "handler": "blacklist::admin_fingerprint_release_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 51
+    },
+    {
+      "path": "/admin/api/blacklist/fingerprints/revoke",
+      "method": "POST",
+      "handler": "blacklist::admin_fingerprint_revoke_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 51
+    },
+    {
+      "path": "/admin/api/blacklist/status",
+      "method": "GET",
+      "handler": "blacklist::admin_blacklist_status_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 43
+    },
+    {
+      "path": "/admin/api/geo-restrict",
+      "method": "GET",
+      "handler": "blacklist::admin_geo_restrict_get_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 16
+    },
+    {
+      "path": "/admin/api/geo-restrict/set",
+      "method": "POST",
+      "handler": "blacklist::admin_geo_restrict_set_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 60
+    },
+    {
+      "path": "/admin/api/hosting-restrict",
+      "method": "GET",
+      "handler": "blacklist::admin_hosting_restrict_get_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 11
+    },
+    {
+      "path": "/admin/api/hosting-restrict/set",
+      "method": "POST",
+      "handler": "blacklist::admin_hosting_restrict_set_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 60
+    },
+    {
+      "path": "/admin/api/hosting-restrict/recent-blocks",
+      "method": "GET",
+      "handler": "blacklist::admin_hosting_recent_blocks_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 23
+    },
+    {
+      "path": "/admin/api/geo-restrict/request-access",
+      "method": "POST",
+      "handler": "blacklist::admin_geo_access_request_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 137
+    },
+    {
+      "path": "/admin/api/geo-restrict/access-status",
+      "method": "GET",
+      "handler": "blacklist::admin_geo_access_status_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 38
+    },
+    {
+      "path": "/admin/api/geo-restrict/requests",
+      "method": "GET",
+      "handler": "blacklist::admin_geo_access_pending_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 47
+    },
+    {
+      "path": "/admin/api/geo-restrict/requests/approve",
+      "method": "POST",
+      "handler": "blacklist::admin_geo_access_approve_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 44
+    },
+    {
+      "path": "/admin/api/geo-restrict/requests/dismiss",
+      "method": "POST",
+      "handler": "blacklist::admin_geo_access_dismiss_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 36
+    },
+    {
+      "path": "/admin/api/geo-restrict/requests/clear-all",
+      "method": "POST",
+      "handler": "blacklist::admin_geo_access_clear_all_handler",
+      "file": "src/adapters/admin_web/blacklist.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 45
+    },
+    {
+      "path": "/admin/api/health",
+      "method": "GET",
+      "handler": "health::admin_health_api_handler",
+      "file": "src/adapters/admin_web/health.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 223
+    },
+    {
+      "path": "/admin/api/health/history",
+      "method": "GET",
+      "handler": "health::admin_health_history_handler",
+      "file": "src/adapters/admin_web/health.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 9
+    },
+    {
+      "path": "/admin/api/health/check",
+      "method": "GET",
+      "handler": "health::admin_health_check_handler",
+      "file": "src/adapters/admin_web/health.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 302
+    },
+    {
+      "path": "/admin/api/files/list",
+      "method": "GET",
+      "handler": "files::admin_files_list_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 96
+    },
+    {
+      "path": "/admin/api/files/history",
+      "method": "GET",
+      "handler": "files::admin_files_history_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 43
+    },
+    {
+      "path": "/admin/api/files/download",
+      "method": "GET",
+      "handler": "files::admin_files_download_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 218
+    },
+    {
+      "path": "/admin/api/files/preview",
+      "method": "GET",
+      "handler": "files::admin_files_preview_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 243
+    },
+    {
+      "path": "/admin/api/files/office-embed",
+      "method": "GET",
+      "handler": "files::admin_files_office_embed_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 52
+    },
+    {
+      "path": "/admin/api/files/share-link",
+      "method": "GET",
+      "handler": "files::admin_files_share_link_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 89
+    },
+    {
+      "path": "/admin/api/files/preview-log",
+      "method": "POST",
+      "handler": "files::admin_files_preview_log_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 13
+    },
+    {
+      "path": "/pub/office",
+      "method": "GET",
+      "handler": "files::public_office_file_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 231
+    },
+    {
+      "path": "/pub/share",
+      "method": "GET",
+      "handler": "files::public_share_preview_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "share_token",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin",
+        "share:share_unlock",
+        "share:verify_share"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 2068
+    },
+    {
+      "path": "/pub/share/unlock",
+      "method": "POST",
+      "handler": "files::public_share_unlock_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "share_token",
+      "evidence": [
+        "share:share_unlock",
+        "share:verify_share"
+      ],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 188
+    },
+    {
+      "path": "/pub/preview-log",
+      "method": "POST",
+      "handler": "files::public_share_log_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 47
+    },
+    {
+      "path": "/pub/static/js/jszip.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_jszip_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/js/material-preview.js",
+      "method": "GET",
+      "handler": "static_assets::material_preview_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/css/material-preview.css",
+      "method": "GET",
+      "handler": "static_assets::material_preview_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/js/dompurify.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_dompurify_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/js/office-view.js",
+      "method": "GET",
+      "handler": "static_assets::admin_office_view_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/js/share-preview.js",
+      "method": "GET",
+      "handler": "static_assets::admin_share_preview_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/css/share.css",
+      "method": "GET",
+      "handler": "static_assets::admin_share_css_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/js/pdf.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_pdf_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/js/pdf.module.mjs",
+      "method": "GET",
+      "handler": "static_assets::admin_pdf_module_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/pub/static/js/pdf.worker.min.js",
+      "method": "GET",
+      "handler": "static_assets::admin_pdf_worker_js_handler",
+      "file": "src/adapters/admin_web/static_assets.rs",
+      "auth": "share_token",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 21
+    },
+    {
+      "path": "/admin/api/files/upload",
+      "method": "POST",
+      "handler": "files::admin_files_upload_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 466
+    },
+    {
+      "path": "/admin/api/files/mkdir",
+      "method": "POST",
+      "handler": "files::admin_files_mkdir_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 103
+    },
+    {
+      "path": "/admin/api/files/rmdir",
+      "method": "POST",
+      "handler": "files::admin_files_rmdir_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 101
+    },
+    {
+      "path": "/admin/api/files/delete",
+      "method": "POST",
+      "handler": "files::admin_files_delete_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 105
+    },
+    {
+      "path": "/admin/api/files/rename",
+      "method": "POST",
+      "handler": "files::admin_files_rename_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 145
+    },
+    {
+      "path": "/admin/api/files/move",
+      "method": "POST",
+      "handler": "files::admin_files_move_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 145
+    },
+    {
+      "path": "/admin/api/files/share-link2",
+      "method": "POST",
+      "handler": "files::admin_files_share_link2_handler",
+      "file": "src/adapters/admin_web/files.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 171
+    },
+    {
+      "path": "/admin/api/files/import",
+      "method": "GET",
+      "handler": "materials_import::admin_materials_import_handler",
+      "file": "src/adapters/admin_web/materials_import.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 349
+    },
+    {
+      "path": "/admin/api/files/import/status",
+      "method": "GET",
+      "handler": "materials_import::admin_materials_import_status_handler",
+      "file": "src/adapters/admin_web/materials_import.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 32
+    },
+    {
+      "path": "/admin/api/logs",
+      "method": "GET",
+      "handler": "logs::admin_logs_api_handler",
+      "file": "src/adapters/admin_web/logs.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 16
+    },
+    {
+      "path": "/admin/api/login",
+      "method": "POST",
+      "handler": "auth::admin_login_handler",
+      "file": "src/adapters/admin_web/auth.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 433
+    },
+    {
+      "path": "/admin/api/logout",
+      "method": "POST",
+      "handler": "auth::admin_logout_handler",
+      "file": "src/adapters/admin_web/auth.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 72
+    },
+    {
+      "path": "/admin/api/password",
+      "method": "POST",
+      "handler": "auth::admin_password_change_handler",
+      "file": "src/adapters/admin_web/auth.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 187
+    },
+    {
+      "path": "/admin/api/passkey/register/start",
+      "method": "POST",
+      "handler": "passkey::admin_passkey_register_start_handler",
+      "file": "src/adapters/admin_web/passkey.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 184
+    },
+    {
+      "path": "/admin/api/passkey/register/finish",
+      "method": "POST",
+      "handler": "passkey::admin_passkey_register_finish_handler",
+      "file": "src/adapters/admin_web/passkey.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize_any_from_cookies(",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 146
+    },
+    {
+      "path": "/admin/api/passkey/login/start",
+      "method": "POST",
+      "handler": "passkey::admin_passkey_login_start_handler",
+      "file": "src/adapters/admin_web/passkey.rs",
+      "auth": "public?",
+      "evidence": [],
+      "has_csrf": false,
+      "has_token_check": false,
+      "lines": 192
+    },
+    {
+      "path": "/admin/api/passkey/login/finish",
+      "method": "POST",
+      "handler": "passkey::admin_passkey_login_finish_handler",
+      "file": "src/adapters/admin_web/passkey.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 334
+    },
+    {
+      "path": "/admin/api/activity/login",
+      "method": "GET",
+      "handler": "auth::admin_login_activity_handler",
+      "file": "src/adapters/admin_web/auth.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 27
+    },
+    {
+      "path": "/admin/api/activity/verify",
+      "method": "GET",
+      "handler": "auth::admin_activity_chain_verify_handler",
+      "file": "src/adapters/admin_web/auth.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 19
+    },
+    {
+      "path": "/admin/api/push/config",
+      "method": "GET",
+      "handler": "web_push::config_handler",
+      "file": "src/adapters/admin_web/web_push.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 56
+    },
+    {
+      "path": "/admin/api/push/overview",
+      "method": "GET",
+      "handler": "web_push::overview_handler",
+      "file": "src/adapters/admin_web/web_push.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 87
+    },
+    {
+      "path": "/admin/api/push/subscribe",
+      "method": "POST",
+      "handler": "web_push::subscribe_handler",
+      "file": "src/adapters/admin_web/web_push.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 87
+    },
+    {
+      "path": "/admin/api/push/unsubscribe",
+      "method": "POST",
+      "handler": "web_push::unsubscribe_handler",
+      "file": "src/adapters/admin_web/web_push.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 35
+    },
+    {
+      "path": "/admin/api/push/rotate",
+      "method": "POST",
+      "handler": "web_push::rotate_handler",
+      "file": "src/adapters/admin_web/web_push.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 70
+    },
+    {
+      "path": "/admin/api/push/test",
+      "method": "POST",
+      "handler": "web_push::test_handler",
+      "file": "src/adapters/admin_web/web_push.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 69
+    },
+    {
+      "path": "/admin/api/homework/test-notification",
+      "method": "POST",
+      "handler": "homework::admin_homework_test_notification_handler",
+      "file": "src/adapters/admin_web/homework.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 102
+    },
+    {
+      "path": "/admin/api/status",
+      "method": "GET",
+      "handler": "status::admin_status_handler",
+      "file": "src/adapters/admin_web/status.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 434
+    },
+    {
+      "path": "/admin/api/rollcall/events",
+      "method": "GET",
+      "handler": "status::admin_rollcall_events_handler",
+      "file": "src/adapters/admin_web/status.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 70
+    },
+    {
+      "path": "/admin/api/events",
+      "method": "GET",
+      "handler": "status::admin_dashboard_events_handler",
+      "file": "src/adapters/admin_web/status.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 137
+    },
+    {
+      "path": "/admin/api/class_reminder",
+      "method": "GET",
+      "handler": "class_reminder::admin_class_reminder_get_handler",
+      "file": "src/adapters/admin_web/class_reminder.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 64
+    },
+    {
+      "path": "/admin/api/class_reminder",
+      "method": "POST",
+      "handler": "class_reminder::admin_class_reminder_update_handler",
+      "file": "src/adapters/admin_web/class_reminder.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 83
+    },
+    {
+      "path": "/admin/api/digest/preference",
+      "method": "GET",
+      "handler": "digest_pref::get_handler",
+      "file": "src/adapters/admin_web/digest_pref.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 40
+    },
+    {
+      "path": "/admin/api/digest/preference",
+      "method": "POST",
+      "handler": "digest_pref::update_handler",
+      "file": "src/adapters/admin_web/digest_pref.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 46
+    },
+    {
+      "path": "/admin/api/detection-schedule",
+      "method": "GET",
+      "handler": "detection_schedule::get_handler",
+      "file": "src/adapters/admin_web/detection_schedule.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 89
+    },
+    {
+      "path": "/admin/api/detection-schedule",
+      "method": "POST",
+      "handler": "detection_schedule::update_handler",
+      "file": "src/adapters/admin_web/detection_schedule.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 84
+    },
+    {
+      "path": "/admin/api/notifications/preferences",
+      "method": "GET",
+      "handler": "notifications::admin_notification_preferences_get_handler",
+      "file": "src/adapters/admin_web/notifications.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 122
+    },
+    {
+      "path": "/admin/api/notifications/preferences",
+      "method": "POST",
+      "handler": "notifications::admin_notification_preferences_update_handler",
+      "file": "src/adapters/admin_web/notifications.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 134
+    },
+    {
+      "path": "/admin/api/homework/ladder",
+      "method": "GET",
+      "handler": "notifications::admin_homework_ladder_get_handler",
+      "file": "src/adapters/admin_web/notifications.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 70
+    },
+    {
+      "path": "/admin/api/homework/ladder",
+      "method": "POST",
+      "handler": "notifications::admin_homework_ladder_update_handler",
+      "file": "src/adapters/admin_web/notifications.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 113
+    },
+    {
+      "path": "/admin/api/timetable",
+      "method": "GET",
+      "handler": "timetable::admin_timetable_list_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 72
+    },
+    {
+      "path": "/admin/api/rollcalls/stats",
+      "method": "GET",
+      "handler": "rollcall_stats::admin_rollcall_stats_handler",
+      "file": "src/adapters/admin_web/rollcall_stats.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 134
+    },
+    {
+      "path": "/admin/api/rollcalls/records",
+      "method": "GET",
+      "handler": "rollcall_stats::admin_rollcall_records_handler",
+      "file": "src/adapters/admin_web/rollcall_stats.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 109
+    },
+    {
+      "path": "/admin/api/credits",
+      "method": "GET",
+      "handler": "credits::admin_credits_report_handler",
+      "file": "src/adapters/admin_web/credits.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 80
+    },
+    {
+      "path": "/admin/api/credits/sync/run",
+      "method": "POST",
+      "handler": "credits::admin_credits_sync_run_handler",
+      "file": "src/adapters/admin_web/credits.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 243
+    },
+    {
+      "path": "/admin/api/timetable/import",
+      "method": "POST",
+      "handler": "timetable::admin_timetable_import_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 191
+    },
+    {
+      "path": "/admin/api/timetable/clear",
+      "method": "POST",
+      "handler": "timetable::admin_timetable_clear_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 74
+    },
+    {
+      "path": "/admin/api/timetable/sync",
+      "method": "GET",
+      "handler": "timetable::admin_timetable_sync_status_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 134
+    },
+    {
+      "path": "/admin/api/timetable/sync/toggle",
+      "method": "POST",
+      "handler": "timetable::admin_timetable_sync_toggle_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 157
+    },
+    {
+      "path": "/admin/api/timetable/sync/run",
+      "method": "POST",
+      "handler": "timetable::admin_timetable_sync_run_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 154
+    },
+    {
+      "path": "/admin/api/timetable/templates",
+      "method": "GET",
+      "handler": "timetable::admin_timetable_templates_list_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 21
+    },
+    {
+      "path": "/admin/api/timetable/templates/save",
+      "method": "POST",
+      "handler": "timetable::admin_timetable_template_save_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 150
+    },
+    {
+      "path": "/admin/api/timetable/templates/apply",
+      "method": "POST",
+      "handler": "timetable::admin_timetable_template_apply_handler",
+      "file": "src/adapters/admin_web/timetable.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 157
+    },
+    {
+      "path": "/admin/api/action",
+      "method": "POST",
+      "handler": "actions::admin_action_handler",
+      "file": "src/adapters/admin_web/actions.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 1169
+    },
+    {
+      "path": "/admin/api/mock/start",
+      "method": "POST",
+      "handler": "mock::admin_mock_start_handler",
+      "file": "src/adapters/admin_web/mock.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 780
+    },
+    {
+      "path": "/admin/api/mock/qr.svg",
+      "method": "GET",
+      "handler": "mock::admin_mock_qr_svg_handler",
+      "file": "src/adapters/admin_web/mock.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 33
+    },
+    {
+      "path": "/admin/api/homework",
+      "method": "GET",
+      "handler": "homework::admin_homework_list_handler",
+      "file": "src/adapters/admin_web/homework.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 310
+    },
+    {
+      "path": "/admin/tc-go",
+      "method": "GET",
+      "handler": "tc_proxy::tc_go_handler",
+      "file": "src/adapters/admin_web/tc_proxy.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 120
+    },
+    {
+      "path": "/admin/api/homework/detail",
+      "method": "GET",
+      "handler": "homework::admin_homework_detail_handler",
+      "file": "src/adapters/admin_web/homework.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 224
+    },
+    {
+      "path": "/admin/api/homework/attachment",
+      "method": "GET",
+      "handler": "homework::admin_homework_attachment_handler",
+      "file": "src/adapters/admin_web/homework.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 135
+    },
+    {
+      "path": "/admin/api/homework/file",
+      "method": "GET",
+      "handler": "homework::admin_homework_file_handler",
+      "file": "src/adapters/admin_web/homework.rs",
+      "auth": "session",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response("
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 139
+    },
+    {
+      "path": "/admin/api/homework/complete",
+      "method": "POST",
+      "handler": "homework::admin_homework_complete_handler",
+      "file": "src/adapters/admin_web/homework.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 67
+    },
+    {
+      "path": "/admin/api/homework/submit",
+      "method": "POST",
+      "handler": "homework::admin_homework_submit_handler",
+      "file": "src/adapters/admin_web/homework.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 501
+    },
+    {
+      "path": "/admin/api/homework/submission",
+      "method": "GET",
+      "handler": "homework::admin_homework_submission_handler",
+      "file": "src/adapters/admin_web/homework.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize(&",
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 228
+    },
+    {
+      "path": "/admin/api/session/refresh",
+      "method": "POST",
+      "handler": "auth::admin_session_refresh_handler",
+      "file": "src/adapters/admin_web/auth.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorized_response(",
+        "session:unauthorized_response(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 80
+    },
+    {
+      "path": "/admin/timetable",
+      "method": "GET",
+      "handler": "pages::admin_clean_timetable_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 90
+    },
+    {
+      "path": "/admin/credits",
+      "method": "GET",
+      "handler": "pages::admin_credits_page_handler",
+      "file": "src/adapters/admin_web/pages.rs",
+      "auth": "admin",
+      "evidence": [
+        "session:authorize_any(",
+        "session:resolve_page_session(",
+        "admin:is_admin"
+      ],
+      "has_csrf": false,
+      "has_token_check": true,
+      "lines": 89
+    }
+  ],
+  "middleware": [
+    "axum::middleware::from_fn_with_state",
+    "axum::middleware::from_fn_with_state",
+    "session_cookie_to_query_middleware",
+    "https_redirect_middleware",
+    "axum::middleware::from_fn_with_state",
+    "axum::middleware::from_fn_with_state",
+    "axum::middleware::from_fn_with_state",
+    "axum::middleware::from_fn_with_state",
+    "sanitize_forwarded_headers_middleware",
+    "no_compression_for_file_streams_middleware",
+    "noindex_private_paths_middleware",
+    "admin_security_headers_middleware"
+  ],
+  "total": 269
+}

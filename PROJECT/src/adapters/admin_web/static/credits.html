@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant" class="tron-auth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>學分狀態｜Tronclass Dashboard</title>
+<link rel="stylesheet" href="/admin/static/mobile-navigation.css">
+<link rel="stylesheet" href="/admin/static/workspace/pages/credits.css">
+</head>
+<body data-tc6-page="credits" data-section="credits">
+<header class="top"><div class="brand"><div class="logo">T</div><div><b>Tronclass</b><div class="meta">學分狀態</div></div></div><a href="/admin#overview" aria-label="回總覽 總覽">回總覽</a></header>
+<main data-workspace-content>
+  <div class="page-head">
+    <h1>學分狀態</h1>
+    <p>從淡江校務系統（emis）同步的畢業學分進度：必修／系選修／通識／自由選修、通識學門建議、學期平均與 GPA 趨勢（淡江各系所皆可使用）。資料為同步當下的快照；符合條件的淡江帳號可能依排程自動同步，也可手動同步。</p>
+    <div class="sync-row">
+      <div class="grow"><select id="accountSel" aria-label="選擇帳號"></select></div>
+      <button id="syncBtn" class="primary" type="button">立即同步</button>
+    </div>
+    <div id="syncMsg" class="msg"></div>
+  </div>
+
+  <section class="card hidden-init" id="emptyCard">
+    <div class="empty">
+      <div class="big">🎓</div>
+      <p id="emptyText">尚未同步學分資料。按下「立即同步」會連線校務系統抓取修業狀況、必修清單與歷年成績（約需數秒～數十秒）。</p>
+    </div>
+  </section>
+
+  <div id="content" class="hidden-init">
+    <section class="card">
+      <div class="sec-head">
+        <div><h2>畢業學分總覽</h2><div class="desc" id="overviewDesc"></div></div>
+        <span class="badge" id="fetchedBadge">—</span>
+      </div>
+      <div class="student-line" id="studentLine"></div>
+      <div class="bigbar-wrap">
+        <svg class="credit-campus" aria-hidden="true" viewBox="0 0 180 100" fill="none">
+<circle cx="123" cy="37" r="25" fill="#ffba74"/>
+<path fill="#5369af" d="M0 95Q42 37 90 61T180 43V100H0"/>
+<path fill="#86a3e3" d="M63 99V54L93 40V99M101 100V24L112 15L123 24V100M125 100V61L174 49V100"/>
+<path fill="#344780" d="M93 40L102 49V100H93M114 24H123V100H114M162 52L174 49V99H162"/>
+<path stroke="#253767" stroke-width="6" stroke-dasharray="3 5" d="M69 63H93M69 75H93M130 69H162M130 80H162M108 44V88"/>
+<circle cx="111" cy="32" r="5" fill="#fff0d2"/><path stroke="#273360" d="M111 29V32L114 33"/>
+<path fill="#233461" d="M0 100Q23 79 44 86Q51 59 65 85Q100 77 129 94Q155 88 180 67V100"/>
+<path stroke="#c3d3ff" stroke-linecap="round" d="M45 32l5 2 4-4M58 22l4 2 3-3"/>
+</svg>
+        <div class="credit-mobile">已取得畢業學分</div>
+        <div class="bigbar-label"><b id="earnedBig">—<small> / —</small></b><span class="small" id="earnedNote"></span></div>
+        <div class="bar"><i id="earnedBar"></i></div>
+        <div class="credit-mobile" id="creditGap"></div>
+      </div>
+      <div class="credit-mobile" id="creditAlert"></div>
+      <div class="credit-mobile credit-columns"><span>類別</span><span>已修 / 門檻</span><span>還差</span></div>
+      <div class="stats" id="statGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div><h2>還缺什麼</h2><div class="desc" id="gapDesc">各項畢業缺口與達標預估。</div></div>
+      </div>
+      <div id="gapBody"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div><h2>通識學門</h2><div class="desc">淡江通識（114 學年度起）分「領域」與「學門」：人文（L文學經典 P歷史與文化 V哲學與宗教 M藝術欣賞）、社會（T全球視野 R未來學 W社會分析 S公民社會）、科學（O資訊教育 Z全球科技革命 U自然科學）三大領域各至少修 2 學分，每學門至多 2 科 4 學分；基本知能（Q外語、N學習與發展、K課外活動）多為固定必修或代選。全英語學士班限選「全英語授課」（◎）之通識核心科目，中文授課者不列入畢業學分；體育 4 學分與全民國防 1 學分為校定必修但不列入 128 學分門檻。學門清單來自貴系必修科目表。</div></div>
+      </div>
+      <div class="small mb6">還可以選的學門</div>
+      <div class="chips" id="geOpenChips"></div>
+      <div class="ge-grid" id="geGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div><h2>學期成績與趨勢</h2><div class="desc">加權平均＝Σ(成績×學分)／Σ學分（僅計數字成績；「通過／不通過」課不計入）。GPA 依淡江級距換算：80~100=4、70~79=3、65~69=2、60~64=1、未滿 60=0。</div></div>
+      </div>
+      <svg class="trend-svg hidden-init" id="trendSvg" viewBox="0 0 640 110" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="sem-grid" id="semGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div><h2>必修科目進度</h2><div class="desc" id="reqDesc">✅ 已修通過　📖 本學期修課中　⬜ 尚未修（含通識學門，請於選課時自該學門選課）。</div></div>
+      </div>
+      <div id="reqList"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div><h2>歷年成績明細</h2><div class="desc" id="coursesDesc"></div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="courseTable">
+          <thead><tr><th>學年</th><th>學期</th><th>科目名稱</th><th>類別</th><th>學分</th><th>成績</th></tr></thead>
+          <tbody id="courseTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+<script defer src="/admin/static/workspace/pages/credits.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body>
+</html>

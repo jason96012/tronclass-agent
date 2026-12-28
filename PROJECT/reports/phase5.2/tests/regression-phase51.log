@@ -1,0 +1,37 @@
+PASS       [C] C1 課表：匯出桌布會產生可下載檔案 檔名=課表桌布-[FIXTURE] 示範帳號 A.png
+PASS       [C] C2 課表：零 pageerror []
+PASS       [C] C3 作業：搜尋會即時過濾清單 2 → 1
+PASS       [C] C4 學分：課程表格有資料、進度條寬度合法、無 NaN {"rows": 4, "bars": [0], "nan": false}
+PASS       [C] C5 公告：清單有渲染、零 pageerror 項目=1 errors=[]
+PASS       [C] C6 檔案：清單有檔案列，搜尋後仍有結果 4 → 1
+PASS       [C] C7 檔案：管理分享連結會導到分享管理並渲染資料 click=clicked dest={"path": "/admin/shares", "cards": 4, "text": 385}
+PASS       [C] C8 雷達座標：送出會真的打 API（不是假成功） POST=1 toast=''
+PASS       [C] C9 雷達座標：非法值（緯度 999）會被擋下，不得假成功 toast=''
+PASS       [C] C10 AI：送出訊息會打 /ai/opencode/chat 請求=6
+PASS       [C] C11 AI：操作過程零 pageerror []
+PASS       [D] D·shares 分享管理：頁面有渲染管理資料且零錯誤 {"items": 4, "text": 385, "err": false}
+PASS       [D] D·blacklist 黑名單：頁面有渲染管理資料且零錯誤 {"items": 6, "text": 956, "err": false}
+PASS       [D] D·suspensions 停權管理：頁面有渲染管理資料且零錯誤 {"items": 3, "text": 316, "err": false}
+PASS       [D] D·detection-schedule 點名排程：頁面有渲染管理資料且零錯誤 {"items": 3, "text": 417, "err": false}
+PASS       [D] D·notifications 通知：頁面有渲染管理資料且零錯誤 {"items": 6, "text": 1748, "err": false}
+PASS       [D] D·devices 裝置：頁面有渲染管理資料且零錯誤 {"items": 1, "text": 585, "err": false}
+PASS       [D] D·rest-days 休息日：頁面有渲染管理資料且零錯誤 {"items": 5, "text": 1696, "err": false}
+PASS       [D] D·update-times 更新時間：頁面有渲染管理資料且零錯誤 {"items": 2, "text": 698, "err": false}
+PASS       [D] D·logs 日誌：頁面有渲染管理資料且零錯誤 {"items": 1, "text": 258, "err": false}
+PASS       [D] D·activity 活動紀錄：頁面有渲染管理資料且零錯誤 {"items": 4, "text": 308, "err": false}
+PASS       [D] D·push-status 推送狀態：頁面有渲染管理資料且零錯誤 {"items": 4, "text": 440, "err": false}
+PASS       [D] D·settings 設定：頁面有渲染管理資料且零錯誤 {"items": 10, "text": 244, "err": false}
+PASS       [D] D·passkey Passkey：頁面有渲染管理資料且零錯誤 {"items": 1, "text": 115, "err": false}
+PASS       [D] D·password 密碼：頁面有渲染管理資料且零錯誤 {"items": 1, "text": 107, "err": false}
+
+總計：PASS 25
+PASS       [H] H1 files：18 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 logs：3 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 timetable：9 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 homework：12 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H1 activity：5 個按鈕中無效按鈕掃描 無無效按鈕
+PASS       [H] H2 進出作業頁 5 次：未綁 signal 的全域監聽器不成長（洩漏檢查） 無 signal 全域 listener 0 → 0（+0）；全域新增 {'win:popstate [signal]': 5, 'doc:keydown [signal]': 5, 'doc:visibilitychange [signal]': 5}；signal 版由 AbortController 移除，不計入洩漏
+PASS       [H] H3 進出作業頁 5 次：淨存活計時器不成長（洩漏檢查） 執行中 setInterval 15 → 10（+-5）
+PASS       [H] H4 全站 21 頁載入期間零 console error {}
+
+總計：PASS 8

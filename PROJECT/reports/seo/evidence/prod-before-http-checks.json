@@ -1,0 +1,284 @@
+{
+  "summary": {
+    "total": 46,
+    "pass": 38
+  },
+  "results": [
+    {
+      "id": "S1",
+      "title": "landing 無殘留佔位符",
+      "status": "PASS",
+      "detail": "殘留：[]"
+    },
+    {
+      "id": "S2",
+      "title": "單一 H1 且 H1 含品牌",
+      "status": "PASS",
+      "detail": "H1 數量=1"
+    },
+    {
+      "id": "S2b",
+      "title": "H2 數量 3~12（有結構、不堆疊）",
+      "status": "PASS",
+      "detail": "H2=8"
+    },
+    {
+      "id": "S3",
+      "title": "self-referencing canonical",
+      "status": "PASS",
+      "detail": "canonical=https://dashboard.jasoncloudserver.me/"
+    },
+    {
+      "id": "S4",
+      "title": "meta robots 允許索引且有大型圖片預覽",
+      "status": "PASS",
+      "detail": "content=index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    },
+    {
+      "id": "S5",
+      "title": "Open Graph／Twitter Card 完整",
+      "status": "PASS",
+      "detail": "缺：[]"
+    },
+    {
+      "id": "S6",
+      "title": "JSON-LD 可解析且節點齊全",
+      "status": "PASS",
+      "detail": "types=['WebSite', 'Organization', 'WebPage', 'SoftwareApplication', 'FAQPage']"
+    },
+    {
+      "id": "S7",
+      "title": "FAQ 結構化資料與可見內容一致（不做 cloaking）",
+      "status": "PASS",
+      "detail": "JSON-LD 10 題 / 可見 10 題 / 一致=True"
+    },
+    {
+      "id": "S8",
+      "title": "首頁可見文字足夠（≥1500 字元，無 JS 亦可讀）",
+      "status": "PASS",
+      "detail": "可見文字=3431"
+    },
+    {
+      "id": "S9",
+      "title": "語言宣告 zh-Hant",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S9b",
+      "title": "viewport 正確（不鎖縮放）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S10",
+      "title": "公開頁不載入私人前綴資源（CSS/JS/圖檔）",
+      "status": "PASS",
+      "detail": "違規引用：[]"
+    },
+    {
+      "id": "S10b",
+      "title": "登入入口保留",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S11",
+      "title": "404 頁：noindex 且可導覽",
+      "status": "PASS",
+      "detail": "404.html 缺 noindex 或導覽連結"
+    },
+    {
+      "id": "S16",
+      "title": "公開頁／404 頁無外部網域資源（CSP self 相容）",
+      "status": "PASS",
+      "detail": "外部資源：set()"
+    },
+    {
+      "id": "S12",
+      "title": "robots.txt 由 PRIVATE_PATH_PREFIXES 產生（無手寫 admin Allow）",
+      "status": "PASS",
+      "detail": "seo.rs robots 產生方式不符"
+    },
+    {
+      "id": "S13",
+      "title": "sitemap 產生 lastmod 且驗證格式",
+      "status": "PASS",
+      "detail": "sitemap lastmod 實作缺失"
+    },
+    {
+      "id": "S13b",
+      "title": "landing_html 會替換 __LASTMOD__（頁尾/JSON-LD 不洩漏佔位符）",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S14",
+      "title": "mod.rs 私人路徑判定集中到 seo（無 PUBLIC_ADMIN_PATHS 豁免）",
+      "status": "PASS",
+      "detail": "mod.rs 仍有本地豁免清單"
+    },
+    {
+      "id": "S15",
+      "title": "router 掛上 404 fallback",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "S17",
+      "title": "404 頁沿用 Design System 變數（--tc-*）",
+      "status": "PASS",
+      "detail": "var 使用=14"
+    },
+    {
+      "id": "S18-seo.rs",
+      "title": "seo.rs 括號平衡（字串/註解感知）",
+      "status": "PASS",
+      "detail": "括號不平衡"
+    },
+    {
+      "id": "S18-mod.rs",
+      "title": "mod.rs 括號平衡（字串/註解感知）",
+      "status": "PASS",
+      "detail": "括號不平衡"
+    },
+    {
+      "id": "L1",
+      "title": "[prod-before] 首頁 200",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "id": "L2",
+      "title": "[prod-before] 首頁 X-Robots-Tag 允許索引",
+      "status": "PASS",
+      "detail": "X-Robots-Tag='index, follow, max-image-preview:large, max-snippet:-1'"
+    },
+    {
+      "id": "L3",
+      "title": "[prod-before] canonical 指向自己",
+      "status": "PASS",
+      "detail": "canonical=https://dashboard.jasoncloudserver.me/"
+    },
+    {
+      "id": "L13",
+      "title": "[prod-before] 安全標頭存在（CSP/nosniff/referrer/frame-ancestors）",
+      "status": "PASS",
+      "detail": "csp=True nosniff='nosniff'"
+    },
+    {
+      "id": "L12",
+      "title": "[prod-before] 一般 UA 與 Googlebot UA 取得相同 HTML（無 cloaking，已排除 CF beacon）",
+      "status": "PASS",
+      "detail": "status 200 vs 200、長度 24956 vs 24956、正規化後相同=True"
+    },
+    {
+      "id": "L4",
+      "title": "[prod-before] robots.txt 200 且 Disallow 與程式清單一致",
+      "status": "FAIL",
+      "detail": "status=200 robots=['/.well-known/', '/admin/api/', '/admin/logs', '/admin/notifications', '/admin/oidc', '/admin/passkey', '/admin/password', '/api/', '/bulletin-list', '/course/', '/healthz', '/homework', '/manifest.webmanifest', '/number', '/pub/', '/scanner', '/service-worker.js', '/static/', '/tc/', '/uploads/'] vs rust=['/.well-known/', '/admin', '/api/', '/bulletin-list', '/course/', '/csp-report', '/healthz', '/homework', '/manifest.webmanifest', '/number', '/pub/', '/radar', '/scanner', '/service-worker.js', '/static/', '/tc/', '/uploads/']"
+    },
+    {
+      "id": "L5",
+      "title": "[prod-before] robots.txt 不含後台 Allow 例外",
+      "status": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "L5b",
+      "title": "[prod-before] robots.txt 宣告 Sitemap",
+      "status": "PASS",
+      "detail": "Sitemap: https://dashboard.jasoncloudserver.me/sitemap.xml"
+    },
+    {
+      "id": "L6",
+      "title": "[prod-before] sitemap 格式合法、只有公開首頁、lastmod 正確",
+      "status": "PASS",
+      "detail": "status=200 locs=['https://dashboard.jasoncloudserver.me/'] lastmod=[]"
+    },
+    {
+      "id": "L7",
+      "title": "[prod-before] sitemap 內每個網址都回 200 且可索引",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "L8",
+      "title": "[prod-before] 未知路徑回 404（非 200 首頁、非 5xx）",
+      "status": "FAIL",
+      "detail": "status=404 size=0 x-robots=''"
+    },
+    {
+      "id": "L9/admin",
+      "title": "[prod-before] /admin 未登入不可索引",
+      "status": "PASS",
+      "detail": "status=403 x-robots='noindex, nofollow'"
+    },
+    {
+      "id": "L9/admin/timetable",
+      "title": "[prod-before] /admin/timetable 未登入不可索引",
+      "status": "PASS",
+      "detail": "status=403 x-robots='noindex, nofollow'"
+    },
+    {
+      "id": "L9/admin/radar",
+      "title": "[prod-before] /admin/radar 未登入不可索引",
+      "status": "FAIL",
+      "detail": "status=403 x-robots=''"
+    },
+    {
+      "id": "L9/admin/settings",
+      "title": "[prod-before] /admin/settings 未登入不可索引",
+      "status": "FAIL",
+      "detail": "status=403 x-robots=''"
+    },
+    {
+      "id": "L10",
+      "title": "[prod-before] 私人前綴一律帶 X-Robots-Tag: noindex",
+      "status": "FAIL",
+      "detail": "[('/api/', 403, ''), ('/tc/', 403, ''), ('/course/', 403, ''), ('/uploads/', 403, ''), ('/static/', 403, '')]"
+    },
+    {
+      "id": "L11",
+      "title": "[prod-before] /healthz 與 robots 一致（200 且 noindex）",
+      "status": "PASS",
+      "detail": "status=200 x-robots='noindex, nofollow'"
+    },
+    {
+      "id": "L15",
+      "title": "[prod-before] favicon／og:image 可取得",
+      "status": "PASS",
+      "detail": "favicon=200 og=200 og_bytes=358866"
+    },
+    {
+      "id": "L17",
+      "title": "[prod-before] 首頁可見文字 ≥1500 字元（無 JS 亦完整）",
+      "status": "PASS",
+      "detail": "可見文字=2007"
+    },
+    {
+      "id": "L18",
+      "title": "[prod-before] JSON-LD 含 WebSite/Organization/WebPage/FAQPage",
+      "status": "FAIL",
+      "detail": "types=['WebSite', 'SoftwareApplication', 'FAQPage']"
+    },
+    {
+      "id": "L19",
+      "title": "[prod-before] FAQ 結構化資料與可見 <details> 數量一致",
+      "status": "PASS",
+      "detail": "JSON-LD=6 / details=6"
+    },
+    {
+      "id": "L20",
+      "title": "[prod-before] 首頁不載入 robots 封鎖中的資源",
+      "status": "FAIL",
+      "detail": "違規=['/admin/pwa/icon-192.png?v=pwaicon10']"
+    },
+    {
+      "id": "L16",
+      "title": "[prod-before] /index.html 不再以 200 重複提供首頁（避免重複網址）",
+      "status": "PASS",
+      "detail": "status=404"
+    }
+  ]
+}

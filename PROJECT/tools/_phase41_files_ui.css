@@ -1,0 +1,856 @@
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PHASE 4.1 — FILES_UI_V41：教材雲端硬碟視覺優化（只動本頁）
+   --------------------------------------------------------------------------
+   視覺基準：V6 Design System DS-1.2（§2 色彩／§3 尺寸／§13 極簡文字），
+   Golden Reference＝管理總覽。所有規則都以
+   `[data-tc6-outlet][data-tc6-page="files"]` 起頭（0,2,x）：
+     · 只在 shell 掛載時生效；standalone（/admin/files 直開）走原本的版面。
+     · 需要壓過舊頁面規則時靠選擇器長度，**不新增任何 !important**。
+   動態：沿用 shell 既有 ambient 極淡光暈，本檔只加 180ms 的 hover 過場；
+   `prefers-reduced-motion: reduce`／`html[data-workspace-ambient="off"]` 時關閉。
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Token：本頁只讀 DS 的 --tc6-*，舊 --surface／--violet 不再參與 ── */
+[data-tc6-page="files"]{
+  --f-card:#fff;
+  --f-ink:var(--tc6-ink,#22232b);
+  --f-muted:var(--tc6-muted,#606473);
+  --f-line:var(--tc6-border,#e7e7ec);
+  --f-line-strong:#d8dae2;
+  --f-soft:var(--tc6-soft,#f4f4f7);
+  --f-tint:var(--tc6-tint,#eeecfa);
+  --f-accent:var(--tc6-indigo,#4f46c6);
+  --f-accent-ink:#fff;
+  --f-accent-soft:rgba(79,70,198,.10);
+  --f-ok:#1a7f4b;
+  --f-danger:#c0322a;
+  --f-r-lg:18px; --f-r:14px; --f-r-sm:10px;
+  --f-shadow-sm:0 1px 2px rgba(23,25,35,.05);
+  --f-shadow:0 12px 30px rgba(23,25,35,.10);
+  --f-font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-ease:cubic-bezier(.22,.61,.36,1);
+}
+html[data-theme="dark"] [data-tc6-page="files"]{
+  --f-card:#1b1e28;
+  --f-ink:#f2f2f6;
+  --f-muted:#afb2c1;
+  --f-line:#2f3341;
+  --f-line-strong:#3d4254;
+  --f-soft:#22262f;
+  --f-tint:#2c2a44;
+  --f-accent:#c3baff;
+  --f-accent-ink:#1d1830;
+  --f-accent-soft:rgba(195,186,255,.14);
+  --f-ok:#5fd39a;
+  --f-danger:#ff8a80;
+  --f-shadow-sm:0 1px 2px rgba(0,0,0,.34);
+  --f-shadow:0 16px 36px rgba(0,0,0,.42);
+}
+
+/* ── 2. 版面骨架：側欄卡片 ＋ 工具列 ＋ 內容（三段 grid） ───────────── */
+[data-tc6-outlet][data-tc6-page="files"] .main{
+  display:grid;
+  grid-template-columns:236px minmax(0,1fr);
+  grid-template-areas:"side actions" "side content";
+  align-items:start;
+  gap:16px 26px;
+  max-width:1440px;
+  margin:0 auto;
+  padding:22px 26px 56px;
+  background:transparent;
+}
+[data-tc6-outlet][data-tc6-page="files"] .main > .sidebar{
+  grid-area:side;
+  position:sticky;
+  inset:auto;
+  top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  width:auto;
+  max-height:calc(100dvh - 120px);
+  padding:16px;
+  overflow:auto;
+  border:1px solid var(--f-line);
+  border-radius:var(--f-r-lg);
+  background:var(--f-card);
+  box-shadow:var(--f-shadow-sm);
+  z-index:1;
+}
+[data-tc6-outlet][data-tc6-page="files"] .main > .tc6-content-actions{
+  grid-area:actions;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  height:auto;
+  padding:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .main > .files-main{
+  grid-area:content;
+  width:auto;
+  max-width:none;
+  margin:0;
+  padding:0;
+  min-width:0;
+}
+
+/* ── 3. 側欄：主要動作、資料夾導覽、容量 ──────────────────────────── */
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .sidebar-dash{
+  display:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .new-wrap{
+  position:relative;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #newBtn{
+  width:100%;
+  height:42px;
+  border:0;
+  border-radius:12px;
+  background:var(--f-accent);
+  color:var(--f-accent-ink);
+  font:600 14px/1 var(--f-font);
+  letter-spacing:.01em;
+  box-shadow:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #newBtn:hover{
+  filter:brightness(1.06);
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #newMenu{
+  top:48px;
+  width:100%;
+  padding:6px;
+  border:1px solid var(--f-line);
+  border-radius:var(--f-r-sm);
+  background:var(--f-card);
+  box-shadow:var(--f-shadow);
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #newMenu button{
+  height:38px;
+  padding:0 10px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--f-ink);
+  font:500 13.5px/1 var(--f-font);
+  justify-content:flex-start;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #newMenu button:hover{
+  background:var(--f-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .nav{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .nav > button,
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #folderNav button{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  min-height:38px;
+  height:auto;
+  padding:8px 10px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--f-ink);
+  font:500 13.5px/1.35 var(--f-font);
+  text-align:left;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  box-shadow:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .nav > button:hover,
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #folderNav button:hover{
+  background:var(--f-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .nav > button.active,
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #folderNav button.active{
+  background:var(--f-tint);
+  color:var(--f-accent);
+  font-weight:640;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .nav svg{
+  flex:none;
+  width:18px;
+  height:18px;
+  color:currentColor;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #folderNav{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin:8px 0 0;
+  padding-top:10px;
+  border-top:1px solid var(--f-line);
+  max-height:34vh;
+  overflow:auto;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #folderNav::before{
+  content:"資料夾";
+  padding:2px 10px 6px;
+  color:var(--f-muted);
+  font:700 11px/1 var(--f-font);
+  letter-spacing:.09em;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .storage{
+  margin-top:4px;
+  padding:12px;
+  border:1px solid var(--f-line);
+  border-radius:12px;
+  background:var(--f-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .disk-title{
+  font:700 11px/1 var(--f-font);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--f-muted);
+  margin-bottom:9px;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar .storage-bar{
+  height:6px;
+  border-radius:999px;
+  background:rgba(23,25,35,.08);
+  overflow:hidden;
+  margin-bottom:8px;
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #storageBar{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:var(--f-accent);
+}
+[data-tc6-outlet][data-tc6-page="files"] .sidebar #storageText{
+  font-size:11.5px;
+  line-height:1.5;
+  color:var(--f-muted);
+}
+
+/* ── 4. 工具列：搜尋、換頁、檢視切換 ──────────────────────────────── */
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #driveFind{
+  display:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions .search-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  flex:1 1 auto;
+  min-width:0;
+  max-width:none;
+  margin:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions .search-wrap .search-icon{
+  display:block;
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:13px;
+  opacity:.45;
+  pointer-events:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #search{
+  width:100%;
+  height:42px;
+  padding:0 74px 0 38px;
+  border:1px solid var(--f-line);
+  border-radius:12px;
+  background:var(--f-card);
+  color:var(--f-ink);
+  font:500 13.5px/1 var(--f-font);
+  box-shadow:var(--f-shadow-sm);
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #search::placeholder{
+  color:var(--f-muted);
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #search:focus{
+  outline:none;
+  border-color:var(--f-accent);
+  box-shadow:0 0 0 3px var(--f-accent-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions .search-wrap kbd{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  padding:3px 7px;
+  border:1px solid var(--f-line);
+  border-radius:6px;
+  background:var(--f-soft);
+  color:var(--f-muted);
+  font:600 10.5px/1 var(--f-font);
+  pointer-events:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #cancelFind{
+  display:none;
+}
+
+/* 按鈕統一（工具列／內容區／列表） */
+[data-tc6-outlet][data-tc6-page="files"] :is(.tc6-content-actions,.content-head,.toolbar,.list-table,.modal-head,.ops-box) :is(.button,a.button){
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  height:38px;
+  padding:0 14px;
+  border:1px solid var(--f-line);
+  border-radius:10px;
+  background:var(--f-card);
+  color:var(--f-ink);
+  font:600 13px/1 var(--f-font);
+  text-decoration:none;
+  box-shadow:none;
+  white-space:nowrap;
+}
+[data-tc6-outlet][data-tc6-page="files"] :is(.tc6-content-actions,.content-head,.toolbar,.list-table,.modal-head,.ops-box) :is(.button,a.button):hover{
+  background:var(--f-soft);
+  border-color:var(--f-line-strong);
+}
+[data-tc6-outlet][data-tc6-page="files"] :is(.tc6-content-actions,.content-head,.toolbar,.list-table,.modal-head,.ops-box) :is(.button.primary,a.button.primary){
+  border-color:transparent;
+  background:var(--f-accent);
+  color:var(--f-accent-ink);
+}
+[data-tc6-outlet][data-tc6-page="files"] :is(.tc6-content-actions,.content-head,.toolbar,.list-table,.modal-head,.ops-box) :is(.button.primary,a.button.primary):hover{
+  filter:brightness(1.06);
+}
+[data-tc6-outlet][data-tc6-page="files"] :is(.tc6-content-actions,.content-head) .btn-ico{
+  width:15px;
+  height:15px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #dashboardLink,
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #filesBackDashboardBtn{
+  background:transparent;
+  border-color:transparent;
+  color:var(--f-muted);
+  padding:0 10px;
+}
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #dashboardLink:hover,
+[data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #filesBackDashboardBtn:hover{
+  background:var(--f-soft);
+  color:var(--f-ink);
+}
+
+/* ── 5. 內容標頭：標題、路徑、主要動作 ────────────────────────────── */
+[data-tc6-outlet][data-tc6-page="files"] .content-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  padding:2px 0 4px;
+  margin:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .content-head #pageTitle{
+  margin:0;
+  font:650 24px/1.24 var(--f-font);
+  letter-spacing:-.012em;
+  color:var(--f-ink);
+  overflow-wrap:anywhere;
+}
+[data-tc6-outlet][data-tc6-page="files"] .content-head #breadcrumb{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:7px;
+  font:500 12.5px/1.4 var(--f-font);
+  color:var(--f-muted);
+}
+[data-tc6-outlet][data-tc6-page="files"] .content-head .toolbar-right{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-end;
+}
+[data-tc6-outlet][data-tc6-page="files"] .content-head #contentHeadBackDashboard{
+  display:none;
+}
+
+/* 第二列工具：筆數、排序、檢視切換 */
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:10px 0 6px;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar .toolbar-left,
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar .toolbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  min-width:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar #summary{
+  font:500 13px/1.35 var(--f-font);
+  color:var(--f-muted);
+  margin:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar .toolbar-left [role="note"]{
+  display:none; /* DS §13 M4：服務說明收進 ⓘ tooltip */
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar #mobileStorageText{
+  display:none; /* DS §13 M6：容量只在側欄出現一次 */
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar #driveInfo{
+  width:30px;
+  height:30px;
+  border:1px solid var(--f-line);
+  border-radius:9px;
+  background:var(--f-card);
+  color:var(--f-muted);
+  font-size:13px;
+  line-height:1;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar #sortBy{
+  height:34px;
+  padding:0 10px;
+  border:1px solid var(--f-line);
+  border-radius:10px;
+  background:var(--f-card);
+  color:var(--f-ink);
+  font:500 12.5px/1 var(--f-font);
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar .view-toggle{
+  display:inline-flex;
+  gap:2px;
+  padding:3px;
+  border:1px solid var(--f-line);
+  border-radius:11px;
+  background:var(--f-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar .view-toggle .button{
+  height:28px;
+  padding:0 12px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--f-muted);
+  font:600 12.5px/1 var(--f-font);
+  box-shadow:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar .view-toggle .button.active{
+  background:var(--f-card);
+  color:var(--f-accent);
+  box-shadow:var(--f-shadow-sm);
+}
+
+/* ── 6. 區塊標題、資料夾／檔案卡 ──────────────────────────────────── */
+[data-tc6-outlet][data-tc6-page="files"] .files-main .section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:20px 0 10px;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .section-title h2{
+  margin:0;
+  font:650 13px/1 var(--f-font);
+  letter-spacing:.06em;
+  color:var(--f-muted);
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main #folderCount{
+  font:500 12.5px/1 var(--f-font);
+  color:var(--f-muted);
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main #folderGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(214px,1fr));
+  gap:12px;
+  margin:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main #fileGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(228px,1fr));
+  gap:12px;
+  margin:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main :is(#folderGrid .folder-card,#fileGrid .file-card){
+  border:1px solid var(--f-line);
+  border-radius:var(--f-r);
+  background:var(--f-card);
+  box-shadow:var(--f-shadow-sm);
+  transition:box-shadow .18s var(--f-ease),border-color .18s var(--f-ease),transform .18s var(--f-ease);
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main :is(#folderGrid .folder-card,#fileGrid .file-card):hover{
+  border-color:var(--f-line-strong);
+  box-shadow:var(--f-shadow);
+  transform:translateY(-1px);
+}
+[data-tc6-outlet][data-tc6-page="files"] #folderGrid .folder-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:10px;
+  min-height:100px;
+  padding:16px;
+  position:relative;
+}
+[data-tc6-outlet][data-tc6-page="files"] #folderGrid .folder-card .folder-icon{
+  width:32px;
+  height:24px;
+  margin:0;
+  border-radius:5px;
+  background:linear-gradient(var(--f-accent) 30%,color-mix(in srgb,var(--f-accent) 42%,#fff) 30%);
+  clip-path:polygon(0 0,38% 0,54% 22%,100% 22%,100% 100%,0 100%);
+  filter:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] #folderGrid .folder-name{
+  font:600 14px/1.35 var(--f-font);
+  color:var(--f-ink);
+  overflow-wrap:anywhere;
+}
+[data-tc6-outlet][data-tc6-page="files"] #folderGrid .folder-card .small{
+  font-size:12px;
+  color:var(--f-muted);
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-card{
+  position:relative;
+  padding:14px;
+  min-width:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-head{
+  display:block;
+  padding:0;
+  background:none;
+  cursor:pointer;
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-thumb{
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:92px;
+  margin:0 0 12px;
+  border-radius:10px;
+  background:var(--f-soft);
+  overflow:hidden;
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-thumb .file-thumb-ph{
+  width:40px;
+  height:48px;
+  border-radius:6px;
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-chip{
+  display:inline-flex;
+  align-items:center;
+  height:19px;
+  padding:0 7px;
+  margin-bottom:7px;
+  border-radius:6px;
+  background:var(--f-tint);
+  color:var(--f-accent);
+  font:700 9.5px/1 var(--f-font);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-name{
+  font:600 13.5px/1.4 var(--f-font);
+  color:var(--f-ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-meta{
+  margin-top:5px;
+  padding-right:30px;
+  font:500 11.5px/1.4 var(--f-font);
+  color:var(--f-muted);
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-meta .file-date{
+  display:none; /* DS §13 M4：修改時間收進卡片 tooltip */
+}
+[data-tc6-outlet][data-tc6-page="files"] .drive-menu{
+  position:absolute;
+  top:10px;
+  right:10px;
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  padding:0;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--f-muted);
+  font-size:17px;
+  line-height:1;
+  box-shadow:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .drive-menu:hover{
+  background:var(--f-soft);
+  color:var(--f-ink);
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-actions,
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-more,
+[data-tc6-outlet][data-tc6-page="files"] #folderGrid .ops-tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:10px;
+  padding:0;
+  border:0;
+  background:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-actions :is(button,a),
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-more :is(button,a),
+[data-tc6-outlet][data-tc6-page="files"] #folderGrid .ops-tools :is(button,a){
+  height:30px;
+  min-height:30px;
+  padding:0 10px;
+  border:1px solid var(--f-line);
+  border-radius:8px;
+  background:var(--f-card);
+  color:var(--f-ink);
+  font:600 12px/1 var(--f-font);
+  box-shadow:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-actions :is(button,a):hover,
+[data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-more :is(button,a):hover,
+[data-tc6-outlet][data-tc6-page="files"] #folderGrid .ops-tools :is(button,a):hover{
+  background:var(--f-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .empty{
+  grid-column:1/-1;
+  padding:26px 18px;
+  border:1px dashed var(--f-line);
+  border-radius:var(--f-r);
+  background:var(--f-card);
+  color:var(--f-muted);
+  font:500 13px/1.5 var(--f-font);
+  text-align:center;
+}
+
+/* ── 7. 清單（表格）檢視 ──────────────────────────────────────────── */
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table{
+  width:100%;
+  margin-top:14px;
+  border:1px solid var(--f-line);
+  border-radius:var(--f-r);
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--f-card);
+  box-shadow:var(--f-shadow-sm);
+  overflow:hidden;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table thead th{
+  padding:11px 14px;
+  border-bottom:1px solid var(--f-line);
+  background:var(--f-soft);
+  color:var(--f-muted);
+  font:700 11px/1 var(--f-font);
+  letter-spacing:.08em;
+  text-align:left;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table thead th:last-child{
+  text-align:right;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table tbody td{
+  padding:11px 14px;
+  border-bottom:1px solid var(--f-line);
+  color:var(--f-ink);
+  font:500 13px/1.45 var(--f-font);
+  vertical-align:middle;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table tbody tr:last-child td{
+  border-bottom:0;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table tbody tr:hover td{
+  background:var(--f-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table tbody td:last-child{
+  text-align:right;
+  white-space:nowrap;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table tbody td:last-child :is(button,a){
+  display:inline-flex;
+  align-items:center;
+  height:28px;
+  padding:0 9px;
+  margin-left:4px;
+  border:1px solid var(--f-line);
+  border-radius:7px;
+  background:var(--f-card);
+  color:var(--f-ink);
+  font:600 11.5px/1 var(--f-font);
+  box-shadow:none;
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main .list-table tbody td:last-child :is(button,a):hover{
+  background:var(--f-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] .files-main #dropzone{
+  display:none;
+}
+
+/* ── 8. 選單／對話框／提示：沿用同一組圓角與陰影 ───────────────────── */
+[data-tc6-outlet][data-tc6-page="files"] #driveSheet{
+  padding:10px;
+  border:1px solid var(--f-line);
+  border-radius:16px;
+  background:var(--f-card);
+  color:var(--f-ink);
+  box-shadow:var(--f-shadow);
+}
+[data-tc6-outlet][data-tc6-page="files"] #driveSheet::backdrop{
+  background:rgba(15,18,26,.48);
+}
+[data-tc6-outlet][data-tc6-page="files"] #driveSheet .drive-caption{
+  padding:10px 12px 12px;
+  border-bottom:1px solid var(--f-line);
+  color:var(--f-muted);
+  font:600 12px/1.4 var(--f-font);
+}
+[data-tc6-outlet][data-tc6-page="files"] #driveSheet #driveChoices button{
+  height:40px;
+  border-radius:9px;
+  color:var(--f-ink);
+  font:500 13.5px/1 var(--f-font);
+}
+[data-tc6-outlet][data-tc6-page="files"] #driveSheet #driveChoices button:hover{
+  background:var(--f-soft);
+}
+[data-tc6-outlet][data-tc6-page="files"] #driveSheet #driveChoices .drive-remove{
+  color:var(--f-danger);
+}
+[data-tc6-outlet][data-tc6-page="files"] .modal-backdrop{
+  background:rgba(15,18,26,.5);
+  backdrop-filter:blur(6px);
+}
+[data-tc6-outlet][data-tc6-page="files"] .modal{
+  border:1px solid var(--f-line);
+  border-radius:16px;
+  background:var(--f-card);
+  color:var(--f-ink);
+  box-shadow:var(--f-shadow);
+}
+[data-tc6-outlet][data-tc6-page="files"] .modal-head{
+  padding:12px 16px;
+  border-bottom:1px solid var(--f-line);
+}
+[data-tc6-outlet][data-tc6-page="files"] .preview-title{
+  font:600 14px/1.3 var(--f-font);
+  color:var(--f-ink);
+}
+[data-tc6-outlet][data-tc6-page="files"] .toast{
+  padding:11px 15px;
+  border:1px solid var(--f-line);
+  border-radius:12px;
+  background:var(--f-card);
+  color:var(--f-ink);
+  font:600 13px/1.4 var(--f-font);
+  box-shadow:var(--f-shadow);
+}
+[data-tc6-outlet][data-tc6-page="files"] .upload-progress{
+  padding:12px 14px;
+  border:1px solid var(--f-line);
+  border-radius:12px;
+  background:var(--f-card);
+  box-shadow:var(--f-shadow-sm);
+}
+[data-tc6-outlet][data-tc6-page="files"] .progress-line{
+  height:6px;
+  border-radius:999px;
+  background:var(--f-soft);
+  overflow:hidden;
+}
+[data-tc6-outlet][data-tc6-page="files"] .progress-line > span{
+  background:var(--f-accent);
+}
+
+/* ── 9. 手機（≤820px）：單欄、工具列換行、卡片兩欄 ────────────────── */
+@media (max-width:820px){
+  [data-tc6-outlet][data-tc6-page="files"] .main{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"actions" "content";
+    gap:12px;
+    padding:12px 12px 104px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .main > .sidebar{
+    display:none;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .main > .tc6-content-actions{
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions .search-wrap{
+    order:-1;
+    flex:1 1 100%;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions .search-wrap kbd{
+    display:none;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions #search{
+    height:40px;
+    padding-right:14px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions :is(#dashboardLink,#filesBackDashboardBtn){
+    display:none;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .tc6-content-actions :is(#refresh,#mImportTop){
+    flex:1 1 0;
+    height:36px;
+    font-size:12.5px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .content-head{
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .content-head #pageTitle{
+    font-size:20px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .content-head .toolbar-right{
+    justify-content:flex-start;
+    gap:6px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .content-head .toolbar-right :is(.button,a.button){
+    height:34px;
+    padding:0 11px;
+    font-size:12.5px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .files-main > .toolbar{
+    margin:8px 0 4px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .files-main #folderGrid{
+    grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+    gap:10px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .files-main #fileGrid{
+    grid-template-columns:repeat(auto-fill,minmax(152px,1fr));
+    gap:10px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] #fileGrid .file-thumb{
+    height:74px;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .files-main .list-table{
+    display:none;
+  }
+}
+
+/* ── 10. 動態偏好：降低動態／低效能模式 ───────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  [data-tc6-outlet][data-tc6-page="files"] .files-main :is(#folderGrid .folder-card,#fileGrid .file-card){
+    transition:none;
+  }
+  [data-tc6-outlet][data-tc6-page="files"] .files-main :is(#folderGrid .folder-card,#fileGrid .file-card):hover{
+    transform:none;
+  }
+}
+html[data-workspace-ambient="off"] [data-tc6-outlet][data-tc6-page="files"] .files-main *{
+  transition:none;
+}

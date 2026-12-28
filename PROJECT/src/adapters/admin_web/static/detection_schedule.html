@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>點名偵測排程｜Tronclass</title>
+<!--
+  PHASE 2.1：本頁是 App Shell 的遷移試點。
+  --------------------------------------------------------------------------
+  * 樣式：全部移到 /admin/static/workspace/pages/detection-schedule.css
+    （唯一來源；原本的 inline <style> 已移除，避免兩份樣式各自漂移）。
+    該檔所有規則都掛在 [data-tc6-page="detection-schedule"] 之下：
+    被 shell 掛載時由 navigation.js 把屬性標在 outlet，
+    獨立開啟時由本檔的 <body> 標記 —— 兩種模式共用同一份 CSS。
+  * 行為：全部移到 /admin/static/workspace/pages/detection-schedule.js。
+    控制器不重播任何 HTML 內的 script（CSP 與「不重複初始化」的要求），
+    所以行為一律走 TronclassWorkspacePages 的 factory 白名單。
+  * 內容區：<div class="shell" data-workspace-content> 是唯一會被匯入
+    App Shell 的區塊；頁面自己的 <header class="top"> 只在獨立開啟時出現，
+    因此不會出現「重複 Header」。
+-->
+<link rel="stylesheet" href="/admin/static/mobile-navigation.css">
+<link rel="stylesheet" href="/admin/static/workspace/pages/detection-schedule.css">
+</head>
+<body data-tc6-page="detection-schedule" data-section="detection_schedule">
+<div class="shell ds-bar">
+  <header class="top"><div class="brand"><div class="logo">T</div><div><b>Tronclass</b><div class="meta">點名偵測排程</div></div></div><a id="backDashboard" href="/admin#overview" aria-label="回總覽 總覽">回總覽</a></header>
+</div>
+<div class="shell" data-workspace-content>
+  <section class="hero"><h1>點名偵測排程</h1><p>每日 07:00–19:00 依課表偵測，夜間暫停。</p></section>
+  <div class="grid">
+    <section class="card">
+      <div class="toolbar"><h2>帳號與即時狀態</h2><span id="statusBadge" class="status"><i class="dot"></i><span>讀取中</span></span></div>
+      <div class="field"><label for="account">套用帳號</label><select id="account"></select></div>
+      <div class="summary"><div class="metric"><span class="meta">可用課程</span><b id="usable">-</b></div><div class="metric"><span class="meta">課內頻率</span><b id="insideRate">-</b></div><div class="metric"><span class="meta">課外頻率</span><b id="outsideRate">-</b></div></div>
+      <div id="activeWindows" class="windows"></div>
+      <div class="up-title">接下來的偵測時段</div>
+      <div id="upcoming" class="windows"></div>
+      <div id="serverTime" class="meta mt12"></div>
+    </section>
+    <details class="card schedule-rules"><summary>調整偵測規則</summary>
+      <div class="switch"><div><b>依課表調整偵測</b><div class="hint">關閉時恢復 provider 原始輪詢排程</div></div><input id="enabled" type="checkbox"></div>
+      <div class="fields">
+        <div class="field"><label for="dsBefore">上課前（分鐘）</label><input id="dsBefore" type="number" min="0" max="180" step="1"></div>
+        <div class="field"><label for="dsAfter">下課後（分鐘）</label><input id="dsAfter" type="number" min="0" max="180" step="1"></div>
+        <div class="field span-full"><label for="outside">課外巡檢間隔（分鐘）</label><input id="outside" type="number" min="1" max="60" step="1"></div>
+      </div>
+      <div class="hint mt14">07:00–19:00：課內使用系統正常頻率，課外使用上方頻率。19:00–07:00：停止自動輪詢。儲存後立即套用。</div>
+      <div class="actions"><button id="save" class="primary">儲存設定</button><button id="reload" class="button" type="button">重新整理</button></div><div id="message" class="message" role="status"></div>
+    </details>
+    <section class="card wide"><div class="toolbar"><h2>每週課表偵測依據</h2><a class="button" href="/admin/timetable">編輯課表</a></div><div id="lessons" class="lesson-list"></div></section>
+  </div>
+</div>
+<script defer src="/admin/static/workspace/pages/detection-schedule.js"></script>
+<script src="/admin/static/js/mobile-nav.js"></script>
+</body></html>

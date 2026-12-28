@@ -1,0 +1,303 @@
+diff --git a/DESIGN_SYSTEM.md b/DESIGN_SYSTEM.md
+index 894eb08..7ffdeef 100644
+--- a/DESIGN_SYSTEM.md
++++ b/DESIGN_SYSTEM.md
+@@ -542,3 +542,38 @@ Phase 4.5 的 DS-1.2 對齊層在 12 個頁面各寫了一份，而且是 4 段
+    深色 `rgba(195,186,255,.07)`；掛在 `[data-workspace-content]`／`.shell`，**不要**掛 `body`
+    （body 的 background 被 `theme.css` 的 `!important` 佔住）。
+ 5. 新增／改名 `workspace/pages/*.css` 必須同步 `src/adapters/admin_web/workspace.rs` 的 `PAGE_STYLES`（`include_str!` 白名單）。
++
++## 18. Phase 4.6.1：8 頁接入全站 `--ds-*`（色票層收斂完成）
++
++### 18.1 這輪在做什麼
++4.1–4.6 之後，全站 20 頁裡有 12 頁吃 `workspace.css` 的 `--ds-*`，其餘 8 頁
++（`files`、`ai`、`radar`、`radar-input`、`timetable`、`homework`、`bulletins`、`credits`）
++各自留著一份「值雖然對、但寫死成 `#rrggbb`」的色票，深色再各抄一份。結果是同一個顏色有 2～4 份來源，
++改一個 token 要動四個地方。本輪把這 8 頁也接上 `--ds-*`，**只動顏色／共用 token／背景／必要衝突**，
++版面、元件造型、動畫、互動一律不動。
++
++### 18.2 收斂規則（本輪定案）
++1. 頁面**不宣告** `--ds-*`；只在自己的命名空間宣告別名，值一律 `var(--ds-*)`：
++   `[data-tc6-page="x"]{--bg:var(--ds-bg);--card:var(--ds-paper);--soft:var(--ds-layer);…}`。
++   指標型色票用 `color-mix(in srgb, var(--ds-brand) 12%, transparent)`。
++2. **深色不再另寫一份**：`@media (prefers-color-scheme:dark)` 只留 `color-scheme:dark`，
++   `html[data-theme="dark"]` 的硬寫值整段刪除（由 `workspace.css` 切 token）。
++3. 舊宿主別名 `--tc-*`／區域前綴（例如 homework 自己的 `--ds-*`）一律改成
++   `var(--ds-*)` 或改名前綴（本輪 homework 的 `--ds-*` → `--hw-*`，避免與全站同名互蓋）。
++4. 背景光暈選擇器要多一條 `html:has([data-tc6-page="x"]) :is([data-workspace-content])`，
++   因為 `bulletins` 這類頁面的 `[data-workspace-content]` 與頁面根節點是**兄弟節點**，不是父子。
++5. 全域 `background:var(--bg)!important` 這種簡寫會把光暈的 `background-image` 一起清掉，
++   寫成 `background-color` 長寫即可（`theme.css` 3 處已改，未新增 `!important`）。
++
++### 18.3 驗收基線（不得退化）
++| 項目 | 4.6.1 結果 |
++|---|---|
++| 20 頁 DS-1.2 擴充稽核 | **880/880**（4.6 前 822/880） |
++| 8 頁稽核 | **352/352**（4.6 前 294/352） |
++| `visual_parity`（20 頁×4 組合） | **742/742** |
++| `verify_shell_page`（20 頁） | **927/927** |
++| `integration_acceptance` | **263/263** |
++| `v6_navigation_selftest` | **50/50** |
++| 路由矩陣 | **55/55**（執行期實測 40、靜態契約 15、N/A 15 不計入執行期） |
++| `phase44_audit`／`ai_43_audit`／`radar_421_audit` | 110/110、111/111、86/86 |
++| CSS 清理 | hex −938、`var(--ds-*)` +542、色票宣告 −112、`!important` −8 |
+diff --git a/tools/phase44_audit.py b/tools/phase44_audit.py
+index 716d8d2..807b867 100644
+--- a/tools/phase44_audit.py
++++ b/tools/phase44_audit.py
+@@ -21,6 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
+ HOME = ROOT.parent
+ CSS_DIR = ROOT / "src/adapters/admin_web/static/workspace/pages"
+ 
++IMPORTANT_BUDGET = {'timetable': 352, 'homework': 118, 'bulletins': 18, 'credits': 15}
++
+ PAGES = {
+     "timetable": {"name": "課表", "key": ".tt-poster", "min": 1},
+     "homework": {"name": "作業管理", "key": ".hw-card", "min": 1},
+@@ -63,13 +65,24 @@ def audit_css() -> None:
+         check(f"{page}.css 有 Phase 4.4 對齊層", "Phase 4.4" in src, f"{len(src.splitlines())} 行")
+         # 先去掉註解再找本輪區塊（否則「!important」出現在註解說明裡會被誤算）。
+         stripped = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+-        anchor = "--ds-bg:#f7f7fa" if page == "homework" else "--bg:#f7f7fa"
+-        idx = stripped.find(anchor)
+-        tail_code = stripped[idx:] if idx > 0 else ""
+-        added = len(re.findall(r"!\s*important", tail_code))
+-        check(f"{page}.css 本輪未新增 !important", added == 0, f"{added} 條（全檔 {imp_count(css)} 條）")
++        # PHASE 4.6.1：本輪區塊的起點改認「PHASE 4.6.1」或 Phase 4.4 對齊層的錨點；
++        # 若兩個都找不到就視為失敗（不能讓 tail_code 變空集合而讓斷言變成空轉）。
++        # PHASE 4.6.1：改成「整檔 !important 不得超過基準」——比原本只看尾段更嚴格，
++        # 也不會因為本輪把色票改成 var(--ds-*)（錨點字串消失）而讓斷言空轉。
++        current = imp_count(css)
++        base = IMPORTANT_BUDGET[page]
++        check(f"{page}.css 未新增 !important（上限 {base}）", current <= base,
++              f"{current} 條（基準 {base}，本輪 {'減少' if current < base else '持平'} {base - current} 條）")
++        # PHASE 4.6.1：色票層統一後，頁面必須「消費」全站 --ds-*，且不得再自帶一份深淺色調色盤。
++        # 舊斷言要求檔案裡要有 prefers-color-scheme:dark 與 data-theme="dark" 兩段，
++        # 那正是本輪要刪掉的重複色票；改成檢查真正的不變式：
++        #   ① 至少 6 條 var(--ds-*) 消費；② 沒有任何本地 --bg/--ds-bg 之類的十六進位調色盤宣告；
++        #   ③ 深色由 --ds-* 切換，因此不該再有 `--bg:#14161d` 這類深色硬寫。
++        consumes = len(re.findall(r"var\(--ds-[a-z0-9-]+\)", stripped))
++        local_palette = re.findall(r"--(?:ds-)?(?:bg|card|paper|text|muted|line|soft)\s*:\s*#[0-9a-fA-F]{3,8}", stripped)
+         check(f"{page}.css 深淺色都對映到 DS-1.2",
+-              'prefers-color-scheme: dark' in src and ('data-theme="dark"' in src))
++              consumes >= 6 and not local_palette,
++              f"var(--ds-*) {consumes} 條；殘留本地色票 {len(local_palette)} 條")
+     # 宿主汙染的已知修正
+     tt = (CSS_DIR / "timetable.css").read_text(encoding="utf-8")
+     check("課表節次欄文字在淺色下可見（.n/.t 已改色）",
+diff --git a/tools/phase45_audit.py b/tools/phase45_audit.py
+index 825aa87..204beae 100644
+--- a/tools/phase45_audit.py
++++ b/tools/phase45_audit.py
+@@ -13,6 +13,17 @@ _ALL_SHELL_PAGES = ["shares","detection-schedule","settings","notifications","de
+                     "files","radar","radar-input","timetable","homework","bulletins","credits","ai"]
+ PAGES = [p for p in os.environ.get("PHASE46_PAGES", "").split(",") if p] or _ALL_SHELL_PAGES
+ BASE = "http://127.0.0.1:8790"
++# 頁面 id → 實際 URL：以 routes.json 為單一來源（例如 radar-input 的網址是 /admin/radar/input，
++# 不是 /admin/radar-input；硬拼字串會量到 404 頁面）。
++def _urls() -> dict:
++    import json as _json
++    f = pathlib.Path(__file__).resolve().parents[1] / "src/adapters/admin_web/static/workspace/routes.json"
++    try:
++        routes = _json.loads(f.read_text(encoding="utf-8"))
++    except Exception:
++        return {}
++    return {r["id"]: (r.get("url") or "").split("#")[0] for r in routes if r.get("url")}
++URLS = _urls()
+ EXPECT = {
+     "light": {"bg": "rgb(247, 247, 250)", "card": "rgb(255, 255, 255)", "th": "rgb(244, 244, 247)"},
+     "dark":  {"bg": "rgb(20, 22, 29)", "card": "rgb(27, 30, 40)", "th": "rgb(32, 36, 47)"},
+@@ -67,7 +78,7 @@ async def main(log_path):
+                     p = await c.new_page()
+                     perrs = []
+                     p.on("pageerror", lambda e: perrs.append(str(e)[:120]))
+-                    await p.goto(f"{BASE}/admin/{page}", wait_until="load")
++                    await p.goto(f"{BASE}{URLS.get(page, f'/admin/{page}')}", wait_until="load")
+                     await p.wait_for_timeout(2000)
+                     st = await p.evaluate(PROBE)
+                     await c.close()
+diff --git a/tools/phase46_routes_matrix.py b/tools/phase46_routes_matrix.py
+index b448cf3..5f41959 100644
+--- a/tools/phase46_routes_matrix.py
++++ b/tools/phase46_routes_matrix.py
+@@ -27,11 +27,12 @@ import urllib.request
+ ROOT = pathlib.Path(__file__).resolve().parents[1]
+ STATIC = ROOT / "src/adapters/admin_web/static"
+ BASE = "http://127.0.0.1:8790"
+-OUT = ROOT / "reports/phase4.6"
++OUT = ROOT / "reports/phase4.6.1/routes"
+ 
+-# 12 個納入 Phase 4.6 逐項稽核的 DS-1.2 頁面（其餘 8 個 shell 頁面視覺已於 4.1–4.3 鎖定）
+-AUDITED = {"settings", "blacklist", "update-times", "detection-schedule", "activity", "logs",
+-           "devices", "notifications", "rest-days", "shares", "suspensions", "health"}
++# PHASE 4.6.1：20 頁全部納入逐項稽核（880 項）
++AUDITED = {"dashboard", "files", "ai", "detection-schedule", "health", "logs", "radar", "radar-input",
++           "timetable", "homework", "bulletins", "credits", "devices", "blacklist", "suspensions",
++           "shares", "rest-days", "notifications", "activity", "settings", "update-times"}
+ 
+ 
+ def src_text() -> str:
+@@ -143,8 +144,25 @@ def main() -> None:
+             fixture_state = "N/A（fixture 只服務 /admin/*；此路由由外部整合提供）"
+         else:
+             fixture_state = str(status)
+-        runtime_ok = status == 200 or (outside_fixture or path is None)
+-        verdict = "PASS" if (ok_tpl and registered and ok_hash and runtime_ok) else "FAIL"
++        # PHASE 4.6.1 任務 8：明確區分「執行期證據」與「靜態契約」，N/A 不得算成執行期 PASS。
++        #   執行期 = fixture 真的回了 200，且頁面帶渲染證據（title／data-tc6-page／view 容器）。
++        # 非 HTML 端點（檔案預覽／下載／office 轉檔）回 200 就足以證明路由活著，
++        # 只是渲染證據不適用（不存在 title／data-tc6-page）。
++        if status == 200 and "text/html" not in (ctype or ""):
++            runtime_evidence = True
++            rendered = rendered or f"（非 HTML 回應：{ctype or '未提供 Content-Type'}）"
++        else:
++            runtime_evidence = (status == 200 and
++                                bool(rendered) and not rendered.startswith("（無 title）"))
++        if runtime_evidence:
++            evidence_kind = "執行期"
++        elif not (outside_fixture or path is None):
++            evidence_kind = "執行期（失敗）"
++        else:
++            evidence_kind = "靜態契約"
++        runtime_ok = runtime_evidence if evidence_kind.startswith("執行期") else True
++        static_ok = ok_tpl and registered and ok_hash
++        verdict = "PASS" if (static_ok and runtime_ok) else "FAIL"
+         rows.append({
+             "id": r.get("id"), "url": url or "（server-response）", "layout": r.get("layout"),
+             "navigation": r.get("navigation"), "permission": r.get("permission"),
+@@ -152,8 +170,8 @@ def main() -> None:
+             "route_registered": "OK" if registered else f"未找到（{reg_note}）",
+             "fixture": fixture_state, "rendered": rendered or "-",
+             "ds_page": ds or "-",
+-            "ds_audit": ("逐項稽核（528 項）" if r.get("id") in AUDITED else
+-                         ("鎖定頁面（4.1–4.3），僅記錄差異" if r.get("shell") else "-")),
++            "ds_audit": ("逐項稽核（20 頁 × 44 項 = 880）" if r.get("id") in AUDITED else "-"),
++            "evidence": evidence_kind,
+             "verdict": verdict,
+         })
+ 
+@@ -163,19 +181,31 @@ def main() -> None:
+         w.writeheader()
+         w.writerows(rows)
+ 
+-    lines = ["# Phase 4.6 · routes.json 路由 × 頁面覆蓋矩陣", "",
++    runtime_rows = [r for r in rows if r["evidence"] == "執行期"]
++    static_rows = [r for r in rows if r["evidence"] == "靜態契約"]
++    fail_rows = [r for r in rows if r["verdict"] == "FAIL"]
++    lines = ["# Phase 4.6.1 · routes.json 路由 × 頁面覆蓋矩陣", "",
+              f"路由總數：**{len(rows)}**（routes.json 為單一來源）　"
+              f"PASS：**{sum(1 for r in rows if r['verdict']=='PASS')}**　"
+-             f"FAIL：**{sum(1 for r in rows if r['verdict']=='FAIL')}**", "",
+-             "| # | id | URL | layout | 權限 | template | 模板 | 路由註冊 | fixture | 渲染證據 | DS 頁面 | DS-1.2 稽核範圍 | 判定 |",
+-             "|---|----|-----|--------|------|----------|------|----------|---------|----------|---------|-----------------|------|"]
++             f"FAIL：**{len(fail_rows)}**", "",
++             "## 證據種類（任務 8：執行期 vs 靜態契約；N/A 不計入執行期）", "",
++             f"- **執行期實測 PASS**：{sum(1 for r in runtime_rows if r['verdict']=='PASS')} 條"
++             f"（fixture 回 200 且頁面有渲染證據）",
++             f"- **僅靜態契約 PASS**：{sum(1 for r in static_rows if r['verdict']=='PASS')} 條"
++             f"（路由由外部整合提供／無固定 URL，只有「模板存在＋路由已註冊」可驗）",
++             f"- **N/A**：{len(static_rows)} 條 —— 不列入執行期 PASS，逐條在 `fixture` 欄註明原因", "",
++             "| # | id | URL | layout | 權限 | template | 模板 | 路由註冊 | fixture | 渲染證據 | DS 頁面 | DS-1.2 稽核範圍 | 證據 | 判定 |",
++             "|---|----|-----|--------|------|----------|------|----------|---------|----------|---------|-----------------|------|------|"]
+     for i, r in enumerate(rows, 1):
+         lines.append(f"| {i} | `{r['id']}` | `{r['url']}` | {r['layout']} | {r['permission']} | "
+                      f"{r['template']} | {r['template_ok']} | {r['route_registered']} | {r['fixture']} | "
+-                     f"{r['rendered']} | {r['ds_page']} | {r['ds_audit']} | {r['verdict']} |")
++                     f"{r['rendered']} | {r['ds_page']} | {r['ds_audit']} | {r['evidence']} | {r['verdict']} |")
+     (OUT / "routes-matrix.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+     fails = [r for r in rows if r["verdict"] == "FAIL"]
+-    print(f"路由 {len(rows)} 條：PASS {len(rows)-len(fails)}／FAIL {len(fails)}")
++    print(f"路由 {len(rows)} 條：PASS {len(rows)-len(fails)}／FAIL {len(fails)}"
++          f"｜執行期實測 {sum(1 for r in runtime_rows if r['verdict']=='PASS')}"
++          f"／靜態契約 {sum(1 for r in static_rows if r['verdict']=='PASS')}"
++          f"／N/A {len(static_rows)}")
+     for r in fails:
+         print("  FAIL", r["id"], "|", r["template_ok"], "|", r["route_registered"], "|", r["fixture"], "|", r["rendered"])
+ 
+diff --git a/tools/phase46_shots.py b/tools/phase46_shots.py
+index a7c8e67..10d4978 100644
+--- a/tools/phase46_shots.py
++++ b/tools/phase46_shots.py
+@@ -17,18 +17,37 @@ from playwright.async_api import async_playwright
+ 
+ PAGES = ["shares", "detection-schedule", "settings", "notifications", "devices", "rest-days",
+          "update-times", "health", "logs", "activity", "blacklist", "suspensions"]
++# PHASE 4.6.1：全站 20 頁（與 phase45_audit 的 PHASE46_PAGES 同一份清單）
++PAGES20 = ["dashboard", "files", "ai", "detection-schedule", "health", "logs", "radar", "radar-input",
++           "timetable", "homework", "bulletins", "credits", "devices", "blacklist", "suspensions",
++           "shares", "rest-days", "notifications", "activity", "settings", "update-times"]
+ BASE = "http://127.0.0.1:8790"
+ OUT = pathlib.Path(__file__).resolve().parents[1] / "reports/phase4.6/screenshots"
+ VIEWS = {"desktop": (1440, 900), "mobile": (390, 844)}
+ 
+ 
+-async def main(tag: str) -> None:
+-    out = OUT / tag
++def url_of(page: str) -> str:
++    """頁面 id → 網址（routes.json 是單一來源；radar-input 的網址是 /admin/radar/input）。"""
++    import json
++    f = pathlib.Path(__file__).resolve().parents[1] / "src/adapters/admin_web/static/workspace/routes.json"
++    try:
++        routes = json.loads(f.read_text(encoding="utf-8"))
++        for r in routes:
++            if r.get("id") == page:
++                return (r.get("url") or f"/admin/{page}").split("#")[0]
++    except Exception:
++        pass
++    return f"/admin/{page}"
++
++
++async def main(tag: str, base: str = BASE, pages=None, out_dir=None) -> None:
++    pages = pages or PAGES20
++    out = pathlib.Path(out_dir) / tag if out_dir else OUT / tag
+     out.mkdir(parents=True, exist_ok=True)
+     n = 0
+     async with async_playwright() as pw:
+         b = await pw.chromium.launch()
+-        for page in PAGES:
++        for page in pages:
+             for view, vp in VIEWS.items():
+                 for scheme in ("light", "dark"):
+                     c = await b.new_context(viewport={"width": vp[0], "height": vp[1]},
+@@ -37,7 +56,7 @@ async def main(tag: str) -> None:
+                                             has_touch=(view == "mobile"),
+                                             java_script_enabled=(page != "health"))
+                     p = await c.new_page()
+-                    await p.goto(f"{BASE}/admin/{page}", wait_until="load")
++                    await p.goto(f"{base}{url_of(page)}", wait_until="load")
+                     await p.wait_for_timeout(1600)
+                     f = out / f"{page}-{view}-{scheme}.png"
+                     await p.screenshot(path=str(f), full_page=True)
+@@ -49,4 +68,8 @@ async def main(tag: str) -> None:
+ if __name__ == "__main__":
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--tag", required=True)
+-    asyncio.run(main(ap.parse_args().tag))
++    ap.add_argument("--base", default=BASE)
++    ap.add_argument("--pages", default="")
++    ap.add_argument("--out", default="")
++    a = ap.parse_args()
++    asyncio.run(main(a.tag, a.base, [x for x in a.pages.split(",") if x] or None, a.out or None))
+diff --git a/tools/v6_navigation_selftest.mjs b/tools/v6_navigation_selftest.mjs
+index ed7b1ad..36c547d 100644
+--- a/tools/v6_navigation_selftest.mjs
++++ b/tools/v6_navigation_selftest.mjs
+@@ -274,10 +274,16 @@ check('detection-schedule.css：每一條版面規則都在 data-tc6-page 之下
+   assert.deepEqual(offenders, [], `以下 selector 會外洩到其他頁面：\n  ${offenders.join('\n  ')}`);
+ });
+ 
+-check('detection-schedule.css：不再使用舊的 --ds-* 變數名（避免與宿主撞名）', () => {
++check('detection-schedule.css：不得自行宣告 --ds-*（只可透過 var() 消費全站 token）', () => {
++  /* PHASE 4.6.1：全站色票層（workspace.css 的 --ds-*）已成為唯一來源，頁面只「消費」不「宣告」。
++     原本的斷言是「整份檔案不得出現 --ds-」，但頁面現在必須寫 var(--ds-bg) 才吃得到全站色票；
++     因此改成更精確（也仍然嚴格）的版本：**宣告**一律禁止，消費必須包在 var() 裡。 */
+   const css = readFileSync(join(WEB, 'workspace/pages/detection-schedule.css'), 'utf8');
+   const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
+-  assert.equal(/--ds-/.test(stripped), false);
++  const declared = [...stripped.matchAll(/(^|[;{\s])--ds-[a-z0-9-]+\s*:/g)].map(m => m[0].trim());
++  assert.deepEqual(declared, [], `頁面不得宣告 --ds-*：${declared.join(', ')}`);
++  const consumed = [...stripped.matchAll(/var\(--ds-[a-z0-9-]+/g)].map(m => m[0]);
++  assert.ok(consumed.length > 0, '頁面應透過 var(--ds-*) 消費全站色票');
+   assert.ok(stripped.includes('--dsx-bg'));
+ });
+ 

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant" data-auth="ok" data-admin="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[FIXTURE] 點名偵測排程</title>
+<link rel="stylesheet" href="/admin/static/workspace/pages/detection-schedule.css">
+</head>
+<body data-tc6-page="detection-schedule" data-section="detection_schedule">
+<!-- [FIXTURE] 這份文件由 tools/build_navigation_preview.py 從真正的
+     src/adapters/admin_web/static/detection_schedule.html 抽出內容區後產生。
+     線上伺服器回的是同一份 HTML，只是加上 CSP 與主題注入。 -->
+<div class="shell" data-workspace-content>
+  <section class="hero"><h1>點名偵測排程</h1><p>每日 07:00–19:00 依課表偵測，夜間暫停。</p></section>
+  <div class="grid">
+    <section class="card">
+      <div class="toolbar"><h2>帳號與即時狀態</h2><span id="statusBadge" class="status"><i class="dot"></i><span>讀取中</span></span></div>
+      <div class="field"><label for="account">套用帳號</label><select id="account"></select></div>
+      <div class="summary"><div class="metric"><span class="meta">可用課程</span><b id="usable">-</b></div><div class="metric"><span class="meta">課內頻率</span><b id="insideRate">-</b></div><div class="metric"><span class="meta">課外頻率</span><b id="outsideRate">-</b></div></div>
+      <div id="activeWindows" class="windows"></div>
+      <div class="up-title">接下來的偵測時段</div>
+      <div id="upcoming" class="windows"></div>
+      <div id="serverTime" class="meta mt12"></div>
+    </section>
+    <details class="card schedule-rules"><summary>調整偵測規則</summary>
+      <div class="switch"><div><b>依課表調整偵測</b><div class="hint">關閉時恢復 provider 原始輪詢排程</div></div><input id="enabled" type="checkbox"></div>
+      <div class="fields">
+        <div class="field"><label for="dsBefore">上課前（分鐘）</label><input id="dsBefore" type="number" min="0" max="180" step="1"></div>
+        <div class="field"><label for="dsAfter">下課後（分鐘）</label><input id="dsAfter" type="number" min="0" max="180" step="1"></div>
+        <div class="field span-full"><label for="outside">課外巡檢間隔（分鐘）</label><input id="outside" type="number" min="1" max="60" step="1"></div>
+      </div>
+      <div class="hint mt14">07:00–19:00：課內使用系統正常頻率，課外使用上方頻率。19:00–07:00：停止自動輪詢。儲存後立即套用。</div>
+      <div class="actions"><button id="save" class="primary">儲存設定</button><button id="reload" class="button" type="button">重新整理</button></div><div id="message" class="message" role="status"></div>
+    </details>
+    <section class="card wide"><div class="toolbar"><h2>每週課表偵測依據</h2><a class="button" href="/admin/timetable">編輯課表</a></div><div id="lessons" class="lesson-list"></div></section>
+  </div>
+</div>
+<!-- 與正式頁面相同的 factory 載入方式：被 shell 掛載時，這一個 script 標籤
+     不會被執行（DOMParser 出來的文件是惰性的），由 router 依白名單另行載入；
+     直接開啟這個網址時則由它自己啟動 standalone boot。 -->
+<script defer src="/admin/static/workspace/pages/detection-schedule.js"></script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 4.6.1 · 全站 DS-1.2 統一 前後對照（20 頁 × 桌機/手機 × 淺色/深色）</title>
+<style>
+ :root{color-scheme:light dark;--line:#e2e2ea;--bg:#f7f7fa;--card:#fff;--text:#22232b;--muted:#6b7280}
+ @media (prefers-color-scheme:dark){:root{--line:#2b3040;--bg:#14161d;--card:#1b1e28;--text:#eceef5;--muted:#9aa1b2}}
+ *{box-sizing:border-box} body{margin:0;padding:28px;background:var(--bg);color:var(--text);
+   font-family:Inter,"Noto Sans TC",system-ui,sans-serif;line-height:1.55}
+ header.top{max-width:1500px;margin:0 auto 20px}
+ h1{font-size:22px;margin:0 0 6px} .sub{color:var(--muted);font-size:13px}
+ .bar{position:sticky;top:0;z-index:9;display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+   padding:10px 14px;margin:16px auto;max-width:1500px;background:var(--card);border:1px solid var(--line);
+   border-radius:12px;font-size:13px}
+ .bar a{color:inherit;text-decoration:none;padding:4px 9px;border:1px solid var(--line);border-radius:999px}
+ .bar a:hover{background:rgba(83,73,223,.12)}
+ button{font:inherit;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+ button[aria-pressed="true"]{background:#5349df;color:#fff;border-color:#5349df}
+ section{max-width:1500px;margin:26px auto 0;padding-top:8px;border-top:1px solid var(--line)}
+ h2{font-size:16px;margin:14px 0 10px} h2 code{font-size:12px;color:var(--muted);font-weight:400}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+ .shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+ figcaption{font-size:12px;color:var(--muted);padding:7px 10px;border-bottom:1px solid var(--line)}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+ .pair img{width:100%;display:block;background:#fff}
+ .pair .before{outline:2px solid rgba(192,50,42,.35);outline-offset:-2px}
+ .pair .after{outline:2px solid rgba(18,121,90,.35);outline-offset:-2px}
+ body.mode-after .before{display:none} body.mode-after .pair{grid-template-columns:1fr}
+ body.mode-before .after{display:none} body.mode-before .pair{grid-template-columns:1fr}
+ .legend{font-size:12px;color:var(--muted);margin:6px 0 0}
+</style></head><body class="mode-both">
+<header class="top">
+  <h1>Phase 4.6.1 · 全站 DS-1.2 統一 — 前後對照</h1>
+  <p class="sub">20 頁（+總覽）× 桌機 1440×900／手機 390×844 × 淺色／深色，共 168 張截圖。
+     左＝修改前（Phase 4.6 checkpoint <code>deb9908</code>）、右＝修改後（本輪）。點圖可開原圖。</p>
+  <p class="legend">紅框＝before、綠框＝after；<code>health</code> 依既有規則關閉 JS 拍攝，避免自動轉址蓋掉本頁。</p>
+</header>
+<div class="bar">
+  <strong>顯示</strong>
+  <button id="b-both" aria-pressed="true">並排</button>
+  <button id="b-before" aria-pressed="false">只看修改前</button>
+  <button id="b-after" aria-pressed="false">只看修改後</button>
+  <span style="flex:1"></span>
+  <a href="#dashboard">總覽</a><a href="#files">檔案</a><a href="#ai">AI</a><a href="#detection-schedule">偵測排程</a><a href="#health">健康</a><a href="#logs">日誌</a><a href="#radar">雷達</a><a href="#radar-input">雷達輸入</a><a href="#timetable">課表</a><a href="#homework">作業</a><a href="#bulletins">公告</a><a href="#credits">學分</a><a href="#devices">裝置</a><a href="#blacklist">黑名單</a><a href="#suspensions">停權</a><a href="#shares">分享</a><a href="#rest-days">休息日</a><a href="#notifications">通知</a><a href="#activity">活動</a><a href="#settings">設定</a><a href="#update-times">更新時間</a>
+</div>
+<section id="dashboard"><h2>總覽 <code>dashboard</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/dashboard-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/dashboard-desktop-light.png" alt="總覽 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/dashboard-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/dashboard-desktop-light.png" alt="總覽 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/dashboard-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/dashboard-desktop-dark.png" alt="總覽 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/dashboard-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/dashboard-desktop-dark.png" alt="總覽 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/dashboard-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/dashboard-mobile-light.png" alt="總覽 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/dashboard-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/dashboard-mobile-light.png" alt="總覽 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/dashboard-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/dashboard-mobile-dark.png" alt="總覽 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/dashboard-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/dashboard-mobile-dark.png" alt="總覽 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="files"><h2>檔案 <code>files</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/files-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/files-desktop-light.png" alt="檔案 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/files-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/files-desktop-light.png" alt="檔案 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/files-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/files-desktop-dark.png" alt="檔案 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/files-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/files-desktop-dark.png" alt="檔案 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/files-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/files-mobile-light.png" alt="檔案 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/files-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/files-mobile-light.png" alt="檔案 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/files-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/files-mobile-dark.png" alt="檔案 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/files-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/files-mobile-dark.png" alt="檔案 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="ai"><h2>AI <code>ai</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/ai-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/ai-desktop-light.png" alt="AI 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/ai-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/ai-desktop-light.png" alt="AI 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/ai-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/ai-desktop-dark.png" alt="AI 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/ai-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/ai-desktop-dark.png" alt="AI 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/ai-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/ai-mobile-light.png" alt="AI 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/ai-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/ai-mobile-light.png" alt="AI 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/ai-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/ai-mobile-dark.png" alt="AI 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/ai-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/ai-mobile-dark.png" alt="AI 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="detection-schedule"><h2>偵測排程 <code>detection-schedule</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/detection-schedule-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/detection-schedule-desktop-light.png" alt="偵測排程 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/detection-schedule-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/detection-schedule-desktop-light.png" alt="偵測排程 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/detection-schedule-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/detection-schedule-desktop-dark.png" alt="偵測排程 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/detection-schedule-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/detection-schedule-desktop-dark.png" alt="偵測排程 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/detection-schedule-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/detection-schedule-mobile-light.png" alt="偵測排程 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/detection-schedule-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/detection-schedule-mobile-light.png" alt="偵測排程 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/detection-schedule-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/detection-schedule-mobile-dark.png" alt="偵測排程 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/detection-schedule-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/detection-schedule-mobile-dark.png" alt="偵測排程 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="health"><h2>健康 <code>health</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/health-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/health-desktop-light.png" alt="健康 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/health-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/health-desktop-light.png" alt="健康 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/health-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/health-desktop-dark.png" alt="健康 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/health-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/health-desktop-dark.png" alt="健康 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/health-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/health-mobile-light.png" alt="健康 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/health-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/health-mobile-light.png" alt="健康 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/health-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/health-mobile-dark.png" alt="健康 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/health-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/health-mobile-dark.png" alt="健康 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="logs"><h2>日誌 <code>logs</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/logs-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/logs-desktop-light.png" alt="日誌 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/logs-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/logs-desktop-light.png" alt="日誌 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/logs-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/logs-desktop-dark.png" alt="日誌 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/logs-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/logs-desktop-dark.png" alt="日誌 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/logs-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/logs-mobile-light.png" alt="日誌 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/logs-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/logs-mobile-light.png" alt="日誌 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/logs-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/logs-mobile-dark.png" alt="日誌 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/logs-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/logs-mobile-dark.png" alt="日誌 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="radar"><h2>雷達 <code>radar</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/radar-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/radar-desktop-light.png" alt="雷達 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/radar-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/radar-desktop-light.png" alt="雷達 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/radar-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/radar-desktop-dark.png" alt="雷達 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/radar-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/radar-desktop-dark.png" alt="雷達 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/radar-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/radar-mobile-light.png" alt="雷達 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/radar-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/radar-mobile-light.png" alt="雷達 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/radar-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/radar-mobile-dark.png" alt="雷達 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/radar-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/radar-mobile-dark.png" alt="雷達 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="radar-input"><h2>雷達輸入 <code>radar-input</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/radar-input-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/radar-input-desktop-light.png" alt="雷達輸入 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/radar-input-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/radar-input-desktop-light.png" alt="雷達輸入 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/radar-input-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/radar-input-desktop-dark.png" alt="雷達輸入 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/radar-input-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/radar-input-desktop-dark.png" alt="雷達輸入 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/radar-input-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/radar-input-mobile-light.png" alt="雷達輸入 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/radar-input-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/radar-input-mobile-light.png" alt="雷達輸入 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/radar-input-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/radar-input-mobile-dark.png" alt="雷達輸入 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/radar-input-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/radar-input-mobile-dark.png" alt="雷達輸入 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="timetable"><h2>課表 <code>timetable</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/timetable-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/timetable-desktop-light.png" alt="課表 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/timetable-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/timetable-desktop-light.png" alt="課表 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/timetable-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/timetable-desktop-dark.png" alt="課表 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/timetable-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/timetable-desktop-dark.png" alt="課表 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/timetable-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/timetable-mobile-light.png" alt="課表 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/timetable-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/timetable-mobile-light.png" alt="課表 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/timetable-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/timetable-mobile-dark.png" alt="課表 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/timetable-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/timetable-mobile-dark.png" alt="課表 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="homework"><h2>作業 <code>homework</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/homework-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/homework-desktop-light.png" alt="作業 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/homework-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/homework-desktop-light.png" alt="作業 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/homework-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/homework-desktop-dark.png" alt="作業 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/homework-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/homework-desktop-dark.png" alt="作業 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/homework-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/homework-mobile-light.png" alt="作業 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/homework-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/homework-mobile-light.png" alt="作業 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/homework-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/homework-mobile-dark.png" alt="作業 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/homework-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/homework-mobile-dark.png" alt="作業 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="bulletins"><h2>公告 <code>bulletins</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/bulletins-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/bulletins-desktop-light.png" alt="公告 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/bulletins-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/bulletins-desktop-light.png" alt="公告 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/bulletins-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/bulletins-desktop-dark.png" alt="公告 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/bulletins-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/bulletins-desktop-dark.png" alt="公告 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/bulletins-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/bulletins-mobile-light.png" alt="公告 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/bulletins-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/bulletins-mobile-light.png" alt="公告 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/bulletins-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/bulletins-mobile-dark.png" alt="公告 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/bulletins-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/bulletins-mobile-dark.png" alt="公告 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="credits"><h2>學分 <code>credits</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/credits-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/credits-desktop-light.png" alt="學分 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/credits-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/credits-desktop-light.png" alt="學分 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/credits-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/credits-desktop-dark.png" alt="學分 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/credits-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/credits-desktop-dark.png" alt="學分 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/credits-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/credits-mobile-light.png" alt="學分 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/credits-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/credits-mobile-light.png" alt="學分 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/credits-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/credits-mobile-dark.png" alt="學分 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/credits-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/credits-mobile-dark.png" alt="學分 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="devices"><h2>裝置 <code>devices</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/devices-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/devices-desktop-light.png" alt="裝置 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/devices-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/devices-desktop-light.png" alt="裝置 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/devices-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/devices-desktop-dark.png" alt="裝置 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/devices-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/devices-desktop-dark.png" alt="裝置 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/devices-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/devices-mobile-light.png" alt="裝置 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/devices-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/devices-mobile-light.png" alt="裝置 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/devices-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/devices-mobile-dark.png" alt="裝置 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/devices-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/devices-mobile-dark.png" alt="裝置 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="blacklist"><h2>黑名單 <code>blacklist</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/blacklist-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/blacklist-desktop-light.png" alt="黑名單 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/blacklist-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/blacklist-desktop-light.png" alt="黑名單 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/blacklist-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/blacklist-desktop-dark.png" alt="黑名單 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/blacklist-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/blacklist-desktop-dark.png" alt="黑名單 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/blacklist-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/blacklist-mobile-light.png" alt="黑名單 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/blacklist-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/blacklist-mobile-light.png" alt="黑名單 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/blacklist-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/blacklist-mobile-dark.png" alt="黑名單 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/blacklist-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/blacklist-mobile-dark.png" alt="黑名單 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="suspensions"><h2>停權 <code>suspensions</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/suspensions-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/suspensions-desktop-light.png" alt="停權 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/suspensions-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/suspensions-desktop-light.png" alt="停權 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/suspensions-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/suspensions-desktop-dark.png" alt="停權 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/suspensions-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/suspensions-desktop-dark.png" alt="停權 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/suspensions-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/suspensions-mobile-light.png" alt="停權 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/suspensions-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/suspensions-mobile-light.png" alt="停權 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/suspensions-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/suspensions-mobile-dark.png" alt="停權 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/suspensions-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/suspensions-mobile-dark.png" alt="停權 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="shares"><h2>分享 <code>shares</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/shares-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/shares-desktop-light.png" alt="分享 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/shares-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/shares-desktop-light.png" alt="分享 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/shares-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/shares-desktop-dark.png" alt="分享 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/shares-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/shares-desktop-dark.png" alt="分享 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/shares-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/shares-mobile-light.png" alt="分享 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/shares-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/shares-mobile-light.png" alt="分享 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/shares-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/shares-mobile-dark.png" alt="分享 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/shares-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/shares-mobile-dark.png" alt="分享 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="rest-days"><h2>休息日 <code>rest-days</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/rest-days-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/rest-days-desktop-light.png" alt="休息日 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/rest-days-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/rest-days-desktop-light.png" alt="休息日 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/rest-days-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/rest-days-desktop-dark.png" alt="休息日 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/rest-days-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/rest-days-desktop-dark.png" alt="休息日 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/rest-days-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/rest-days-mobile-light.png" alt="休息日 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/rest-days-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/rest-days-mobile-light.png" alt="休息日 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/rest-days-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/rest-days-mobile-dark.png" alt="休息日 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/rest-days-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/rest-days-mobile-dark.png" alt="休息日 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="notifications"><h2>通知 <code>notifications</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/notifications-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/notifications-desktop-light.png" alt="通知 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/notifications-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/notifications-desktop-light.png" alt="通知 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/notifications-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/notifications-desktop-dark.png" alt="通知 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/notifications-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/notifications-desktop-dark.png" alt="通知 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/notifications-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/notifications-mobile-light.png" alt="通知 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/notifications-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/notifications-mobile-light.png" alt="通知 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/notifications-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/notifications-mobile-dark.png" alt="通知 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/notifications-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/notifications-mobile-dark.png" alt="通知 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="activity"><h2>活動 <code>activity</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/activity-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/activity-desktop-light.png" alt="活動 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/activity-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/activity-desktop-light.png" alt="活動 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/activity-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/activity-desktop-dark.png" alt="活動 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/activity-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/activity-desktop-dark.png" alt="活動 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/activity-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/activity-mobile-light.png" alt="活動 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/activity-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/activity-mobile-light.png" alt="活動 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/activity-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/activity-mobile-dark.png" alt="活動 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/activity-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/activity-mobile-dark.png" alt="活動 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="settings"><h2>設定 <code>settings</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/settings-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/settings-desktop-light.png" alt="設定 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/settings-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/settings-desktop-light.png" alt="設定 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/settings-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/settings-desktop-dark.png" alt="設定 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/settings-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/settings-desktop-dark.png" alt="設定 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/settings-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/settings-mobile-light.png" alt="設定 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/settings-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/settings-mobile-light.png" alt="設定 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/settings-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/settings-mobile-dark.png" alt="設定 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/settings-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/settings-mobile-dark.png" alt="設定 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section><section id="update-times"><h2>更新時間 <code>update-times</code></h2><div class="grid"><figure class="shot">
+  <figcaption>桌機・淺色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/update-times-desktop-light.png" target="_blank"><img class="before" src="../screenshots/before/update-times-desktop-light.png" alt="更新時間 桌機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/update-times-desktop-light.png" target="_blank"><img class="after" src="../screenshots/after/update-times-desktop-light.png" alt="更新時間 桌機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>桌機・深色</figcaption>
+  <div class="pair" data-view="desktop">
+    <a href="../screenshots/before/update-times-desktop-dark.png" target="_blank"><img class="before" src="../screenshots/before/update-times-desktop-dark.png" alt="更新時間 桌機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/update-times-desktop-dark.png" target="_blank"><img class="after" src="../screenshots/after/update-times-desktop-dark.png" alt="更新時間 桌機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・淺色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/update-times-mobile-light.png" target="_blank"><img class="before" src="../screenshots/before/update-times-mobile-light.png" alt="更新時間 手機・淺色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/update-times-mobile-light.png" target="_blank"><img class="after" src="../screenshots/after/update-times-mobile-light.png" alt="更新時間 手機・淺色 修改後" loading="lazy"></a>
+  </div>
+</figure><figure class="shot">
+  <figcaption>手機・深色</figcaption>
+  <div class="pair" data-view="mobile">
+    <a href="../screenshots/before/update-times-mobile-dark.png" target="_blank"><img class="before" src="../screenshots/before/update-times-mobile-dark.png" alt="更新時間 手機・深色 修改前" loading="lazy"></a>
+    <a href="../screenshots/after/update-times-mobile-dark.png" target="_blank"><img class="after" src="../screenshots/after/update-times-mobile-dark.png" alt="更新時間 手機・深色 修改後" loading="lazy"></a>
+  </div>
+</figure></div></section>
+<script>
+ const set = (mode) => {
+   document.body.className = 'mode-' + mode;
+   for (const id of ['both','before','after'])
+     document.getElementById('b-' + id).setAttribute('aria-pressed', String(id === mode));
+ };
+ for (const id of ['both','before','after'])
+   document.getElementById('b-' + id).addEventListener('click', () => set(id));
+</script>
+</body></html>
