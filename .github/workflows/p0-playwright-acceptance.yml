@@ -15,6 +15,15 @@ name: P0 Playwright Acceptance (real Release Binary)
 
 on:
   workflow_dispatch:
+  # workflow_dispatch 只能觸發已存在於預設分支的 workflow；本分支的自動驗收
+  # 改由 push 觸發（檔案存在於該分支的 ref 上即可執行）。
+  push:
+    branches:
+      - arena/ea80480f-tronclass-agent
+    paths:
+      - ".github/workflows/p0-playwright-acceptance.yml"
+      - "acceptance/**"
+      - "PROJECT/**"
 
 permissions:
   contents: read
