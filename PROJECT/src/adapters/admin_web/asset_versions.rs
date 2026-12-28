@@ -381,7 +381,28 @@ pub(super) fn rewrite_asset_versions(input: &str) -> Cow<'_, str> {
     if !input.contains("/admin/static/") && !input.contains("/pub/static/") {
         return Cow::Borrowed(input);
     }
-    let replacement = format!("$1?sv={}", *BUILD_ID);
-    ASSET_URL_RE.replace_all(input, replacement)
+    ASSET_URL_RE.replace_all(input, |caps: &regex::Captures<'_>| {
+        let path = &caps[1];
+        // P0 修復：目錄前綴（如 '/admin/static/workspace/pages/'）不得附加 ?sv=，
+        // 否則 JS 再拼接檔名會變成 'pages/?sv=bXXXXradar.js' 造成全站資源載入失敗。
+        if path.ends_with('/') {
+            return caps[0].to_string();
+        }
+        format!("{path}?sv={}", *BUILD_ID)
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn directory_prefix_is_not_versioned() {
+        let dir = "const PAGE_ASSET_DIR = '/admin/static/workspace/pages/';";
+        assert_eq!(rewrite_asset_versions(dir), dir);
+        let file = "/admin/static/workspace/pages/radar.js";
+        assert!(rewrite_asset_versions(file).starts_with("/admin/static/workspace/pages/radar.js?sv="));
+        assert!(!rewrite_asset_versions(file).contains("pages/?sv="));
+    }
 }
 
