@@ -67,11 +67,9 @@ jobs:
           import re, sys
           p = sys.argv[1]
           txt = open(p).read()
-          if "[admin_web]" in txt:
-              txt = re.sub(r'(\[admin_web\][\s\S]*?)enabled\s*=\s*false', r'\1enabled = true', txt, count=1)
-              txt = re.sub(r'(\[admin_web\][\s\S]*?)bind\s*=\s*"[^"]*"', r'\1bind = "127.0.0.1:18999"', txt, count=1)
-          else:
-              txt += '\n[admin_web]\nenabled = true\nbind = "127.0.0.1:18999"\n'
+          if "[adapters.line]" in txt:
+              txt = re.sub(r'(\[adapters\.line\][\s\S]*?)enabled\s*=\s*false', r'\1enabled = true', txt, count=1)
+              txt = re.sub(r'(\[adapters\.line\][\s\S]*?)webhook_port\s*=\s*\d+', r'\1webhook_port = 18999', txt, count=1)
           open(p, "w").write(txt)
           PY
 
