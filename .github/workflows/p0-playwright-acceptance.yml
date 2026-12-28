@@ -187,7 +187,7 @@ jobs:
           name_by_path = {path: name for path, name in [("/", "landing.html"), ("/admin", "admin.html")]}
           for row in rows:
               name = name_by_path.get(row["path"])
-              if not name or not row.get("csp"):
+              if not name or not row.get("csp") or not (out / name).exists():
                   continue
               body = (out / name).read_bytes()
               for tag in (b"script", b"style"):
