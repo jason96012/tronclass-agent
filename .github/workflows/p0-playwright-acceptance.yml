@@ -160,7 +160,8 @@ jobs:
       - name: Capture wire HTML + CSP + asset versions (curl, real server)
         if: always()
         run: |
-          python3 - <<'PY'
+          set +e
+          python3 -u - > "$GITHUB_WORKSPACE/p0-report/wire.log" 2>&1 <<'PY'
           import urllib.request, json, hashlib, base64, re, pathlib
           BASE = "http://127.0.0.1:18999"
           out = pathlib.Path("p0-report/wire")
@@ -226,6 +227,12 @@ jobs:
           print("CSP_MISMATCHES=" + json.dumps(mismatches))
           print(json.dumps(rows, indent=2)[:4000])
           PY
+          CODE=$?
+          tail -n 80 "$GITHUB_WORKSPACE/p0-report/wire.log"
+          grep -E "Traceback|Error|CSP_MISMATCHES=\[\{" "$GITHUB_WORKSPACE/p0-report/wire.log" | head -n 20 | while IFS= read -r line; do
+            echo "::error title=Wire capture::${line}"
+          done
+          exit "$CODE"
 
       - name: Stop server
         if: always()

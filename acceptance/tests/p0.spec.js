@@ -403,6 +403,8 @@ test('login flow: second account first-login forced password setup', async ({ br
   await page.locator('#cf').fill('TestDash!9999');
   await page.locator('#save').click();
   await page.waitForURL(/\/admin(#|$)/, { timeout: 20000 });
+  // first-setup lands on the onboarding guide; go to overview explicitly
+  await page.goto('/admin#overview', { waitUntil: 'domcontentloaded' });
   await page.locator('#view-overview').waitFor({ state: 'visible', timeout: 20000 });
   await settle(page);
   const fails = gateFailures(bucket);

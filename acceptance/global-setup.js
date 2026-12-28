@@ -42,6 +42,9 @@ module.exports = async function globalSetup() {
     await page.waitForURL(/\/admin(#|$)/, { timeout: 20_000 });
   }
 
+  // After first-password setup the page lands on /admin#guide (onboarding);
+  // navigate to the overview explicitly before asserting it renders.
+  await page.goto('/admin#overview', { waitUntil: 'domcontentloaded' });
   // Dashboard must actually render (tabs + overview view), not just a shell.
   await page.locator('.tab[data-view="overview"]').first().waitFor({ state: 'visible', timeout: 20_000 });
   await page.locator('#view-overview').waitFor({ state: 'visible', timeout: 20_000 });
