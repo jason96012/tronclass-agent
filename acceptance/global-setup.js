@@ -46,8 +46,25 @@ module.exports = async function globalSetup() {
   // navigate to the overview explicitly before asserting it renders.
   await page.goto('/admin#overview', { waitUntil: 'domcontentloaded' });
   // Dashboard must actually render (tabs + overview view), not just a shell.
-  await page.locator('.tab[data-view="overview"]').first().waitFor({ state: 'visible', timeout: 20_000 });
-  await page.locator('#view-overview').waitFor({ state: 'visible', timeout: 20_000 });
+  try {
+    await page.locator('.tab[data-view="overview"]').first().waitFor({ state: 'visible', timeout: 20_000 });
+    await page.locator('#view-overview').waitFor({ state: 'visible', timeout: 20_000 });
+  } catch (e) {
+    const diag = await page.evaluate(() => ({
+      url: location.href,
+      title: document.title,
+      htmlClass: document.documentElement.className,
+      bodyClass: document.body ? document.body.className : '',
+      hasLoginUser: !!document.getElementById('loginUsername'),
+      loginMsg: (document.getElementById('loginMsg') || {}).textContent || '',
+      pwMsg: (document.getElementById('msg') || {}).textContent || '',
+      tabCount: document.querySelectorAll('.tab[data-view]').length,
+      overviewDisplay: (() => { const el = document.getElementById('view-overview'); return el ? getComputedStyle(el).display : 'no-el'; })(),
+      text: (document.body ? document.body.innerText : '').slice(0, 600),
+    })).catch(() => ({ url: page.url() }));
+    const cookies = await context.cookies().catch(() => []);
+    throw new Error(`dashboard not rendered after bootstrap: ${JSON.stringify({ diag, cookies: cookies.map(c => ({ name: c.name, domain: c.domain, path: c.path, secure: c.secure, httpOnly: c.httpOnly })), errors: errors.slice(0, 10) })}`);
+  }
   await page.waitForTimeout(800);
 
   const fatal = errors.filter((e) => /Content Security Policy|Refused|頁面資源載入失敗/.test(e));

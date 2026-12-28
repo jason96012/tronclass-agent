@@ -179,7 +179,6 @@ jobs:
               except Exception as e:
                   return {"path": path, "error": str(e)}
           rows = []
-              pass
           for path, name in [("/", "landing.html"), ("/admin", "admin.html"),
                              ("/admin/static/workspace/navigation.js", "navigation.js"),
                              ("/admin/static/workspace/navigation-boot.js", "navigation-boot.js"),
