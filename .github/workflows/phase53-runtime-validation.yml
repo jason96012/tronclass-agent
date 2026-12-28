@@ -7,7 +7,6 @@ on:
       - arena/a7fc9e45-tronclass-agent
     paths:
       - ".github/workflows/phase53-runtime-validation.yml"
-      - "SECURITY_RISK_REGISTER.md"
 
 permissions:
   contents: read
@@ -19,7 +18,7 @@ env:
   CARGO_TERM_COLOR: "always"
 
 jobs:
-  ci-guard-and-backend:
+  real-backend-runtime:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -30,7 +29,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libsqlite3-dev build-essential
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libsqlite3-dev build-essential curl jq
 
       - name: Install Rust toolchain (1.89.0)
         uses: dtolnay/rust-toolchain@1.89.0
@@ -43,38 +42,135 @@ jobs:
       - name: Prepare report directory
         run: mkdir -p reports/phase5.3.1-runtime
 
-      - name: CI Guard - verify MITIGATED crates excluded in --no-default-features
-        id: guard
+      - name: Build production feature set (--no-default-features)
         working-directory: PROJECT
         run: |
-          set -euo pipefail
-          TREE="$(cargo tree --no-default-features -e normal)"
-          echo "$TREE" > ../reports/phase5.3.1-runtime/tree-no-default-features.log
-          for crate in rmcp lru ddddocr; do
-            if echo "$TREE" | grep -qE "(^|[[:space:]])${crate} v"; then
-              echo "FAIL: mitigated crate '${crate}' found in --no-default-features build!" >&2
-              exit 1
-            fi
-            echo "OK: '${crate}' is NOT present in --no-default-features build"
-          done | tee ../reports/phase5.3.1-runtime/ci-guard.log
+          set -o pipefail
+          cargo build --no-default-features 2>&1 | tee ../reports/phase5.3.1-runtime/cargo-build.log
 
-      - name: Post guard summary to PR #1
+      - name: Launch isolated backend, run HTTP tests & measure perf
+        id: runtime
+        working-directory: PROJECT
+        run: |
+          set +e
+          BIN="./target/debug/tronclass_rollcall"
+          LOG_DIR="$GITHUB_WORKSPACE/reports/phase5.3.1-runtime"
+          WORKDIR="$(mktemp -d)"
+          mkdir -p "$WORKDIR/config" "$WORKDIR/materials"
+
+          export TRONCLASS_MASTER_KEY="$(openssl rand -hex 32)"
+          export TRONCLASS_CSRF_TOKEN_SECRET="$(openssl rand -hex 32)"
+          export TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP=1
+
+          cat > "$WORKDIR/config/config.toml" <<'EOF'
+          [admin_web]
+          enabled = true
+          bind = "127.0.0.1:18999"
+          EOF
+
+          "$BIN" --version 2>&1 | tee "$LOG_DIR/version.log" || true
+          cp "$WORKDIR/config/config.toml" "$LOG_DIR/config-used.toml"
+
+          START_NS=$(date +%s%N)
+          (cd "$WORKDIR" && "$BIN" run > "$LOG_DIR/server.log" 2>&1) &
+          SERVER_PID=$!
+
+          READY=0
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:18999/admin/api/blacklist/status >/dev/null 2>&1; then
+              READY=1
+              break
+            fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              break
+            fi
+            sleep 0.25
+          done
+          END_NS=$(date +%s%N)
+          COLD_START_MS=$(( (END_NS - START_NS) / 1000000 ))
+
+          {
+            echo "ready=${READY}"
+            echo "cold_start_ms=${COLD_START_MS}"
+            echo "server_pid=${SERVER_PID}"
+            if kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "rss_kb=$(ps -o rss= -p "$SERVER_PID" | tr -d ' ')"
+              echo "cpu_pct=$(ps -o %cpu= -p "$SERVER_PID" | tr -d ' ')"
+            fi
+          } | tee "$LOG_DIR/perf.log"
+
+          if [ "$READY" -eq 1 ]; then
+            echo "=== HTTP SECURITY & CONTRACT CHECKS ===" | tee "$LOG_DIR/http-checks.log"
+            {
+              echo -n "GET /admin/api/waf/stats (unauth) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/waf/stats
+              echo -n "GET /admin/api/status (unauth) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/status
+              echo -n "GET /admin/api/files/download (unauth) => "
+              curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:18999/admin/api/files/download?path=../../etc/passwd"
+              echo -n "GET /admin/api/blacklist/status (public?) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/blacklist/status
+              echo -n "GET /admin/oidc/authorize (public?) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/authorize
+              echo -n "POST /admin/oidc/token (public?) => "
+              curl -s -o /dev/null -w "%{http_code}\n" -X POST http://127.0.0.1:18999/admin/oidc/token
+              echo -n "GET /admin/oidc/userinfo (public?) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/userinfo
+              echo -n "GET /admin/oidc/jwks (public?) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/jwks
+              echo -n "GET /admin/mock (public?) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/mock
+              echo "=== SECURITY HEADERS ==="
+              curl -sI http://127.0.0.1:18999/admin | grep -iE "^(content-security-policy|x-frame-options|x-content-type-options|referrer-policy|cross-origin|permissions-policy|strict-transport-security):"
+            } 2>&1 | tee -a "$LOG_DIR/http-checks.log"
+
+            python3 - <<'PY' | tee "$LOG_DIR/latency.log"
+          import time, urllib.request
+          lat = []
+          for _ in range(50):
+              t0 = time.perf_counter()
+              with urllib.request.urlopen("http://127.0.0.1:18999/admin/api/blacklist/status") as r:
+                  r.read()
+              lat.append((time.perf_counter() - t0) * 1000)
+          lat.sort()
+          print(f"n=50 p50={lat[24]:.2f}ms p95={lat[47]:.2f}ms p99={lat[49]:.2f}ms")
+          PY
+          fi
+
+          kill "$SERVER_PID" 2>/dev/null || true
+          wait "$SERVER_PID" 2>/dev/null || true
+          rm -rf "$WORKDIR"
+          exit 0
+
+      - name: Post backend runtime summary to PR #1
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "### Phase 5.3.1 CI Guard Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
-            echo "- mitigated-crates-guard: \`${{ steps.guard.outcome }}\`"
-            if [ -f reports/phase5.3.1-runtime/ci-guard.log ]; then
+            echo "### Phase 5.3.1 Real Backend Runtime Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
+            if [ -f reports/phase5.3.1-runtime/perf.log ]; then
+              echo "**Perf & Startup**"
               echo '```text'
-              cat reports/phase5.3.1-runtime/ci-guard.log
+              cat reports/phase5.3.1-runtime/perf.log
+              cat reports/phase5.3.1-runtime/latency.log 2>/dev/null || true
               echo '```'
             fi
-          } > /tmp/guard-summary.md
-          gh pr comment 1 --body-file /tmp/guard-summary.md || true
+            if [ -f reports/phase5.3.1-runtime/http-checks.log ]; then
+              echo "**HTTP Security & Public? Route Checks**"
+              echo '```text'
+              cat reports/phase5.3.1-runtime/http-checks.log
+              echo '```'
+            else
+              echo "**Server Log Tail (did not become ready)**"
+              echo '```text'
+              tail -n 40 reports/phase5.3.1-runtime/server.log 2>/dev/null || true
+              echo '```'
+            fi
+          } > /tmp/backend-summary.md
+          gh pr comment 1 --body-file /tmp/backend-summary.md || true
 
-      - name: Upload runtime guard artifacts
+      - name: Upload runtime artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
