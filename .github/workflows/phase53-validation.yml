@@ -1,0 +1,122 @@
+name: Phase 5.3 Runtime Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/a7fc9e45-tronclass-agent
+
+permissions:
+  contents: read
+
+env:
+  CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  CARGO_TERM_COLOR: "always"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libsqlite3-dev build-essential
+
+      - name: Install Rust toolchain (>= 1.89.0)
+        uses: dtolnay/rust-toolchain@1.89.0
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: PROJECT
+
+      - name: Prepare log directory
+        run: mkdir -p reports/phase5.3.1
+
+      - name: Record runner environment
+        run: |
+          {
+            echo "=== UNAME ==="
+            uname -a
+            echo "=== CPU ==="
+            nproc
+            echo "=== MEMORY ==="
+            free -h
+            echo "=== DISK ==="
+            df -h
+            echo "=== RUST ==="
+            rustc --version
+            cargo --version
+          } | tee reports/phase5.3.1/env.log
+
+      - name: cargo check --no-default-features
+        working-directory: PROJECT
+        run: |
+          set -o pipefail
+          cargo check --no-default-features 2>&1 | tee ../reports/phase5.3.1/cargo-check.log
+
+      - name: cargo build
+        working-directory: PROJECT
+        run: |
+          set -o pipefail
+          cargo build 2>&1 | tee ../reports/phase5.3.1/cargo-build.log
+
+      - name: cargo test
+        working-directory: PROJECT
+        run: |
+          set -o pipefail
+          cargo test 2>&1 | tee ../reports/phase5.3.1/cargo-test.log
+
+      - name: cargo clippy
+        working-directory: PROJECT
+        run: |
+          set -o pipefail
+          cargo clippy --all-targets 2>&1 | tee ../reports/phase5.3.1/cargo-clippy.log
+
+      - name: Frontend JS syntax check (F-52-02)
+        working-directory: PROJECT/src/adapters/admin_web/static/workspace/pages
+        run: |
+          set -o pipefail
+          for f in timetable.js logs.js activity.js files.js health.js; do
+            node --check "$f"
+            echo "SYNTAX OK: $f"
+          done 2>&1 | tee ../../../../../../reports/phase5.3.1/js-syntax.log
+
+      - name: Static security audit (Phase 5.2 rules)
+        working-directory: PROJECT
+        run: |
+          set -o pipefail
+          {
+            python3 tools/phase52_static_audit.py
+            python3 tools/phase52_rules.py
+          } 2>&1 | tee ../reports/phase5.3.1/static-security.log
+
+      - name: Generate SHA256SUMS for logs
+        if: always()
+        run: |
+          cd reports/phase5.3.1
+          find . -type f -not -name 'SHA256SUMS.txt' | sort | xargs -r sha256sum > SHA256SUMS.txt
+
+      - name: Upload validation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase53-validation-artifacts
+          path: |
+            reports/phase5.3.1/
+            TAKEOVER_REVIEW.md
+            PHASE5.3-ACCEPTANCE.md
+            PHASE5.3.1-ACCEPTANCE.md
+            BUILD_REPORT.md
+            PERFORMANCE_REPORT.md
+            DEPENDENCY_AUDIT.md
+          retention-days: 14
