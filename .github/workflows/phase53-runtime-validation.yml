@@ -62,11 +62,18 @@ jobs:
           export TRONCLASS_CSRF_TOKEN_SECRET="$(openssl rand -hex 32)"
           export TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP=1
 
-          cat > "$WORKDIR/config/config.toml" <<'EOF'
-          [admin_web]
-          enabled = true
-          bind = "127.0.0.1:18999"
-          EOF
+          (cd "$WORKDIR" && "$BIN" init) > "$LOG_DIR/init.log" 2>&1 || cp "$GITHUB_WORKSPACE/PROJECT/config/config.toml.example" "$WORKDIR/config/config.toml"
+          python3 - "$WORKDIR/config/config.toml" <<'PY'
+          import re, sys
+          p = sys.argv[1]
+          txt = open(p).read()
+          if "[admin_web]" in txt:
+              txt = re.sub(r'(\[admin_web\][\s\S]*?)enabled\s*=\s*false', r'\1enabled = true', txt, count=1)
+              txt = re.sub(r'(\[admin_web\][\s\S]*?)bind\s*=\s*"[^"]*"', r'\1bind = "127.0.0.1:18999"', txt, count=1)
+          else:
+              txt += '\n[admin_web]\nenabled = true\nbind = "127.0.0.1:18999"\n'
+          open(p, "w").write(txt)
+          PY
 
           "$BIN" --version 2>&1 | tee "$LOG_DIR/version.log" || true
           cp "$WORKDIR/config/config.toml" "$LOG_DIR/config-used.toml"
