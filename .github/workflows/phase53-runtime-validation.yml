@@ -69,6 +69,7 @@ jobs:
           txt = open(p).read()
           txt = txt.replace("enabled = false\nchannel_secret", "enabled = true\nchannel_secret")
           txt = txt.replace("webhook_port = 8080", "webhook_port = 18999")
+          txt = txt.replace('public_base_url = ""', 'public_base_url = "http://127.0.0.1:18999"', 1)
           if "[adapters.admin_web]" not in txt:
               txt += '\n[adapters.admin_web]\nenabled = true\n'
           open(p, "w").write(txt)
