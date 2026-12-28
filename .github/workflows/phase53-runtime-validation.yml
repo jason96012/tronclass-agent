@@ -53,7 +53,7 @@ jobs:
         working-directory: PROJECT
         run: |
           set +e
-          BIN="./target/debug/tronclass_rollcall"
+          BIN="$GITHUB_WORKSPACE/PROJECT/target/debug/tronclass_rollcall"
           LOG_DIR="$GITHUB_WORKSPACE/reports/phase5.3.1-runtime"
           WORKDIR="$(mktemp -d)"
           mkdir -p "$WORKDIR/config" "$WORKDIR/materials"
