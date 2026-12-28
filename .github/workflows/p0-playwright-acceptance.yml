@@ -70,6 +70,21 @@ jobs:
           fi
           exit "$CODE"
 
+      - name: Run targeted unit tests for this repair
+        working-directory: PROJECT
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/p0-report"
+          set +e
+          cargo test --release --no-default-features -- asset_versions asset_not_found p0_csp p0_same_origin workspace_decoration shell_page_assets > "$GITHUB_WORKSPACE/p0-report/cargo-test.log" 2>&1
+          CODE=$?
+          tail -n 60 "$GITHUB_WORKSPACE/p0-report/cargo-test.log"
+          if [ "$CODE" -ne 0 ]; then
+            grep -E "FAILED|panicked|failures:" "$GITHUB_WORKSPACE/p0-report/cargo-test.log" | head -n 20 | while IFS= read -r line; do
+              echo "::error title=Cargo targeted tests failed::${line}"
+            done
+          fi
+          exit "$CODE"
+
       - name: Seed isolated DB and start server
         id: server
         run: |
@@ -198,12 +213,65 @@ jobs:
           # served bytes must appear in the served CSP header (this is the
           # :3980 class of bug; the console hash is never hardcoded).
           def hashes(body, tag):
+              # Mirror collect_inline_csp_hashes(): quote-aware opening-tag scan,
+              # flexible close tag (</script >), skip src= externals and, for
+              # scripts, JSON/LD-JSON data blocks (never executed, not hashed).
               res = []
-              for m in re.finditer(rb"<" + tag + rb"(?=[\s>])[^>]*>(.*?)</" + tag + rb"\s*>", body, re.S):
-                  open_tag = body[m.start():body.index(b">", m.start()) + 1]
+              lower = body.lower()
+              cursor = 0
+              needle_open = b"<" + tag
+              needle_close = b"</" + tag
+              while True:
+                  at = lower.find(needle_open, cursor)
+                  if at < 0:
+                      break
+                  after_name = at + len(needle_open)
+                  nxt = body[after_name:after_name + 1]
+                  if nxt not in (b" ", b"\t", b"\n", b"\r", b">", b"/"):
+                      cursor = after_name
+                      continue
+                  i = after_name
+                  quote = None
+                  open_end = -1
+                  while i < len(body):
+                      c = body[i:i + 1]
+                      if quote is not None:
+                          if c == quote:
+                              quote = None
+                      elif c in (b'"', b"'"):
+                          quote = c
+                      elif c == b">":
+                          open_end = i
+                          break
+                      i += 1
+                  if open_end < 0:
+                      break
+                  open_tag = body[at:open_end + 1].lower()
+                  search_from = open_end + 1
+                  body_end = None
+                  after_close = None
+                  while True:
+                      ca = lower.find(needle_close, search_from)
+                      if ca < 0:
+                          break
+                      an = ca + len(needle_close)
+                      d = body[an:an + 1]
+                      if d in (b" ", b"\t", b"\n", b"\r", b">", b"/"):
+                          gt = body.find(b">", an)
+                          body_end = ca
+                          after_close = (gt + 1) if gt >= 0 else len(body)
+                          break
+                      search_from = an
+                  if body_end is None:
+                      cursor = open_end + 1
+                      continue
+                  inner = body[open_end + 1:body_end]
+                  cursor = after_close
                   if b"src=" in open_tag:
                       continue
-                  res.append("sha256-" + base64.b64encode(hashlib.sha256(m.group(1)).digest()).decode())
+                  if tag == b"script" and (b"application/json" in open_tag or b"ld+json" in open_tag):
+                      continue
+                  res.append("sha256-" + base64.b64encode(hashlib.sha256(inner).digest()).decode())
               return res
           csp_findings = []
           name_by_path = {path: name for path, name in [("/", "landing.html"), ("/admin", "admin.html")]}
