@@ -78,9 +78,9 @@ jobs:
           "$BIN" --version 2>&1 | tee "$LOG_DIR/version.log" || true
           cp "$WORKDIR/config/config.toml" "$LOG_DIR/config-used.toml"
 
-          printf '%s' 'TestAdmin!123456' | (cd "$WORKDIR" && "$BIN" account add -p nchu -u admin_test --password-stdin --admin) > "$LOG_DIR/account-seed.log" 2>&1 || true
-          printf '%s' 'TestUser!123456'  | (cd "$WORKDIR" && "$BIN" account add -p nchu -u user_test  --password-stdin) >> "$LOG_DIR/account-seed.log" 2>&1 || true
-          printf '%s' 'TestView!123456'  | (cd "$WORKDIR" && "$BIN" account add -p nchu -u viewer_test --password-stdin --viewer) >> "$LOG_DIR/account-seed.log" 2>&1 || true
+          printf '%s' 'TestAdmin!123456' | (cd "$WORKDIR" && "$BIN" account add admin_test -p nchu -u admin_test --password-stdin --admin) > "$LOG_DIR/account-seed.log" 2>&1 || true
+          printf '%s' 'TestUser!123456'  | (cd "$WORKDIR" && "$BIN" account add user_test -p nchu -u user_test  --password-stdin) >> "$LOG_DIR/account-seed.log" 2>&1 || true
+          printf '%s' 'TestView!123456'  | (cd "$WORKDIR" && "$BIN" account add viewer_test -p nchu -u viewer_test --password-stdin --viewer) >> "$LOG_DIR/account-seed.log" 2>&1 || true
           START_NS=$(date +%s%N)
           (cd "$WORKDIR" && "$BIN" "$WORKDIR/config/config.toml" > "$LOG_DIR/server.log" 2>&1) &
           SERVER_PID=$!
@@ -172,6 +172,10 @@ jobs:
               cat reports/phase5.3.1-runtime/http-checks.log
               echo '```'
             else
+              echo "**Account Seed Log**"
+              echo '```text'
+              cat reports/phase5.3.1-runtime/account-seed.log 2>/dev/null || true
+              echo '```'
               echo "**Server Log Tail (did not become ready)**"
               echo '```text'
               tail -n 40 reports/phase5.3.1-runtime/server.log 2>/dev/null || true
