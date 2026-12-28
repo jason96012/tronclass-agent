@@ -890,8 +890,9 @@
           loadFactoryScript(route.factory),
           Promise.resolve(syncStyles(route)),
         ]);
-      } catch {
+      } catch (err) {
         if (seq !== mountSeq) return false;
+        console.error('[workspace] 頁面資源載入失敗:', route.id, route.factory, err);
         showState(box, 'error', '頁面資源載入失敗，請重試。', route);
         return false;
       }
