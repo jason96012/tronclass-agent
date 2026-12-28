@@ -1,0 +1,48 @@
+error: rustc 1.85.1 is not supported by the following packages:
+  addr2line@0.27.1 requires rustc 1.88
+  backtrace@0.3.77 requires rustc 1.88.0
+  config@0.15.27 requires rustc 1.88.0
+  cookie_store@0.22.1 requires rustc 1.88.0
+  encoding_rs@0.8.44 requires rustc 1.88
+  encoding_rs@0.8.44 requires rustc 1.88
+  encoding_rs@0.8.44 requires rustc 1.88
+  gimli@0.34.1 requires rustc 1.88
+  icu_collections@2.4.0 requires rustc 1.88
+  icu_collections@2.4.0 requires rustc 1.88
+  icu_locale_core@2.4.0 requires rustc 1.88
+  icu_locale_core@2.4.0 requires rustc 1.88
+  icu_locale_fallback@2.4.0 requires rustc 1.88
+  icu_locale_fallback_data@2.4.0 requires rustc 1.88
+  icu_locale_fallback_data@2.4.0 requires rustc 1.88
+  icu_locale_fallback_data@2.4.0 requires rustc 1.88
+  icu_normalizer@2.4.0 requires rustc 1.88
+  icu_normalizer@2.4.0 requires rustc 1.88
+  icu_normalizer_data@2.4.0 requires rustc 1.88
+  icu_normalizer_data@2.4.0 requires rustc 1.88
+  icu_normalizer_data@2.4.0 requires rustc 1.88
+  icu_normalizer_data@2.4.0 requires rustc 1.88
+  icu_properties@2.4.0 requires rustc 1.88
+  icu_properties@2.4.0 requires rustc 1.88
+  icu_properties_data@2.4.0 requires rustc 1.88
+  icu_properties_data@2.4.0 requires rustc 1.88
+  icu_properties_data@2.4.0 requires rustc 1.88
+  icu_properties_data@2.4.0 requires rustc 1.88
+  icu_provider@2.4.0 requires rustc 1.88
+  icu_provider@2.4.0 requires rustc 1.88
+  icu_segmenter@2.4.0 requires rustc 1.88
+  icu_segmenter_data@2.4.0 requires rustc 1.88
+  icu_segmenter_data@2.4.0 requires rustc 1.88
+  icu_segmenter_data@2.4.0 requires rustc 1.88
+  idna_adapter@1.2.2 requires rustc 1.86
+  idna_adapter@1.2.2 requires rustc 1.86
+  image@0.25.10 requires rustc 1.88.0
+  textwrap@0.16.4 requires rustc 1.88
+  time@0.3.55 requires rustc 1.88.0
+  time-core@0.1.9 requires rustc 1.88.0
+  time-core@0.1.9 requires rustc 1.88.0
+  time-macros@0.2.32 requires rustc 1.88.0
+  uuid@1.30.0 requires rustc 1.89.0
+Either upgrade rustc or select compatible dependency versions with
+`cargo update <name>@<current-ver> --precise <compatible-ver>`
+where `<compatible-ver>` is the latest version supporting rustc 1.85.1
+
