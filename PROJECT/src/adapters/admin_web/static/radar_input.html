@@ -34,7 +34,7 @@
             <h2>輸入座標</h2>
             <div class="hint">緯度在前、經度在後。可以貼上「25.037300, 121.431500」整串。</div>
           </div>
-          <div class="field" style="min-width:190px">
+          <div class="field tc-min-width-190">
             <label for="providerSelect">學校（provider）</label>
             <select id="providerSelect"></select>
           </div>
@@ -50,7 +50,7 @@
           </div>
         </div>
         <div class="chips" id="coordChips"></div>
-        <div class="row" style="margin-top:12px">
+        <div class="row tc-mt12">
           <button class="secondary" id="locateBtn" type="button">使用目前位置</button>
           <span class="hint" id="geoNote"></span>
         </div>
@@ -64,7 +64,7 @@
               <option value="panel">只存進面板設定（不送）</option>
             </select>
           </div>
-          <div class="field" id="rollcallField" style="display:none">
+          <div class="field tc-hidden" id="rollcallField">
             <label for="rollcallSelect">指定點名（rollcall）</label>
             <select id="rollcallSelect"></select>
           </div>
@@ -73,7 +73,7 @@
           <input id="addToPanel" type="checkbox">
           <span>同時把這組座標存進面板設定（下次同一間教室直接嘗試，不必再輸入）</span>
         </label>
-        <div class="row" style="margin-top:12px">
+        <div class="row tc-mt12">
           <button id="submitBtn" type="button">送出座標</button>
           <span class="hint" id="submitHint"></span>
         </div>
@@ -86,8 +86,8 @@
           <div class="stat"><div class="k">等待中的點名</div><div class="v" id="statLive">0</div></div>
           <div class="stat"><div class="k">等待中的帳號</div><div class="v" id="statAccounts">0</div></div>
         </div>
-        <div class="mobile-only list" id="historyMobile" style="margin-top:10px"></div>
-        <div class="desktop-only" style="margin-top:12px">
+        <div class="mobile-only list tc-mt10" id="historyMobile"></div>
+        <div class="desktop-only tc-mt12">
           <table>
             <thead><tr><th>時間</th><th>課程／點名 ID</th><th>座標</th><th>來源</th><th>送出帳號</th><th>面板</th></tr></thead>
             <tbody id="historyBody"></tbody>
@@ -106,7 +106,7 @@
           </div>
           <span class="badge config" id="liveBadge">0 場</span>
         </div>
-        <div class="list" id="liveList" style="margin-top:10px"></div>
+        <div class="list tc-mt10" id="liveList"></div>
       </section>
     </div>
   </div>

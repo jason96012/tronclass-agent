@@ -316,7 +316,7 @@
   q('providerSelect').addEventListener('change',function(){load(q('providerSelect').value)});
   q('reloadBtn').addEventListener('click',function(){load(state.provider)});
   q('targetSelect').addEventListener('change',function(){
-    q('rollcallField').style.display=q('targetSelect').value==='rollcall'?'':'none';
+    q('rollcallField').classList.toggle('tc-hidden', q('targetSelect').value!=='rollcall');
   });
   q('submitBtn').addEventListener('click',function(){submit(null)});
   q('saveBarSubmit').addEventListener('click',function(){submit(null)});
@@ -354,7 +354,7 @@
   }else{
     txt(q('geoNote'),'定位需要 HTTPS；面板已啟用。');
   }
-  q('rollcallField').style.display='none';
+  q('rollcallField').classList.add('tc-hidden');
   load('');
   // 手機版每 30 秒自動更新等待中的點名（電腦版手動重整）。
   tc6SetInterval(function(){

@@ -11,7 +11,7 @@
     if(el){
       el.textContent=msg;
       el.className='toast visible '+(ok===false?'bad':'ok');
-      el.style.cssText='z-index:2147483647;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);';
+      el.classList.add('tc-toast-fixed'); // P0_CSP_STYLE_ATTR_V1：見 theme.css .tc-toast-fixed
       clearTimeout(el._n); el._n=setTimeout(function(){ el.classList.remove('visible'); }, 3200);
       return;
     }
@@ -22,19 +22,19 @@
     if(w) return w;
     w=document.createElement('div');
     w.id='tronMorePwNow';
-    w.innerHTML='<div style="width:min(440px,100%);background:#fff;color:#172033;border-radius:22px;padding:20px 16px 14px;box-shadow:0 24px 70px rgba(15,23,42,.35)">'
-      +'<h3 style="margin:0 0 8px;font-size:18px;font-weight:900">變更密碼</h3>'
-      +'<p style="margin:0 0 10px;font-size:12px;color:#64748b;font-weight:700">這是 Dashboard 專用密碼，不是 Tronclass 密碼。</p>'
-      +'<label style="display:block;font-size:12px;font-weight:800;color:#64748b;margin:10px 0 6px">目前 Dashboard 密碼</label>'
-      +'<input id="tronPwCur" type="password" autocomplete="current-password" style="width:100%;min-height:46px;border-radius:14px;border:1px solid #dbe3ef;background:#f8fafc;padding:0 12px;font-size:16px;box-sizing:border-box">'
-      +'<label style="display:block;font-size:12px;font-weight:800;color:#64748b;margin:10px 0 6px">新密碼（至少 10 字）</label>'
-      +'<input id="tronPwNew" type="password" autocomplete="new-password" style="width:100%;min-height:46px;border-radius:14px;border:1px solid #dbe3ef;background:#f8fafc;padding:0 12px;font-size:16px;box-sizing:border-box">'
-      +'<label style="display:block;font-size:12px;font-weight:800;color:#64748b;margin:10px 0 6px">再輸入一次新密碼</label>'
-      +'<input id="tronPwCfm" type="password" autocomplete="new-password" style="width:100%;min-height:46px;border-radius:14px;border:1px solid #dbe3ef;background:#f8fafc;padding:0 12px;font-size:16px;box-sizing:border-box">'
-      +'<div id="tronPwMsg" style="min-height:18px;margin:10px 0 0;font-size:13px;font-weight:800;color:#64748b"></div>'
-      +'<div style="display:flex;gap:8px;margin-top:14px">'
-      +'<button id="tronPwNo" type="button" style="flex:1;min-height:46px;border:0;border-radius:14px;background:#e2e8f0;font-weight:850">取消</button>'
-      +'<button id="tronPwYes" type="button" style="flex:1;min-height:46px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-weight:850">儲存</button>'
+    w.innerHTML='<div class="tc-sheet-card">'
+      +'<h3 class="tc-modal-title">變更密碼</h3>'
+      +'<p class="tc-modal-desc-lg">這是 Dashboard 專用密碼，不是 Tronclass 密碼。</p>'
+      +'<label class="tc-form-label">目前 Dashboard 密碼</label>'
+      +'<input id="tronPwCur" type="password" autocomplete="current-password" class="tc-form-input">'
+      +'<label class="tc-form-label">新密碼（至少 10 字）</label>'
+      +'<input id="tronPwNew" type="password" autocomplete="new-password" class="tc-form-input">'
+      +'<label class="tc-form-label">再輸入一次新密碼</label>'
+      +'<input id="tronPwCfm" type="password" autocomplete="new-password" class="tc-form-input">'
+      +'<div id="tronPwMsg" class="tc-form-status"></div>'
+      +'<div class="tc-form-actions">'
+      +'<button id="tronPwNo" type="button" class="tc-btn-flex-gray-compact">取消</button>'
+      +'<button id="tronPwYes" type="button" class="tc-btn-flex-blue-compact">儲存</button>'
       +'</div></div>';
     document.body.appendChild(w);
     w.addEventListener('click', function(ev){ if(ev.target===w) hidePw(); });
@@ -44,15 +44,13 @@
   }
   function hidePw(){
     var w=$('tronMorePwNow');
-    if(w){ w.classList.remove('on'); w.style.display='none'; }
+    if(w){ w.classList.remove('on'); w.classList.add('tc-hidden'); }
   }
   function showPw(){
     var w=ensurePw();
     ['tronPwCur','tronPwNew','tronPwCfm'].forEach(function(id){ if($(id)) $(id).value=''; });
-    var m=$('tronPwMsg'); if(m){ m.textContent=''; m.style.color='#64748b'; }
-    w.classList.add('on');
-    w.style.display='flex';
-    w.style.zIndex='2147483647';
+    var m=$('tronPwMsg'); if(m){ m.textContent=''; m.classList.remove('tc-status-error','tc-status-ok'); m.classList.add('tc-status-neutral'); }
+    w.classList.add('on'); w.classList.remove('tc-hidden'); // 顯示由 #tronMorePwNow.on 的 CSS 負責（dashboard-mobile.css）
     // 不要先關更多再畫視窗：視窗蓋在上面即可
     setTimeout(function(){ closeMore(); if($('tronPwCur')) $('tronPwCur').focus(); }, 30);
   }
@@ -61,7 +59,7 @@
     var n=($('tronPwNew')&&$('tronPwNew').value)||'';
     var c=($('tronPwCfm')&&$('tronPwCfm').value)||'';
     var msg=$('tronPwMsg');
-    function set(tx, bad){ if(msg){ msg.textContent=tx; msg.style.color=bad?'#b91c1c':'#15803d'; } }
+    function set(tx, bad){ if(msg){ msg.textContent=tx; msg.classList.remove('tc-status-error','tc-status-ok','tc-status-neutral'); msg.classList.add(bad?'tc-status-error':'tc-status-ok'); } }
     if(!cur){ set('請輸入目前密碼。', true); return; }
     if(!n||!c){ set('請輸入並確認新密碼。', true); return; }
     if(n!==c){ set('兩次輸入的新密碼不一致。', true); return; }

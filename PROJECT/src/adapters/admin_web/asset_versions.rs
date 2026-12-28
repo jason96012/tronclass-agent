@@ -329,6 +329,191 @@ const ASSETS: &[(&str, &str)] = &[
         "/admin/static/ai/js/icons.js",
         include_str!("static/js/icons.js"),
     ),
+    // P0_ASSET_VERSION_WORKSPACE_V1：App Shell 的控制器與頁面資產先前漏登記在
+    // BUILD_ID 清單外。navigation.js 是 defer 外部腳本、其 URL 會被改寫成
+    // `?sv=<build id>`；但 factory JS/CSS 由 navigation.js 在執行期以
+    // `PAGE_ASSET_DIR + name` 動態拼接（不經 rewrite_asset_versions），若
+    // build id 不含這些檔案內容，改版後 URL 不變、immutable 快取繼續跑舊頁面
+    // 模組（正式站「頁面資源載入失敗」的一種成因：HTML/navigation.js 已是新版、
+    // factory 卻是舊版）。登記後任一 workspace 檔案變更都會推進 build id，
+    // navigation.js 再把同一個 sv 附加到 factory/CSS/routes.json（見
+    // navigation.js 的 ASSET_VERSION）。
+    (
+        "/admin/static/workspace/navigation.js",
+        include_str!("static/workspace/navigation.js"),
+    ),
+    (
+        "/admin/static/workspace/navigation-boot.js",
+        include_str!("static/workspace/navigation-boot.js"),
+    ),
+    (
+        "/admin/static/workspace/workspace.css",
+        include_str!("static/workspace/workspace.css"),
+    ),
+    (
+        "/admin/static/workspace/routes.json",
+        include_str!("static/workspace/routes.json"),
+    ),
+    (
+        "/admin/static/workspace/pages/activity.js",
+        include_str!("static/workspace/pages/activity.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/activity.css",
+        include_str!("static/workspace/pages/activity.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/ai.js",
+        include_str!("static/workspace/pages/ai.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/ai.css",
+        include_str!("static/workspace/pages/ai.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/blacklist.js",
+        include_str!("static/workspace/pages/blacklist.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/blacklist.css",
+        include_str!("static/workspace/pages/blacklist.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/bulletins.js",
+        include_str!("static/workspace/pages/bulletins.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/bulletins.css",
+        include_str!("static/workspace/pages/bulletins.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/credits.js",
+        include_str!("static/workspace/pages/credits.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/credits.css",
+        include_str!("static/workspace/pages/credits.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/detection-schedule.js",
+        include_str!("static/workspace/pages/detection-schedule.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/detection-schedule.css",
+        include_str!("static/workspace/pages/detection-schedule.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/devices.js",
+        include_str!("static/workspace/pages/devices.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/devices.css",
+        include_str!("static/workspace/pages/devices.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/files.js",
+        include_str!("static/workspace/pages/files.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/files.css",
+        include_str!("static/workspace/pages/files.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/health.js",
+        include_str!("static/workspace/pages/health.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/health.css",
+        include_str!("static/workspace/pages/health.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/homework.js",
+        include_str!("static/workspace/pages/homework.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/homework.css",
+        include_str!("static/workspace/pages/homework.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/logs.js",
+        include_str!("static/workspace/pages/logs.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/logs.css",
+        include_str!("static/workspace/pages/logs.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/notifications.js",
+        include_str!("static/workspace/pages/notifications.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/notifications.css",
+        include_str!("static/workspace/pages/notifications.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/radar.js",
+        include_str!("static/workspace/pages/radar.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/radar.css",
+        include_str!("static/workspace/pages/radar.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/radar-input.js",
+        include_str!("static/workspace/pages/radar-input.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/radar-input.css",
+        include_str!("static/workspace/pages/radar-input.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/rest-days.js",
+        include_str!("static/workspace/pages/rest-days.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/rest-days.css",
+        include_str!("static/workspace/pages/rest-days.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/settings.js",
+        include_str!("static/workspace/pages/settings.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/settings.css",
+        include_str!("static/workspace/pages/settings.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/shares.js",
+        include_str!("static/workspace/pages/shares.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/shares.css",
+        include_str!("static/workspace/pages/shares.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/suspensions.js",
+        include_str!("static/workspace/pages/suspensions.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/suspensions.css",
+        include_str!("static/workspace/pages/suspensions.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/timetable.js",
+        include_str!("static/workspace/pages/timetable.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/timetable.css",
+        include_str!("static/workspace/pages/timetable.css"),
+    ),
+    (
+        "/admin/static/workspace/pages/update-times.js",
+        include_str!("static/workspace/pages/update-times.js"),
+    ),
+    (
+        "/admin/static/workspace/pages/update-times.css",
+        include_str!("static/workspace/pages/update-times.css"),
+    ),
 ];
 
 static BUILD_ID: Lazy<String> = Lazy::new(|| {
@@ -385,8 +570,11 @@ pub(super) fn rewrite_asset_versions(input: &str) -> Cow<'_, str> {
         let path = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
         // P0 修復：目錄前綴（如 '/admin/static/workspace/pages/'）不得附加 ?sv=，
         // 否則 JS 再拼接檔名會變成 'pages/?sv=bXXXXradar.js' 造成全站資源載入失敗。
+        // 連同原本可能存在的 ?v=／?sv= 一起拿掉（只回目錄本身）：目錄 URL 附任何
+        // query 都會讓執行期拼接的結果變成 `pages/?v=oldradar.js`，同樣是壞 URL。
+        // 需要版號的呼叫端（navigation.js）會在拼上「檔名之後」自行附加 ?sv=。
         if path.ends_with('/') {
-            return caps.get(0).map(|m| m.as_str()).unwrap_or_default().to_string();
+            return path.to_string();
         }
         format!("{path}?sv={}", *BUILD_ID)
     })
@@ -403,6 +591,61 @@ mod tests {
         let file = "/admin/static/workspace/pages/radar.js";
         assert!(rewrite_asset_versions(file).starts_with("/admin/static/workspace/pages/radar.js?sv="));
         assert!(!rewrite_asset_versions(file).contains("pages/?sv="));
+        // 目錄前綴就算原本帶著舊版號，也必須只剩目錄本身，否則執行期拼接出的
+        // URL 會變成 `pages/?v=oldradar.js`。
+        let dir_with_query = "const DIR = '/admin/static/workspace/pages/?v=old';";
+        assert_eq!(
+            rewrite_asset_versions(dir_with_query),
+            "const DIR = '/admin/static/workspace/pages/';"
+        );
+    }
+
+    /// P0 防回歸：任何已登記資產的內容在改寫後，都不准出現「目錄 + ?sv=」
+    /// （斜線直接接 ?sv=）。這正是正式站 `pages/?sv=bXXXXradar.js` 的來源；
+    /// 若未來有人在 JS 裡用目錄常數拼接檔名，這個測試會先擋下來。
+    #[test]
+    fn no_served_asset_versions_a_directory_prefix() {
+        for (path, content) in ASSETS {
+            let rewritten = rewrite_asset_versions(content);
+            assert!(
+                !rewritten.contains("/?sv="),
+                "資產 {path} 改寫後出現目錄前綴版號（/?sv=）"
+            );
+            assert!(
+                !rewritten.contains("pages/?sv="),
+                "資產 {path} 改寫後出現 pages/?sv= 壞 URL"
+            );
+        }
+    }
+
+    /// workspace 頁面資產（含 navigation.js 本身）必須登記在 BUILD_ID 清單：
+    /// 漏登記時改這些檔案不會推進 ?sv=，immutable 快取會繼續送舊版。
+    #[test]
+    fn workspace_shell_assets_participate_in_build_id() {
+        for required in [
+            "/admin/static/workspace/navigation.js",
+            "/admin/static/workspace/navigation-boot.js",
+            "/admin/static/workspace/workspace.css",
+            "/admin/static/workspace/routes.json",
+            "/admin/static/workspace/pages/radar.js",
+            "/admin/static/workspace/pages/radar.css",
+            "/admin/static/workspace/pages/files.js",
+            "/admin/static/workspace/pages/ai.js",
+        ] {
+            assert!(
+                ASSETS.iter().any(|(path, _)| *path == required),
+                "BUILD_ID 清單缺少 {required}"
+            );
+        }
+        // navigation.js 原始內容含有目錄常數；改寫後必須原樣保留該常數，
+        // 並且工廠檔名不得被誤植在目錄之後。
+        let navigation = ASSETS
+            .iter()
+            .find(|(path, _)| *path == "/admin/static/workspace/navigation.js")
+            .expect("navigation.js 必須登記在 ASSETS")
+            .1;
+        let rewritten = rewrite_asset_versions(navigation);
+        assert!(rewritten.contains("const PAGE_ASSET_DIR = '/admin/static/workspace/pages/';"));
     }
 }
 

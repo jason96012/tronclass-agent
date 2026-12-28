@@ -2,8 +2,8 @@
   if(window.MORE_MODAL_VISIBLE_V1) return;
   window.MORE_MODAL_VISIBLE_V1 = true;
 
-  var LAYER_CSS = 'position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px 16px;box-sizing:border-box;background:rgba(15,23,42,.55);z-index:2147483647;-webkit-overflow-scrolling:touch;';
-  var CARD_CSS = 'width:min(420px,100%);max-height:min(86dvh,640px);overflow:auto;background:#fff;color:#172033;border-radius:22px;padding:20px 16px 14px;box-shadow:0 24px 70px rgba(15,23,42,.4);box-sizing:border-box;';
+  var LAYER_CSS = 'tc-modal-layer'; // P0_CSP_STYLE_ATTR_V1：樣式在 theme.css 的 .tc-modal-layer，不再用 cssText 注入
+  var CARD_CSS = 'tc-modal-card'; // P0_CSP_STYLE_ATTR_V1：見 theme.css .tc-modal-card
 
   function $(id){ return document.getElementById(id); }
   function closeMore(){
@@ -19,20 +19,20 @@
     if(old) old.remove();
     var layer=document.createElement('div');
     layer.id='tronCenterPw';
-    layer.style.cssText = LAYER_CSS;
-    layer.innerHTML='<div style="'+CARD_CSS+'">'
-      +'<h3 style="margin:0 0 8px;font-size:18px;font-weight:900">變更密碼</h3>'
-      +'<p style="margin:0 0 12px;font-size:13px;line-height:1.5;color:#64748b;font-weight:700">這是 Dashboard 專用密碼，不是 Tronclass 密碼。</p>'
-      +'<label style="display:block;font-size:12px;font-weight:800;color:#64748b;margin:8px 0 6px">目前 Dashboard 密碼</label>'
-      +'<input id="tronCPw1" type="password" autocomplete="current-password" style="width:100%;min-height:46px;border-radius:14px;border:1px solid #dbe3ef;background:#f8fafc;padding:0 12px;font-size:16px;box-sizing:border-box">'
-      +'<label style="display:block;font-size:12px;font-weight:800;color:#64748b;margin:10px 0 6px">新密碼（至少 10 字）</label>'
-      +'<input id="tronCPw2" type="password" autocomplete="new-password" style="width:100%;min-height:46px;border-radius:14px;border:1px solid #dbe3ef;background:#f8fafc;padding:0 12px;font-size:16px;box-sizing:border-box">'
-      +'<label style="display:block;font-size:12px;font-weight:800;color:#64748b;margin:10px 0 6px">再輸入一次新密碼</label>'
-      +'<input id="tronCPw3" type="password" autocomplete="new-password" style="width:100%;min-height:46px;border-radius:14px;border:1px solid #dbe3ef;background:#f8fafc;padding:0 12px;font-size:16px;box-sizing:border-box">'
-      +'<div id="tronCPwMsg" style="min-height:18px;margin:10px 0 0;font-size:13px;font-weight:800;color:#64748b"></div>'
-      +'<div style="display:flex;gap:8px;margin-top:14px">'
-      +'<button id="tronCPwNo" type="button" style="flex:1;min-height:46px;border:0;border-radius:14px;background:#e2e8f0;font-size:15px;font-weight:850">取消</button>'
-      +'<button id="tronCPwYes" type="button" style="flex:1;min-height:46px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-size:15px;font-weight:850">儲存</button>'
+    layer.className = LAYER_CSS;
+    layer.innerHTML='<div class="'+CARD_CSS+'">'
+      +'<h3 class="tc-modal-title">變更密碼</h3>'
+      +'<p class="tc-modal-desc">這是 Dashboard 專用密碼，不是 Tronclass 密碼。</p>'
+      +'<label class="tc-form-label-first">目前 Dashboard 密碼</label>'
+      +'<input id="tronCPw1" type="password" autocomplete="current-password" class="tc-form-input">'
+      +'<label class="tc-form-label">新密碼（至少 10 字）</label>'
+      +'<input id="tronCPw2" type="password" autocomplete="new-password" class="tc-form-input">'
+      +'<label class="tc-form-label">再輸入一次新密碼</label>'
+      +'<input id="tronCPw3" type="password" autocomplete="new-password" class="tc-form-input">'
+      +'<div id="tronCPwMsg" class="tc-form-status"></div>'
+      +'<div class="tc-form-actions">'
+      +'<button id="tronCPwNo" type="button" class="tc-btn-flex-gray">取消</button>'
+      +'<button id="tronCPwYes" type="button" class="tc-btn-flex-blue">儲存</button>'
       +'</div></div>';
     host().appendChild(layer);
     layer.addEventListener('click', function(ev){ if(ev.target===layer) layer.remove(); });
@@ -45,7 +45,7 @@
     var b=($('tronCPw2')&&$('tronCPw2').value)||'';
     var c=($('tronCPw3')&&$('tronCPw3').value)||'';
     var msg=$('tronCPwMsg');
-    function set(tx, bad){ if(msg){ msg.textContent=tx; msg.style.color=bad?'#b91c1c':'#15803d'; } }
+    function set(tx, bad){ if(msg){ msg.textContent=tx; msg.classList.remove('tc-status-error','tc-status-ok','tc-status-neutral'); msg.classList.add(bad?'tc-status-error':'tc-status-ok'); } }
     if(!a){ set('請輸入目前密碼。', true); return; }
     if(!b||!c){ set('請輸入並確認新密碼。', true); return; }
     if(b!==c){ set('兩次輸入的新密碼不一致。', true); return; }
@@ -72,17 +72,17 @@
     if(old) old.remove();
     var layer=document.createElement('div');
     layer.id='tronCenterPk';
-    layer.style.cssText = LAYER_CSS;
-    layer.innerHTML='<div style="'+CARD_CSS+'">'
-      +'<h3 style="margin:0 0 8px;font-size:18px;font-weight:900">設定通行密鑰</h3>'
-      +'<p id="tronCPkMsg" style="margin:0 0 14px;font-size:14px;line-height:1.55;color:#475569;font-weight:650"></p>'
-      +'<div style="display:flex;gap:8px">'
-      +'<button id="tronCPkNo" type="button" style="flex:1;min-height:46px;border:0;border-radius:14px;background:#e2e8f0;font-size:15px;font-weight:850">關閉</button>'
-      +'<button id="tronCPkGo" type="button" style="flex:1;min-height:46px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-size:15px;font-weight:850">繼續設定</button>'
+    layer.className = LAYER_CSS;
+    layer.innerHTML='<div class="'+CARD_CSS+'">'
+      +'<h3 class="tc-modal-title">設定通行密鑰</h3>'
+      +'<p id="tronCPkMsg" class="tc-modal-note"></p>'
+      +'<div class="tc-form-row">'
+      +'<button id="tronCPkNo" type="button" class="tc-btn-flex-gray">關閉</button>'
+      +'<button id="tronCPkGo" type="button" class="tc-btn-flex-blue">繼續設定</button>'
       +'</div></div>';
     host().appendChild(layer);
     $('tronCPkMsg').textContent=text||'準備建立通行密鑰…';
-    $('tronCPkGo').style.display=showRetry?'block':'none';
+    $('tronCPkGo').classList.toggle('tc-hidden', !showRetry);
     layer.addEventListener('click', function(ev){ if(ev.target===layer) layer.remove(); });
     $('tronCPkNo').onclick=function(){ layer.remove(); };
     $('tronCPkGo').onclick=function(){ startPasskey(true); };

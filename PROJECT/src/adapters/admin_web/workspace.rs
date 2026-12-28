@@ -161,7 +161,28 @@ pub(super) async fn page_asset(Path(file): Path<String>) -> Response {
     if let Some((_, body)) = PAGE_STYLES.iter().find(|(name, _)| *name == file) {
         return admin_static_asset("text/css; charset=utf-8", body);
     }
-    (StatusCode::NOT_FOUND, "not found").into_response()
+    // P0_ASSET_404_MIME_V1：未命中白名單時，Content-Type 必須依副檔名回 JS/CSS
+    // 本身的 MIME（而不是 text/plain 或 HTML），否則瀏覽器的主控台錯誤會被
+    // 「MIME type … text/html」掩蓋真正的 404 原因，且 nosniff 下行為依賴
+    // 瀏覽器。狀態碼仍是 404——不存在的資產就是載入失敗，不假裝成功。
+    let content_type = if file.ends_with(".css") {
+        "text/css; charset=utf-8"
+    } else if file.ends_with(".js") || file.ends_with(".mjs") {
+        "application/javascript; charset=utf-8"
+    } else {
+        "text/plain; charset=utf-8"
+    };
+    let mut response = "not found"
+        .into_response();
+    *response.status_mut() = StatusCode::NOT_FOUND;
+    if let Ok(value) = content_type.parse::<HeaderValue>() {
+        response.headers_mut().insert(header::CONTENT_TYPE, value);
+    }
+    response.headers_mut().insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("no-store"),
+    );
+    response
 }
 
 pub(super) async fn glow() -> Response {

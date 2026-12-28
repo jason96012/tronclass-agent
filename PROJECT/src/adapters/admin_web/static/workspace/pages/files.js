@@ -1416,7 +1416,7 @@
       return '<div class="uq-row' + cls + '">'
         + '<div class="uq-name">' + esc(r.file.name) + '</div>'
         + '<div class="uq-meta">' + meta + '</div>'
-        + '<div class="uq-track"><span class="uq-fill" style="width:' + pct + '%"></span></div>'
+        + '<div class="uq-track"><span class="uq-fill" data-uq-pct="' + pct + '"></span></div>'
         + '</div>';
     }).join('');
     const failed = _uploadRows.filter(r => r.status === 'failed').length;
@@ -1424,6 +1424,8 @@
       ? '<div class="uq-actions"><button type="button" class="button secondary" data-uq-retry="1">重試失敗的檔案（' + failed + '）</button></div>'
       : '';
     setHTMLSafe(box, rows + retry);
+    // P0_CSP_STYLE_ATTR_V1：進度寬度經 CSSOM 套用，不寫 style 屬性
+    box.querySelectorAll('.uq-fill[data-uq-pct]').forEach(function(el){ el.style.width = el.getAttribute('data-uq-pct') + '%'; el.removeAttribute('data-uq-pct'); });
   }
 
   // 整批的進度：總百分比、總速度、預估剩餘時間。
@@ -2563,7 +2565,7 @@
       const reason = moveBlockReason(items, dest);
       const isCur = currentFolder === dest;
       return '<button type="button" data-dest="' + esc(dest) + '"' + (reason ? ' disabled title="' + esc(reason) + '"' : '')
-        + ' class="' + (isCur ? 'current' : '') + '" style="padding-left:' + (12 + depth * 16) + 'px">'
+        + ' class="' + (isCur ? 'current' : '') + '" data-pad="' + (12 + depth * 16) + '">'
         + (dest ? '📁 ' : '🏠 ') + esc(label) + (isCur ? '（目前位置）' : '') + '</button>';
     };
     let html = '<div class="ops-title">' + esc(title) + '</div>'
@@ -2572,6 +2574,8 @@
     folderSet().forEach(f => { html += row(f, base(f), f.split('/').length - 1); });
     html += '</div><div class="ops-actions"><button type="button" data-ops-close>取消</button></div>';
     setHTMLSafe(box, html);
+    // P0_CSP_STYLE_ATTR_V1：縮排經 CSSOM 套用，不寫 style 屬性
+    box.querySelectorAll('[data-pad]').forEach(function(el){ el.style.paddingLeft = el.getAttribute('data-pad') + 'px'; el.removeAttribute('data-pad'); });
     box.querySelector('[data-ops-close]').addEventListener('click', () => ov.remove());
     box.querySelectorAll('[data-dest]').forEach(btn => {
       btn.addEventListener('click', () => {

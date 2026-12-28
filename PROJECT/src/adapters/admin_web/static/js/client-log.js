@@ -7,7 +7,13 @@
  * 設計：
  *   - 只在已登入的頁面生效（伺服器端要 session；未登入 401 就靜默丟棄）。
  *   - 每頁最多送 20 筆、同一訊息 60 秒內只送一次，避免錯誤迴圈灌爆。
- *   - 用 navigator.sendBeacon（頁面卸載時也能送出），不支援時退回 fetch keepalive。
+ *   - 用 fetch + keepalive 送出（頁面卸載時也能送）。**不能用 sendBeacon**：
+ *     beacon API 無法自訂標頭，而 POST /admin/api/* 在已登入時要求
+ *     X-CSRF-Token（admin_same_origin_middleware）——beacon 送出必被 403，
+ *     這正是正式站 `POST /admin/api/client-log 403` 的根因。fetch 會經
+ *     session-security.js 的包裝自動附上 token；這裡再從 <html data-csrf>
+ *     明確讀一次附上，作為包裝沒裝上（例如 session-security.js 載入失敗）
+ *     時的後備，兩者都不會弱化伺服器的 CSRF 檢查。
  *   - 不送 cookie 以外的任何識別；訊息、堆疊都在伺服器端截斷與過濾控制字元。
  *   - PAGE_BOOT_WATCHDOG_V1 在 sessionStorage 留下的重載紀錄（tronclass_boot_watchdog_v1）
  *     於下一次載入時補送一筆「boot_watchdog_reload」，讓看門狗真的被觸發時有跡可循。
@@ -72,16 +78,18 @@
       visibility: document.visibilityState || ''
     };
     var body = JSON.stringify(payload);
+    /* P0_CLIENT_LOG_CSRF_V1：見檔頭說明——改用 fetch(keepalive) 並明確附上
+     * X-CSRF-Token（值來自伺服器注入的 <html data-csrf>）。window.fetch 若已被
+     * session-security.js 包裝過，包裝層看到已有標頭就不會重複附加。 */
+    var headers = { 'content-type': 'application/json' };
     try {
-      if (navigator.sendBeacon) {
-        var blob = new Blob([body], { type: 'application/json' });
-        if (navigator.sendBeacon(ENDPOINT, blob)) return;
-      }
+      var csrf = document.documentElement.getAttribute('data-csrf');
+      if (csrf) headers['X-CSRF-Token'] = csrf;
     } catch (_) {}
     try {
       fetch(ENDPOINT, {
         method: 'POST', credentials: 'same-origin', keepalive: true, cache: 'no-store',
-        headers: { 'content-type': 'application/json' }, body: body
+        headers: headers, body: body
       }).catch(function () {});
     } catch (_) {}
   }

@@ -473,9 +473,15 @@ fn blacklisted_browser_response() -> Response {
 /// 點擊處理、自動跳轉輪詢都不會執行，整頁樣式也會被擋掉。這裡與
 /// `html_page_response` 相同，依最終 HTML 計算雜湊後才送出。
 fn blocked_page_response(status: StatusCode, html: &str) -> Response {
-    let hashes = collect_inline_csp_hashes(html);
+    // P0_CSP_HASH_ORDER_V1：與 html_page_response() 相同順序——先改寫資產版號，
+    // 再依最終 body 計算 CSP hash。任何在 hash 之後才改 body 的路徑都會讓
+    // inline script/style 的 hash 與實際內容不一致而被正式 CSP 阻擋；
+    // blocked 頁先前是唯一沒走這條順序的 HTML 路徑（其模板引用到的靜態
+    // 資源也沒有版號、會吃 immutable 舊快取）。
+    let html = asset_versions::rewrite_asset_versions(html).into_owned();
+    let hashes = collect_inline_csp_hashes(&html);
     let csp = format_csp(&hashes.script, &hashes.style, csp_style_attr_allow());
-    let mut response = (status, Html(html.to_string())).into_response();
+    let mut response = (status, Html(html)).into_response();
     if let Ok(value) = csp.parse::<HeaderValue>() {
         response
             .headers_mut()
@@ -4950,6 +4956,10 @@ fn bootstrap_allowed_api_path(path: &str) -> bool {
             | "/admin/api/passkey/login/start"
             | "/admin/api/passkey/login/finish"
             | "/admin/api/session/refresh"
+            // P0_CLIENT_LOG_CSRF_V1：只能改密碼的 bootstrap session 也要能回報
+            // 前端錯誤（改密碼頁本身出錯時最需要這條通道）。handler 仍要求有效
+            // session（authorize_any）且有速率限制，只寫系統日誌、不授予任何存取。
+            | "/admin/api/client-log"
     )
 }
 
@@ -5353,20 +5363,73 @@ fn collect_inline_csp_hashes(html: &str) -> InlineCspHashes {
             cursor = tag_at + name_len;
             continue;
         }
-        let Some(relative_end) = lower[tag_at..].find('>') else {
+        // P0_CSP_HASH_ROBUST_V1：開頭標籤的結尾 `>` 要跳過引號內的字元——
+        // 譬如 `<script data-note="a>b">`，舊版用第一個 `>` 直接切開，body 會
+        // 從引號中間開始算，hash 與瀏覽器實際執行的內容不一致（正式 CSP 阻擋）。
+        let bytes = html.as_bytes();
+        let mut open_end: Option<usize> = None;
+        let mut quote: Option<u8> = None;
+        let mut i = tag_at + name_len;
+        while i < bytes.len() {
+            let b = bytes[i];
+            match quote {
+                Some(q) => {
+                    if b == q {
+                        quote = None;
+                    }
+                }
+                None => {
+                    if b == b'"' || b == b'\'' {
+                        quote = Some(b);
+                    } else if b == b'>' {
+                        open_end = Some(i);
+                        break;
+                    }
+                }
+            }
+            i += 1;
+        }
+        let Some(open_end) = open_end else {
             break;
         };
-        let open_end = tag_at + relative_end;
         let open_tag = &html[tag_at..=open_end];
-        let close_needle = if is_script { "</script>" } else { "</style>" };
-        let Some(relative_close) = lower[open_end + 1..].find(close_needle) else {
+        // 閉合標籤同樣依瀏覽器規則：`</script` 後接空白、`/` 或 `>` 才算結束，
+        // 然後跳到其 `>`。舊版只認字面 `</script>`，遇到 `</script >` 等形式會
+        // 把後面的內容併進 body（或錯位掃描後續標籤），造成 hash 對不上。
+        let close_needle = if is_script { "</script" } else { "</style" };
+        let mut search_from = open_end + 1;
+        let mut body_end: Option<usize> = None;
+        let mut after_close: Option<usize> = None;
+        while let Some(relative_close) = lower[search_from..].find(close_needle) {
+            let close_at = search_from + relative_close;
+            let after_name = close_at + close_needle.len();
+            let delimiter_ok = bytes
+                .get(after_name)
+                .map(|b| b.is_ascii_whitespace() || *b == b'>' || *b == b'/')
+                .unwrap_or(false);
+            if !delimiter_ok {
+                search_from = close_at + close_needle.len();
+                continue;
+            }
+            match lower[after_name..].find('>') {
+                Some(rel_gt) => {
+                    body_end = Some(close_at);
+                    after_close = Some(after_name + rel_gt + 1);
+                }
+                None => {
+                    body_end = Some(close_at);
+                    after_close = Some(html.len());
+                }
+            }
+            break;
+        }
+        let (Some(body_end), Some(after_close)) = (body_end, after_close) else {
             cursor = open_end + 1;
             continue;
         };
         let body_start = open_end + 1;
-        let body_end = open_end + 1 + relative_close;
         let body = &html[body_start..body_end];
-        cursor = body_end + close_needle.len();
+        cursor = after_close;
 
         if is_script {
             if html_attr_present(open_tag, "src") {
@@ -6218,6 +6281,62 @@ mod security_toggle_cache_generation_tests {
         assert!(cache.finish_load("geo", generation, load_id, now, false));
         assert!(matches!(cache.lookup("geo", now + Duration::from_millis(500)), SecurityToggleLookup::Cached(false)));
         assert!(matches!(cache.lookup("geo", now + SECURITY_SETTING_CACHE_TTL), SecurityToggleLookup::Load { .. }));
+    }
+}
+
+#[cfg(test)]
+mod p0_csp_hash_tests {
+    use super::*;
+
+    /// 引號內的 `>` 不能截斷開頭標籤；`</script >` 要被認成閉合標籤。
+    /// 這兩種形式瀏覽器都接受，舊版收集器會算出錯的 body（hash 對不上 → 正式 CSP 阻擋）。
+    #[test]
+    fn collector_handles_quoted_gt_and_flexible_close_tag() {
+        let html = "<script data-note=\"a>b\">console.log(1)</script ><style media=\"x>y\">p{color:red}</style\n>";
+        let hashes = collect_inline_csp_hashes(html);
+        assert_eq!(hashes.script, format!(" {}", csp_sha256_token("console.log(1)")));
+        assert_eq!(hashes.style, format!(" {}", csp_sha256_token("p{color:red}")));
+    }
+
+    /// 帶 src 的外部腳本不進 hash 清單（由 'self' 放行）；其後的 inline 仍要算到、
+    /// 且不能被前一個外部腳本的 </script> 錯位吞掉。
+    #[test]
+    fn collector_skips_external_scripts_without_losing_inline_ones() {
+        let html = "<script src=\"/admin/static/app.js\"></script><script>second()</script>";
+        let hashes = collect_inline_csp_hashes(html);
+        assert_eq!(hashes.script, format!(" {}", csp_sha256_token("second()")));
+    }
+
+    /// html_page_response 的順序不變量：先改寫資產版號、再算 CSP hash，
+    /// 因此回應 CSP 裡的 hash 必須等於「最終 body 裡那段 inline script」的 hash。
+    /// （內嵌 script 內容含 /admin/static URL，改寫會改到 body——若順序顛倒，
+    /// 這個測試會抓到正式站上「inline script 被 CSP 阻擋」的同型問題。）
+    #[tokio::test]
+    async fn html_page_response_hashes_the_final_rewritten_body() {
+        let html = "<html><head><script>load('/admin/static/js/office-view.js')</script></head><body>x</body></html>".to_string();
+        let response = html_page_response(&HeaderMap::new(), html);
+        let csp = response
+            .headers()
+            .get(header::CONTENT_SECURITY_POLICY)
+            .expect("應帶 CSP")
+            .to_str()
+            .unwrap()
+            .to_string();
+        let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .expect("讀 body");
+        let body = String::from_utf8(bytes.to_vec()).expect("utf8 body");
+        // 最終 body 裡的 inline script 已被改寫成 ?sv= 版號…
+        assert!(body.contains("/admin/static/js/office-view.js?sv="), "body 應已改寫版號：{body}");
+        // …且 CSP hash 對應的是改寫後的內容，而不是原始字串的 hash。
+        let start = body.find("<script>").unwrap() + "<script>".len();
+        let end = body.find("</script>").unwrap();
+        let expected = csp_sha256_token(&body[start..end]);
+        assert!(csp.contains(&expected), "CSP 應含最終 body 的 hash {expected}：{csp}");
+        assert!(
+            !csp.contains(&csp_sha256_token("load('/admin/static/js/office-view.js')")),
+            "CSP 不應含改寫前 body 的 hash：{csp}"
+        );
     }
 }
 

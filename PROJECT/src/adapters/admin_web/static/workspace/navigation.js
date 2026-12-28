@@ -35,6 +35,34 @@
 
   /** factory 與頁面專用 CSS 的唯一來源目錄；不接受任何其他路徑。 */
   const PAGE_ASSET_DIR = '/admin/static/workspace/pages/';
+  /**
+   * P0_ASSET_VERSION_RUNTIME_V1：factory JS／頁面 CSS／routes.json 都是在執行期
+   * 用上面的目錄常數「拼出檔名」的，伺服器的 rewrite_asset_versions 只能改寫
+   * 字面 URL、改不到拼接結果（而且絕不能把版號寫在目錄上，否則會變成
+   * 「目錄後直接接版號 query 再接檔名」那種壞 URL——正式站全站資源載入失敗就是這一條）。
+   * 正確做法：把版號附加在「拼完檔名之後」。版號來源就是本檔自己的 script URL
+   * ——HTML 裡的 `<script src="…/navigation.js">` 已被伺服器統一改寫成
+   * `?sv=<build id>`，build id 又涵蓋所有 workspace 檔案的內容（見
+   * asset_versions.rs 的 ASSETS 清單），所以同一個 sv 用在 factory／CSS／
+   * routes.json 身上恰好代表「與這支 navigation.js 同一版」。
+   * 離線自我測試或直接引用檔案（沒有 ?sv=）時回空字串，URL 維持無版號。
+   */
+  const ASSET_VERSION = (() => {
+    try {
+      const el = document.querySelector('script[src*="/admin/static/workspace/navigation.js"]');
+      if (!el) return '';
+      const url = new URL(el.src || el.getAttribute('src') || '', location.href);
+      return url.searchParams.get('sv') || '';
+    } catch (_) {
+      return '';
+    }
+  })();
+
+  /** 在「完整檔名 URL」之後附加 ?sv=（目錄前綴上絕對不可呼叫這支，見上）。 */
+  function versionedAssetUrl(url) {
+    if (!ASSET_VERSION) return url;
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'sv=' + encodeURIComponent(ASSET_VERSION);
+  }
   /** 只允許 `name.js`／`name.css` 這種扁平檔名（杜絕 `..`、斜線、絕對路徑）。 */
   const PAGE_ASSET_NAME = /^[a-z0-9][a-z0-9-]*\.(js|css)$/;
   /** 內容區標記：遷移頁面必須把主內容包在這裡。 */
@@ -174,7 +202,8 @@
   function pageAssetUrl(name) {
     if (typeof name !== 'string' || !PAGE_ASSET_NAME.test(name)) return null;
     if (!name.endsWith('.js')) return null;
-    return PAGE_ASSET_DIR + name;
+    /* 版號只能加在拼完檔名之後（P0_ASSET_VERSION_RUNTIME_V1）。 */
+    return versionedAssetUrl(PAGE_ASSET_DIR + name);
   }
 
   /** 頁面專用 CSS 只接受白名單目錄下的扁平檔名（不信任 routes.json 的任意字串）。 */
@@ -186,9 +215,12 @@
       if (typeof href !== 'string' || href.indexOf(PAGE_ASSET_DIR) !== 0) continue;
       const name = href.slice(PAGE_ASSET_DIR.length);
       if (!PAGE_ASSET_NAME.test(name) || !name.endsWith('.css')) continue;
-      if (seen.has(href)) continue;
-      seen.add(href);
-      out.push(href);
+      /* routes.json 本身不經伺服器版號改寫（application/json），所以 href 不含
+         ?sv=；在這裡（檔名已驗證的完整 URL 上）補上與 navigation.js 同版的 sv。 */
+      const versioned = versionedAssetUrl(href);
+      if (seen.has(versioned)) continue;
+      seen.add(versioned);
+      out.push(versioned);
     }
     return out;
   }
@@ -1294,7 +1326,8 @@
     );
     let routes;
     try {
-      const response = await fetch('/admin/static/workspace/routes.json', {
+      /* routes.json 也是 immutable 快取；不帶 sv 時改版後七天內吃舊路由表。 */
+      const response = await fetch(versionedAssetUrl('/admin/static/workspace/routes.json'), {
         credentials: 'same-origin', redirect: 'error', signal: routeScope.signal,
       });
       if (!response.ok) return;

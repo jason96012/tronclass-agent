@@ -58,13 +58,13 @@
 
         <span class="badge" id="sourceBadge"></span><div class="coords" id="coordsBox"></div>
 
-        <div class="row" style="margin-top:6px">
+        <div class="row tc-mt6">
           <button class="secondary" id="addCoordBtn" type="button">＋ 新增座標</button>
-          <span class="hint mobile-only" style="margin:0">座標一行一個：先緯度、再經度。</span>
+          <span class="hint mobile-only tc-m0">座標一行一個：先緯度、再經度。</span>
         </div>
 
         <details class="tc-advanced"><summary>進階參數</summary>
-        <div class="row" style="margin-top:14px">
+        <div class="row tc-mt14">
           <div class="grow">
             <label for="accuracyInput">精確度（公尺）</label>
             <input id="accuracyInput" type="number" inputmode="numeric" step="1">
@@ -77,10 +77,10 @@
 
         </details>
         <div class="hint">儲存後，新的座標會在下次點名生效。</div>
-        <div class="row" style="margin-top:14px">
+        <div class="row tc-mt14">
           <button id="saveBtn" type="button">儲存設定</button>
           <button class="secondary" id="resetBtn" type="button">回到設定檔預設</button>
-          <span class="hint grow" style="margin:0;text-align:right" id="savedHint"></span>
+          <span class="hint grow tc-m0-right" id="savedHint"></span>
         </div>
       </section>
 
@@ -93,9 +93,9 @@
           <button class="secondary" id="clearLocBtn" type="button">清除</button>
         </div>
         <div role="status" id="locState" class="msgs"></div>
-        <div class="row" style="margin-top:6px">
-          <label class="row" style="gap:8px;align-items:center;margin:0">
-            <input id="useDeviceChk" type="checkbox" style="width:auto">
+        <div class="row tc-mt6">
+          <label class="row tc-label-inline">
+            <input id="useDeviceChk" type="checkbox" class="tc-width-auto">
             <span>啟用：每次點名時，把我的位置接在座標清單最後一起嘗試</span>
           </label>
         </div>

@@ -374,6 +374,70 @@ pub(super) async fn sitemap_xml_handler(headers: HeaderMap) -> Response {
 /// 避免前端既有的錯誤處理（依 status code 判斷）拿到 HTML。
 const NOT_FOUND_HTML: &str = include_str!("static/404.html");
 
+/// P0_ASSET_404_MIME_V1：判斷「這支未命中路由的請求其實是在要資產、不是在要頁面」。
+///
+/// 背景：舊版 fallback 對所有未匹配路徑回 HTML 404 頁。壞掉的 JS/CSS URL
+/// （典型是改版前的 `pages/?sv=bXXXXradar.js`，其 path 是
+/// `/admin/static/workspace/pages/`）因此拿到 `text/html` + `nosniff`，
+/// 瀏覽器報的變成「JavaScript 回傳 text/html MIME」而非真正的 404，
+/// 且這類錯誤很難從主控台反推到來源 URL。資產型請求一律回純文字 404，
+/// Content-Type 依副檔名（JS/CSS/JSON/圖示…）對應，讓主控台錯誤可歸因、
+/// 也不會把 HTML 當成腳本餵給解析器。狀態碼維持 404，不假裝載入成功。
+fn asset_not_found_content_type(
+    path: &str,
+    headers: &HeaderMap,
+) -> Option<&'static str> {
+    // Sec-Fetch-Dest 是瀏覽器對「這次請求要拿什麼」的官方宣示（script/style/
+    // image/font/manifest…），比副檔名更可靠；拿不到時再看路徑。
+    let dest = headers
+        .get("sec-fetch-dest")
+        .and_then(|value| value.to_str().ok())
+        .map(str::trim);
+    let by_dest = match dest {
+        Some("script") => Some("application/javascript; charset=utf-8"),
+        Some("style") => Some("text/css; charset=utf-8"),
+        Some("image") => Some("image/png"),
+        Some("font") => Some("font/woff2"),
+        Some("manifest") => Some("application/manifest+json; charset=utf-8"),
+        Some("empty") => None,
+        _ => None,
+    };
+    if by_dest.is_some() {
+        return by_dest;
+    }
+    if path.starts_with("/admin/static/")
+        || path.starts_with("/pub/static/")
+        || path.starts_with("/admin/pwa/")
+        || path.starts_with("/static/")
+    {
+        return Some(match path.rsplit('.').next().unwrap_or("") {
+            "css" => "text/css; charset=utf-8",
+            "js" | "mjs" => "application/javascript; charset=utf-8",
+            "json" => "application/json; charset=utf-8",
+            "png" => "image/png",
+            "jpg" | "jpeg" => "image/jpeg",
+            "gif" => "image/gif",
+            "svg" => "image/svg+xml; charset=utf-8",
+            "ico" => "image/x-icon",
+            "webp" => "image/webp",
+            "woff2" => "font/woff2",
+            "woff" => "font/woff",
+            "ttf" => "font/ttf",
+            "wasm" => "application/wasm",
+            "webmanifest" => "application/manifest+json; charset=utf-8",
+            _ => "text/plain; charset=utf-8",
+        });
+    }
+    // 非靜態前綴但副檔名明確是資產檔（例如根目錄的 icon/service-worker）。
+    let ext = path.rsplit('.').next().unwrap_or("");
+    match ext {
+        "js" | "mjs" => Some("application/javascript; charset=utf-8"),
+        "css" => Some("text/css; charset=utf-8"),
+        "webmanifest" => Some("application/manifest+json; charset=utf-8"),
+        _ => None,
+    }
+}
+
 pub(super) async fn not_found_handler(
     headers: HeaderMap,
     uri: axum::http::Uri,
@@ -386,6 +450,22 @@ pub(super) async fn not_found_handler(
     {
         return (StatusCode::NOT_FOUND, "Not Found").into_response();
     }
+    if let Some(content_type) = asset_not_found_content_type(path, &headers) {
+        let mut response = "Not Found".into_response();
+        *response.status_mut() = StatusCode::NOT_FOUND;
+        if let Ok(value) = content_type.parse::<HeaderValue>() {
+            response.headers_mut().insert(header::CONTENT_TYPE, value);
+        }
+        response.headers_mut().insert(
+            header::CACHE_CONTROL,
+            HeaderValue::from_static("no-store"),
+        );
+        response.headers_mut().insert(
+            HeaderName::from_static("x-robots-tag"),
+            HeaderValue::from_static("noindex, nofollow"),
+        );
+        return response;
+    }
     let mut response = html_page_response(&headers, NOT_FOUND_HTML.to_string());
     *response.status_mut() = StatusCode::NOT_FOUND;
     response.headers_mut().insert(
@@ -397,4 +477,40 @@ pub(super) async fn not_found_handler(
         HeaderValue::from_static("noindex, nofollow"),
     );
     response
+}
+
+#[cfg(test)]
+mod asset_not_found_tests {
+    use super::{asset_not_found_content_type, HeaderMap, HeaderValue};
+
+    #[test]
+    fn broken_asset_urls_are_not_html_404s() {
+        let headers = HeaderMap::new();
+        // 正式站的經典壞 URL：path 只剩目錄、檔名跑進 query。
+        assert_eq!(
+            asset_not_found_content_type("/admin/static/workspace/pages/", &headers),
+            Some("text/plain; charset=utf-8")
+        );
+        assert_eq!(
+            asset_not_found_content_type("/admin/static/workspace/pages/radar.js", &headers),
+            Some("application/javascript; charset=utf-8")
+        );
+        assert_eq!(
+            asset_not_found_content_type("/admin/static/theme.css", &headers),
+            Some("text/css; charset=utf-8")
+        );
+        // 一般「頁面不存在」仍回 HTML 404 頁，不受影響。
+        assert_eq!(asset_not_found_content_type("/no-such-page", &headers), None);
+        assert_eq!(asset_not_found_content_type("/admin/nope", &headers), None);
+    }
+
+    #[test]
+    fn sec_fetch_dest_takes_precedence_for_assets() {
+        let mut headers = HeaderMap::new();
+        headers.insert("sec-fetch-dest", HeaderValue::from_static("script"));
+        assert_eq!(
+            asset_not_found_content_type("/whatever", &headers),
+            Some("application/javascript; charset=utf-8")
+        );
+    }
 }

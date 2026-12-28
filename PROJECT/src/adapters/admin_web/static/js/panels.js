@@ -349,7 +349,7 @@ export function createToolsPanel(panel, tools, onToolClick) {
   function render() {
     clear(panel);
     if (!tools.length) {
-      panel.innerHTML = `<div class="empty-state" style="padding:var(--space-4);"><div class="empty-state-icon">${icon('wrench', 26)}</div><div class="empty-state-title">無可用工具</div><div class="empty-state-desc">安裝 opencode 插件以獲得更多工具</div></div>`;
+      panel.innerHTML = `<div class="empty-state tc-pad-space4"><div class="empty-state-icon">${icon('wrench', 26)}</div><div class="empty-state-title">無可用工具</div><div class="empty-state-desc">安裝 opencode 插件以獲得更多工具</div></div>`;
       return;
     }
     tools.forEach(tool => {

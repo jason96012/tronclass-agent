@@ -2042,7 +2042,7 @@ body.logged-in .item { border-radius: 10px; box-shadow: none; }
 <button type="button" aria-pressed="true" data-monitor="results">點名紀錄</button>
 <button type="button" aria-pressed="false" data-monitor="stats">出席統計</button>
 <button type="button" id="historyTools" aria-expanded="false" aria-controls="monitorSearch historyAccountFilter">篩選</button>
-</div><div class="panel rc-stats"><div class="toolbar"><div><h2>出席統計</h2><div class="small" id="attHint">統計所選期間內各課程點名累積成功率，並清楚標示最新一次點名狀態（重啟不會消失）。</div></div><div class="toolbar-right"><select id="attRange" aria-label="統計範圍"><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90" selected>近 90 天</option><option value="0">全部</option></select><button id="attReload" class="secondary" type="button">重新整理</button></div></div><div id="attSummary" class="grid cards" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px;"></div><div id="attBody"></div></div><section class="panel rc-detected"><div class="toolbar"><h2>目前偵測到點名</h2><button id="forceAllRollcall">立即檢查全部</button><button id="resetRollcalls" class="secondary" title="ROLLCALL_FORCE_RESET_V1：結束所有帳號進行中的點名等待（QR／數字／雷達），然後立即重新偵測一次" style="display:none">強制結束並重新偵測</button></div><div id="rollcallDetectedList" class="list"></div></section><section class="panel rc-results"><div class="toolbar"><h2>點名結果</h2><select id="historyAccountFilter" aria-label="篩選帳號"><option value="">全部帳號</option></select></div><div id="monitorSearch"><button id="clearHistoryFilters" type="button">清除篩選</button><input type="search" id="courseQuery" placeholder="搜尋課程或帳號" aria-label="搜尋課程或帳號"><select id="resultKind" aria-label="篩選點名結果"><option value="">全部結果</option><option value="success">成功</option><option value="failed">未成功</option></select></div><div id="rollcallHistoryList" class="list"></div></section></section><section id="view-timetable" class="view"><div class="panel"><div class="toolbar"><div><h2>課表</h2><div class="small">查看課表，按「編輯課表」後可手動輸入。</div></div><div class="toolbar-right"><select id="timetableAccount"></select><button id="ttReload" class="secondary">重新整理</button><button id="ttEdit">編輯課表</button><button id="ttBack" class="secondary hidden-init">返回查看</button></div></div><div id="ttMain"></div></div></section><section id="view-materials" class="view"><div class="panel"><div class="toolbar"><div><h2>教材</h2><div id="filesSummary" class="small">開啟教材雲端硬碟。</div></div><a id="filesLink" class="button" href="/admin/files">打開雲端硬碟</a></div></div></section><section id="view-maintenance" class="view" data-admin-only="1"><div class="panel"><div class="toolbar"><h2>維護</h2><button id="refreshHealth" class="secondary">健康資訊</button></div><pre id="healthBox" class="health-pre">尚未讀取</pre><div class="quick mt12"><a id="logsLink" class="button secondary" href="/admin/activity">登入與檔案紀錄</a><button id="stopAll" class="danger">全部暫停</button></div></div></section></div></main><nav class="mobile-nav protected" id="mobileNav"><button data-view="overview">總覽</button><button data-view="accounts">帳號</button><button data-view="rollcall">點名</button><button data-view="timetable">課表</button><button id="mobileMore">更多</button></nav><div id="mobileSheet" class="mobile-sheet"><div class="sheet"><h3>更多功能</h3><div class="sheet-grid"><a id="mHomework" class="button secondary" href="/admin/homework">作業截止時間</a><a id="mFiles" class="button secondary" href="/admin/files">雲端硬碟</a><a class="button secondary" href="/admin/detection-schedule">點名排程</a><a id="mActivity" class="button secondary" data-admin-only="1" href="/admin/activity">登入/檔案紀錄</a><button id="mRefresh" class="secondary" type="button">重新整理</button><button id="mLogout" class="danger" type="button">登出</button></div></div></div><div id="historyModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div id="historyTitle" class="w760">點名紀錄</div><button id="closeHistory" class="icon">×</button></div><div id="historyBody" class="modal-body"></div></div></div><div id="unattendedModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div id="unattendedTitle" class="w760">未點到名冊</div><button id="closeUnattended" class="icon" type="button">×</button></div><div id="unattendedBody" class="modal-body"></div></div></div><div id="tkuNoticeModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div class="w760">校園網路登入提示</div><button id="closeTkuNotice" class="icon" type="button">×</button></div><div class="modal-body"><p>系統偵測到您目前透過<b>淡江大學校園網路</b>登入本系統。</p><p>為了資安考量，這次登入的工作階段（session）只會維持 <b>1 小時</b>，跟一般登入的 12 小時／7 天效期不同；逾時後系統會要求您重新登入，請留意尚未儲存的操作。</p><div style="margin-top:14px;display:flex;justify-content:flex-end"><button id="tkuNoticeOk" type="button">我知道了</button></div></div></div></div><div id="toast" class="toast"></div>
+</div><div class="panel rc-stats"><div class="toolbar"><div><h2>出席統計</h2><div class="small" id="attHint">統計所選期間內各課程點名累積成功率，並清楚標示最新一次點名狀態（重啟不會消失）。</div></div><div class="toolbar-right"><select id="attRange" aria-label="統計範圍"><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90" selected>近 90 天</option><option value="0">全部</option></select><button id="attReload" class="secondary" type="button">重新整理</button></div></div><div id="attSummary" class="grid cards tc-att-summary"></div><div id="attBody"></div></div><section class="panel rc-detected"><div class="toolbar"><h2>目前偵測到點名</h2><button id="forceAllRollcall">立即檢查全部</button><button id="resetRollcalls" class="secondary tc-hidden" title="ROLLCALL_FORCE_RESET_V1：結束所有帳號進行中的點名等待（QR／數字／雷達），然後立即重新偵測一次">強制結束並重新偵測</button></div><div id="rollcallDetectedList" class="list"></div></section><section class="panel rc-results"><div class="toolbar"><h2>點名結果</h2><select id="historyAccountFilter" aria-label="篩選帳號"><option value="">全部帳號</option></select></div><div id="monitorSearch"><button id="clearHistoryFilters" type="button">清除篩選</button><input type="search" id="courseQuery" placeholder="搜尋課程或帳號" aria-label="搜尋課程或帳號"><select id="resultKind" aria-label="篩選點名結果"><option value="">全部結果</option><option value="success">成功</option><option value="failed">未成功</option></select></div><div id="rollcallHistoryList" class="list"></div></section></section><section id="view-timetable" class="view"><div class="panel"><div class="toolbar"><div><h2>課表</h2><div class="small">查看課表，按「編輯課表」後可手動輸入。</div></div><div class="toolbar-right"><select id="timetableAccount"></select><button id="ttReload" class="secondary">重新整理</button><button id="ttEdit">編輯課表</button><button id="ttBack" class="secondary hidden-init">返回查看</button></div></div><div id="ttMain"></div></div></section><section id="view-materials" class="view"><div class="panel"><div class="toolbar"><div><h2>教材</h2><div id="filesSummary" class="small">開啟教材雲端硬碟。</div></div><a id="filesLink" class="button" href="/admin/files">打開雲端硬碟</a></div></div></section><section id="view-maintenance" class="view" data-admin-only="1"><div class="panel"><div class="toolbar"><h2>維護</h2><button id="refreshHealth" class="secondary">健康資訊</button></div><pre id="healthBox" class="health-pre">尚未讀取</pre><div class="quick mt12"><a id="logsLink" class="button secondary" href="/admin/activity">登入與檔案紀錄</a><button id="stopAll" class="danger">全部暫停</button></div></div></section></div></main><nav class="mobile-nav protected" id="mobileNav"><button data-view="overview">總覽</button><button data-view="accounts">帳號</button><button data-view="rollcall">點名</button><button data-view="timetable">課表</button><button id="mobileMore">更多</button></nav><div id="mobileSheet" class="mobile-sheet"><div class="sheet"><h3>更多功能</h3><div class="sheet-grid"><a id="mHomework" class="button secondary" href="/admin/homework">作業截止時間</a><a id="mFiles" class="button secondary" href="/admin/files">雲端硬碟</a><a class="button secondary" href="/admin/detection-schedule">點名排程</a><a id="mActivity" class="button secondary" data-admin-only="1" href="/admin/activity">登入/檔案紀錄</a><button id="mRefresh" class="secondary" type="button">重新整理</button><button id="mLogout" class="danger" type="button">登出</button></div></div></div><div id="historyModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div id="historyTitle" class="w760">點名紀錄</div><button id="closeHistory" class="icon">×</button></div><div id="historyBody" class="modal-body"></div></div></div><div id="unattendedModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div id="unattendedTitle" class="w760">未點到名冊</div><button id="closeUnattended" class="icon" type="button">×</button></div><div id="unattendedBody" class="modal-body"></div></div></div><div id="tkuNoticeModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div class="w760">校園網路登入提示</div><button id="closeTkuNotice" class="icon" type="button">×</button></div><div class="modal-body"><p>系統偵測到您目前透過<b>淡江大學校園網路</b>登入本系統。</p><p>為了資安考量，這次登入的工作階段（session）只會維持 <b>1 小時</b>，跟一般登入的 12 小時／7 天效期不同；逾時後系統會要求您重新登入，請留意尚未儲存的操作。</p><div class="tc-flex-end-mt14"><button id="tkuNoticeOk" type="button">我知道了</button></div></div></div></div><div id="toast" class="toast"></div>
 <div id="addAccountModal" class="modal-backdrop">
   <div class="modal modal-520">
     <div class="modal-head"><div class="w760">新增帳號</div><button id="closeAddAccount" class="icon" type="button">×</button></div>
@@ -2386,7 +2386,7 @@ function renderAttendance(){
     }else if(uniqueNames.length<=2&&targetList.length<=2){
       var badges=targetList.map(function(u){
         var n=(u.label||u.user_name||u.account_id||'');
-        return '<span class="pill bad" style="margin-right:4px;cursor:pointer;" data-view-unattended="'+cNameEsc+'">'+esc(n)+'</span>';
+        return '<span class="pill bad tc-pill-gap4" data-view-unattended="'+cNameEsc+'">'+esc(n)+'</span>';
       }).join('');
       unHtml=badges;
     }else{
@@ -2398,8 +2398,8 @@ function renderAttendance(){
       }else{
         summaryText=esc(uniqueNames[0])+'、'+esc(uniqueNames[1])+' 等 '+targetList.length+' 人';
       }
-      unHtml='<span class="pill bad" style="margin-right:6px;cursor:pointer;" data-view-unattended="'+cNameEsc+'">'+summaryText+'</span>'+
-        '<button type="button" class="button secondary btn-compact un-btn" style="min-height:30px;padding:0 12px;font-size:12px;cursor:pointer;border-radius:999px;margin-top:4px;" data-view-unattended="'+cNameEsc+'">查看名單</button>';
+      unHtml='<span class="pill bad tc-pill-gap6" data-view-unattended="'+cNameEsc+'">'+summaryText+'</span>'+
+        '<button type="button" class="button secondary btn-compact un-btn tc-un-btn" data-view-unattended="'+cNameEsc+'">查看名單</button>';
     }
 
     var ls=c.latest_session;
@@ -2407,7 +2407,7 @@ function renderAttendance(){
     var classProgHtml='';
 
     if(ls&&ls.timestamp){
-      var lsType=ls.attendance_type?('<span class="small" style="color:var(--muted,#94a3b8)">'+esc(ls.attendance_type)+'</span>'):'';
+      var lsType=ls.attendance_type?('<span class="small tc-muted-text">'+esc(ls.attendance_type)+'</span>'):'';
       var lsBadge='';
       if(ls.total>1){
         var badgeClass=ls.is_all_success?'good':(ls.success>0?'warn':'bad');
@@ -2425,10 +2425,10 @@ function renderAttendance(){
          「有沒有人動手」。 */
       var lsAuto=ls.auto_submitted
         ?'<span class="pill good" title="沒有任何人按按鈕，系統因為班上已有超過 15% 人點名成功而自動送出">系統自動送出</span>'
-        :'<span class="small" style="color:var(--muted,#94a3b8)" title="使用者自己輸入代碼／按下自動讀取或系統演算按鈕送出（或此點名類型本來就沒有自動送出機制）">手動送出</span>';
-      latestHtml='<div style="display:flex;flex-direction:column;gap:3px;">'+
+        :'<span class="small tc-muted-text" title="使用者自己輸入代碼／按下自動讀取或系統演算按鈕送出（或此點名類型本來就沒有自動送出機制）">手動送出</span>';
+      latestHtml='<div class="tc-col-gap3">'+
         '<div><b>'+esc(fmt(ls.timestamp))+'</b></div>'+
-        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'+lsBadge+lsType+lsAuto+'</div>'+
+        '<div class="tc-row-gap6">'+lsBadge+lsType+lsAuto+'</div>'+
         '</div>';
 
       // 班上總點名人數（實到 / 預計）
@@ -2437,28 +2437,28 @@ function renderAttendance(){
         sumClassTotal+=attNumber(ls.class_total);
         var cRate=Number(ls.class_rate||0);
         var cClass=cRate>=90?'good':(cRate>=70?'warn':'bad');
-        classProgHtml='<div style="display:flex;flex-direction:column;gap:3px;">'+
+        classProgHtml='<div class="tc-col-gap3">'+
           '<div><span class="pill '+cClass+'">實到 <b>'+attNumber(ls.class_signed)+'</b> / 預計 <b>'+attNumber(ls.class_total)+'</b> 人</span></div>'+
-          '<div class="small" style="color:var(--muted,#94a3b8)">班級出席率 '+cRate.toFixed(1)+'%</div>'+
+          '<div class="small tc-muted-text">班級出席率 '+cRate.toFixed(1)+'%</div>'+
           '</div>';
       }else{
         sumClassSigned+=attNumber(ls.success);
         sumClassTotal+=attNumber(ls.total);
         var pClass=ls.is_all_success?'good':(ls.success>0?'warn':'bad');
-        classProgHtml='<div style="display:flex;flex-direction:column;gap:3px;">'+
+        classProgHtml='<div class="tc-col-gap3">'+
           '<div><span class="pill '+pClass+'">實到 <b>'+attNumber(ls.success)+'</b> / 預計 <b>'+attNumber(ls.total)+'</b> 人</span></div>'+
-          '<div class="small" style="color:var(--muted,#94a3b8)">監控送出率 '+ls.success_rate.toFixed(1)+'%</div>'+
+          '<div class="small tc-muted-text">監控送出率 '+ls.success_rate.toFixed(1)+'%</div>'+
           '</div>';
       }
     }else{
       latestHtml=esc(fmt(c.last_at));
-      classProgHtml='<span class="small" style="color:var(--muted,#94a3b8)">-</span>';
+      classProgHtml='<span class="small tc-muted-text">-</span>';
     }
 
     /* ATT_STATS_MOBILE_CARDS_V1（fix76）：每格都帶 data-label，手機版摺成卡片時才看得到欄位名。 */
     /* ATT_STATS_AUTO_MANUAL_V1：累積點名次數下方加一行「自動 X・手動 Y」，
        兩者加總必定等於上面的次數（見 db::rollcalls::aggregate_courses）。 */
-    var autoManualHtml='<div class="small" style="color:var(--muted,#94a3b8)">自動 '+attNumber(c.auto_count)+'・手動 '+attNumber(c.manual_count)+'</div>';
+    var autoManualHtml='<div class="small tc-muted-text">自動 '+attNumber(c.auto_count)+'・手動 '+attNumber(c.manual_count)+'</div>';
     return '<tr><td data-label="課程"><b>'+esc(c.course_name||'-')+'</b></td>'+
       '<td data-label="累積點名">'+attNumber(c.total)+autoManualHtml+'</td>'+
       '<td data-label="成功">'+attNumber(c.success)+'</td>'+
@@ -2478,24 +2478,24 @@ function renderAttendance(){
   var attMoreCount=courses.length-attShownCount;
   var attToggleHtml='';
   if(attMoreCount>0){
-    attToggleHtml='<div class="small mt12" style="text-align:center">共 '+courses.length+' 門課程・顯示前 '+attShownCount+' 門'+
-      '<div style="margin-top:8px"><button id="attCoursesMoreBtn" type="button" class="button secondary" style="min-height:40px;padding:0 20px;border-radius:999px;cursor:pointer;">顯示更多（還有 '+attMoreCount+' 門）</button></div></div>';
+    attToggleHtml='<div class="small mt12 tc-text-center">共 '+courses.length+' 門課程・顯示前 '+attShownCount+' 門'+
+      '<div class="tc-mt8"><button id="attCoursesMoreBtn" type="button" class="button secondary tc-att-more-btn">顯示更多（還有 '+attMoreCount+' 門）</button></div></div>';
   }else if(courses.length>ATT_COURSES_PAGE){
-    attToggleHtml='<div class="small mt12" style="text-align:center">已顯示全部 '+courses.length+' 門課程'+
-      '<div style="margin-top:8px"><button id="attCoursesCollapseBtn" type="button" class="button secondary" style="min-height:40px;padding:0 20px;border-radius:999px;cursor:pointer;">收合（只顯示前 '+ATT_COURSES_PAGE+' 門）</button></div></div>';
+    attToggleHtml='<div class="small mt12 tc-text-center">已顯示全部 '+courses.length+' 門課程'+
+      '<div class="tc-mt8"><button id="attCoursesCollapseBtn" type="button" class="button secondary tc-att-more-btn">收合（只顯示前 '+ATT_COURSES_PAGE+' 門）</button></div></div>';
   }
 
   var overallSuccessRate=sumTotal>0?(sumSuccess/sumTotal*100):100;
   var overallClassRate=sumClassTotal>0?(sumClassSigned/sumClassTotal*100):100;
 
-  var tfootHtml='<tfoot><tr style="font-weight:650;border-top:2px solid var(--border,#334155);background:var(--card-bg-subtle,rgba(255,255,255,0.03));">'+
+  var tfootHtml='<tfoot><tr class="tc-att-tfoot">'+
     '<td data-label="課程"><b>全課程彙總 ('+courses.length+' 門)</b></td>'+
-    '<td data-label="累積點名">'+sumTotal+'<div class="small" style="color:var(--muted,#94a3b8)">自動 '+sumAuto+'・手動 '+sumManual+'</div></td>'+
+    '<td data-label="累積點名">'+sumTotal+'<div class="small tc-muted-text">自動 '+sumAuto+'・手動 '+sumManual+'</div></td>'+
     '<td data-label="成功">'+sumSuccess+'</td>'+
     '<td data-label="未成功">'+sumFailed+'</td>'+
     '<td data-label="累積成功率"><span class="pill '+attRateClass(overallSuccessRate)+'">'+overallSuccessRate.toFixed(1)+'%</span></td>'+
-    '<td data-label="最新一次點名"><span class="small" style="color:var(--muted,#94a3b8)">最新各課點名彙總</span></td>'+
-    '<td data-label="最後班上總點名人數"><span class="pill '+attRateClass(overallClassRate)+'">實到 <b>'+sumClassSigned+'</b> / 預計 <b>'+sumClassTotal+'</b> 人</span><div class="small" style="color:var(--muted,#94a3b8)">全班平均 '+overallClassRate.toFixed(1)+'%</div></td>'+
+    '<td data-label="最新一次點名"><span class="small tc-muted-text">最新各課點名彙總</span></td>'+
+    '<td data-label="最後班上總點名人數"><span class="pill '+attRateClass(overallClassRate)+'">實到 <b>'+sumClassSigned+'</b> / 預計 <b>'+sumClassTotal+'</b> 人</span><div class="small tc-muted-text">全班平均 '+overallClassRate.toFixed(1)+'%</div></td>'+
     '<td data-label="誰沒有點到名">'+(sumLatestFailed===0?'<span class="pill good">全員到齊</span>':('<span class="pill bad">共 '+sumLatestFailed+' 筆未到（各課最新一次）</span>'))+'</td>'+
     '</tr></tfoot>';
 
@@ -2537,7 +2537,7 @@ function openUnattendedModal(courseName){
     }
 
     if(!course){
-      if(body)body.innerHTML='<div class="empty" style="padding:20px;text-align:center;">找不到「'+esc(courseNameStr||'該課程')+'」的點名資料。</div>';
+      if(body)body.innerHTML='<div class="empty tc-empty-pad">找不到「'+esc(courseNameStr||'該課程')+'」的點名資料。</div>';
       modal.classList.add('visible');
       modal.style.display='flex';
       return;
@@ -2552,24 +2552,24 @@ function openUnattendedModal(courseName){
     if(ls&&ls.timestamp){
       var classInfoBanner='';
       if(ls.class_total&&ls.class_total>0){
-        classInfoBanner='<div class="small" style="margin-bottom:10px;padding:8px 12px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.2);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">'+
+        classInfoBanner='<div class="small tc-att-banner">'+
           '<span>最後班上總點名人數：預計 <b>'+attNumber(ls.class_total)+'</b> 人 ｜ 實際點到 <b>'+attNumber(ls.class_signed)+'</b> 人</span>'+
           '<span class="pill good">班級出席率 '+Number(ls.class_rate||0).toFixed(1)+'%</span>'+
           '</div>';
       }
-      html+='<div style="margin-bottom:16px;">'+
-        '<div style="font-weight:750;font-size:14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">'+
+      html+='<div class="tc-mb16">'+
+        '<div class="tc-att-heading">'+
           '<span>最新一次點名 ('+esc(fmt(ls.timestamp))+')</span>'+
           '<span class="pill '+(ls.is_all_success?'good':'bad')+'">'+(ls.is_all_success?'全數點到':('本次未點到 '+(latestUn.length||ls.failed)+' 人'))+'</span>'+
         '</div>'+classInfoBanner;
       if(latestUn.length===0){
-        html+='<div class="small" style="color:var(--ok,#16a34a);padding:6px 0;font-weight:650;">🎉 本次點名全員皆成功簽到！</div>';
+        html+='<div class="small tc-ok-text">🎉 本次點名全員皆成功簽到！</div>';
       }else{
-        html+='<div class="list" style="display:flex;flex-direction:column;gap:8px;">'+
+        html+='<div class="list tc-col-gap8">'+
           latestUn.map(function(u){
-            return '<div class="item" style="padding:10px 12px;background:var(--soft,rgba(0,0,0,.04));border-radius:12px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line2,#e2e8f0);">'+
-              '<div><b>'+esc(u.label||u.user_name||u.account_id)+'</b> <span class="small" style="color:var(--muted,#64748b);">('+esc(u.username||u.account_id)+')</span></div>'+
-              (u.last_result?'<span class="pill bad" style="font-size:11px;">'+esc(u.last_result)+'</span>':'<span class="pill bad">未成功</span>')+
+            return '<div class="item tc-att-item">'+
+              '<div><b>'+esc(u.label||u.user_name||u.account_id)+'</b> <span class="small tc-muted-text-647">('+esc(u.username||u.account_id)+')</span></div>'+
+              (u.last_result?'<span class="pill bad tc-text-11">'+esc(u.last_result)+'</span>':'<span class="pill bad">未成功</span>')+
             '</div>';
           }).join('')+
         '</div>';
@@ -2579,22 +2579,22 @@ function openUnattendedModal(courseName){
 
     if(allUn.length>0){
       html+='<div>'+
-        '<div style="font-weight:750;font-size:14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">'+
+        '<div class="tc-att-heading">'+
           '<span>期間累積未點到名單 (共 '+allUn.length+' 人)</span>'+
-          '<span class="small" style="color:var(--muted,#64748b);">依失敗次數排序</span>'+
+          '<span class="small tc-muted-text-647">依失敗次數排序</span>'+
         '</div>'+
-        '<div class="list" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch;">'+
+        '<div class="list tc-col-gap8-scroll">'+
           allUn.map(function(u){
-            return '<div class="item" style="padding:10px 12px;background:var(--soft,rgba(0,0,0,.04));border-radius:12px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line2,#e2e8f0);">'+
-              '<div><b>'+esc(u.label||u.user_name||u.account_id)+'</b> <span class="small" style="color:var(--muted,#64748b);">('+esc(u.username||u.account_id)+')</span></div>'+
-              '<div style="text-align:right;"><span class="pill warn">累計失敗 '+attNumber(u.failed_count)+' 次</span>'+
-              (u.last_result?'<div class="small" style="color:var(--muted,#94a3b8);font-size:11px;margin-top:2px;">'+esc(u.last_result)+'</div>':'')+
+            return '<div class="item tc-att-item">'+
+              '<div><b>'+esc(u.label||u.user_name||u.account_id)+'</b> <span class="small tc-muted-text-647">('+esc(u.username||u.account_id)+')</span></div>'+
+              '<div class="tc-text-right"><span class="pill warn">累計失敗 '+attNumber(u.failed_count)+' 次</span>'+
+              (u.last_result?'<div class="small tc-muted-11">'+esc(u.last_result)+'</div>':'')+
               '</div></div>';
           }).join('')+
         '</div>'+
       '</div>';
     }else if(!ls||latestUn.length===0){
-      html+='<div class="empty" style="padding:20px;text-align:center;">此課程在該期間內沒有任何未點到紀錄。</div>';
+      html+='<div class="empty tc-empty-pad">此課程在該期間內沒有任何未點到紀錄。</div>';
     }
 
     if(body)body.innerHTML=html;
@@ -2837,7 +2837,7 @@ if(v==='materials'){location.href=withToken('/admin/files');return}document.quer
 (function(){var VIEWS={overview:1,accounts:1,rollcall:1,maintenance:1};
   window.addEventListener('hashchange',function(){var v=(location.hash||'').replace(/^#/,'');
     if(!VIEWS[v])return; if(location.pathname!=='/admin'&&location.pathname!=='/admin/'&&location.pathname!=='/admin/dashboard')return;
-    if(typeof switchView==='function')switchView(v)});})();qb('logoutBtn').onclick=function(){if(window.tronAuth&&window.tronAuth.logout)window.tronAuth.logout()};qb('refreshAll').onclick=loadStatus;qb('forceAll').onclick=()=>doAction('force');qb('reauthAll').onclick=()=>doAction('reauth');qb('startAll').onclick=()=>doAction('start');qb('forceAllRollcall').onclick=()=>{doAction('force').then(()=>setTimeout(()=>refreshAttendance(true),4000))};if(q('resetRollcalls')){if(document.documentElement.getAttribute('data-admin')==='1')q('resetRollcalls').style.display='';q('resetRollcalls').onclick=resetAllRollcalls};qb('attReload').onclick=()=>refreshAttendance(true);if(q('attRange'))q('attRange').onchange=()=>{attCoursesShown=ATT_COURSES_PAGE;refreshAttendance(true)};if(q('historyAccountFilter'))q('historyAccountFilter').onchange=()=>{historyShown=historyStep();renderRollcall()};qb('stopAll').onclick=()=>doAction('stop');q('accountSearch').oninput=renderAccounts;
+    if(typeof switchView==='function')switchView(v)});})();qb('logoutBtn').onclick=function(){if(window.tronAuth&&window.tronAuth.logout)window.tronAuth.logout()};qb('refreshAll').onclick=loadStatus;qb('forceAll').onclick=()=>doAction('force');qb('reauthAll').onclick=()=>doAction('reauth');qb('startAll').onclick=()=>doAction('start');qb('forceAllRollcall').onclick=()=>{doAction('force').then(()=>setTimeout(()=>refreshAttendance(true),4000))};if(q('resetRollcalls')){if(document.documentElement.getAttribute('data-admin')==='1')q('resetRollcalls').classList.remove('tc-hidden');q('resetRollcalls').onclick=resetAllRollcalls};qb('attReload').onclick=()=>refreshAttendance(true);if(q('attRange'))q('attRange').onchange=()=>{attCoursesShown=ATT_COURSES_PAGE;refreshAttendance(true)};if(q('historyAccountFilter'))q('historyAccountFilter').onchange=()=>{historyShown=historyStep();renderRollcall()};qb('stopAll').onclick=()=>doAction('stop');q('accountSearch').oninput=renderAccounts;
 if(q('quickPromoteAdminBtn')){
     qb('quickPromoteAdminBtn').onclick = async function(){
       var id = prompt('請輸入要設為管理員的帳號 ID：');

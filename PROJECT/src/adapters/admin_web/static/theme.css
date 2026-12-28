@@ -1253,3 +1253,66 @@ html body[data-section=files] .sidebar .nav #tcLauncher:hover{background:var(--t
 /* PHASE 4.6：原先這裡有一條 `html body:has(#go) #go{...}` 的全域 hack 專門幫 health 的
    前往按鈕上色，深色模式拿到淺色 tint（#eeecfa）而失效；已移回 workspace/pages/health.css，
    改吃 DS token。 */
+
+/* P0_CSP_STYLE_ATTR_V1：取代應用程式自己產生的 inline style 屬性。
+   正式 CSP 的 style-src-attr 階段策略會把 style="…" 回報為違規
+   （Report-Only），寫死在字串裡的固定樣式改用這些工具類別後，
+   不必放寬任何 CSP；數值來自伺服器的字串也能保持原樣。值與改寫前的
+   style 屬性逐字相同，版面行為不變。 */
+.tc-hidden{display:none!important}
+.tc-m0{margin:0}
+.tc-mt6{margin-top:6px}
+.tc-mt8{margin-top:8px}
+.tc-mt10{margin-top:10px}
+.tc-mt12{margin-top:12px}
+.tc-mt14{margin-top:14px}
+.tc-mb16{margin-bottom:16px}
+.tc-text-center{text-align:center}
+.tc-text-right{text-align:right}
+.tc-text-11{font-size:11px}
+.tc-width-auto{width:auto}
+.tc-min-width-190{min-width:190px}
+.tc-flex-end-mt14{margin-top:14px;display:flex;justify-content:flex-end}
+.tc-muted-text{color:var(--muted,#94a3b8)}
+.tc-muted-text-647{color:var(--muted,#64748b)}
+.tc-muted-11{color:var(--muted,#94a3b8);font-size:11px;margin-top:2px}
+.tc-ok-text{color:var(--ok,#16a34a);padding:6px 0;font-weight:650}
+.tc-col-gap3{display:flex;flex-direction:column;gap:3px}
+.tc-col-gap8{display:flex;flex-direction:column;gap:8px}
+.tc-col-gap8-scroll{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tc-row-gap6{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tc-empty-pad{padding:20px;text-align:center}
+.tc-scroll-list{max-height:15rem;overflow:auto}
+.grid.cards.tc-att-summary{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.tc-pill-gap4{margin-right:4px;cursor:pointer}
+.tc-pill-gap6{margin-right:6px;cursor:pointer}
+.tc-un-btn{min-height:30px;padding:0 12px;font-size:12px;cursor:pointer;border-radius:999px;margin-top:4px}
+.tc-att-more-btn{min-height:40px;padding:0 20px;border-radius:999px;cursor:pointer}
+.tc-att-tfoot{font-weight:650;border-top:2px solid var(--border,#334155);background:var(--card-bg-subtle,rgba(255,255,255,0.03))}
+.tc-att-banner{margin-bottom:10px;padding:8px 12px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.2);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.tc-att-heading{font-weight:750;font-size:14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.tc-att-item{padding:10px 12px;background:var(--soft,rgba(0,0,0,.04));border-radius:12px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line2,#e2e8f0)}
+.tc-modal-card{width:min(420px,100%);max-height:min(86dvh,640px);overflow:auto;background:#fff;color:#172033;border-radius:22px;padding:20px 16px 14px;box-shadow:0 24px 70px rgba(15,23,42,.4);box-sizing:border-box}
+.tc-sheet-card{width:min(440px,100%);background:#fff;color:#172033;border-radius:22px;padding:20px 16px 14px;box-shadow:0 24px 70px rgba(15,23,42,.35)}
+.tc-modal-title{margin:0 0 8px;font-size:18px;font-weight:900}
+.tc-modal-desc{margin:0 0 12px;font-size:13px;line-height:1.5;color:#64748b;font-weight:700}
+.tc-modal-desc-lg{margin:0 0 10px;font-size:12px;color:#64748b;font-weight:700}
+.tc-modal-note{margin:0 0 14px;font-size:14px;line-height:1.55;color:#475569;font-weight:650}
+.tc-form-label{display:block;font-size:12px;font-weight:800;color:#64748b;margin:10px 0 6px}
+.tc-form-label-first{display:block;font-size:12px;font-weight:800;color:#64748b;margin:8px 0 6px}
+.tc-form-input{width:100%;min-height:46px;border-radius:14px;border:1px solid #dbe3ef;background:#f8fafc;padding:0 12px;font-size:16px;box-sizing:border-box}
+.tc-form-status{min-height:18px;margin:10px 0 0;font-size:13px;font-weight:800;color:#64748b}
+.tc-form-actions{display:flex;gap:8px;margin-top:14px}
+.tc-form-row{display:flex;gap:8px}
+.tc-btn-flex-gray{flex:1;min-height:46px;border:0;border-radius:14px;background:#e2e8f0;font-size:15px;font-weight:850}
+.tc-btn-flex-gray-compact{flex:1;min-height:46px;border:0;border-radius:14px;background:#e2e8f0;font-weight:850}
+.tc-btn-flex-blue{flex:1;min-height:46px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-size:15px;font-weight:850}
+.tc-btn-flex-blue-compact{flex:1;min-height:46px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-weight:850}
+.tc-m0-right{margin:0;text-align:right}
+.tc-label-inline{gap:8px;align-items:center;margin:0}
+.tc-modal-layer{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px 16px;box-sizing:border-box;background:rgba(15,23,42,.55);z-index:2147483647;-webkit-overflow-scrolling:touch}
+.tc-toast-fixed{z-index:2147483647;position:fixed;left:50%;bottom:110px;transform:translateX(-50%)}
+.tc-status-error{color:#b91c1c}
+.tc-status-ok{color:#15803d}
+.tc-status-neutral{color:#64748b}
+.tc-pad-space4{padding:var(--space-4)}

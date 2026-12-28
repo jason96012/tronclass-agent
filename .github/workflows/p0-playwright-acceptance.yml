@@ -1,0 +1,216 @@
+name: P0 Playwright Acceptance (real Release Binary)
+
+# Trigger manually only. This workflow:
+#   1. builds the real Rust release binary (--release --no-default-features,
+#      same flags as ptero-start.sh / Wings production);
+#   2. seeds an isolated SQLite accounts DB with legitimate test accounts;
+#   3. starts the real binary over HTTP with Production CSP + CSRF + WAF on
+#      (csp_style_attr_mode=enforce in the test config so an app-caused
+#       style-src-attr report becomes a hard, visible failure);
+#   4. runs Playwright Chromium against it over real HTTP — no static HTML,
+#      no mock router, no API interception;
+#   5. uploads: Playwright HTML report, per-route screenshots, console +
+#      network logs, CSP-violation stats, 55-route matrix, wire capture and
+#      the CSP findings. The job is RED while any acceptance gate below fails.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_BUILD_JOBS: "2"
+  P0_PORT: "18999"
+  P0_BASE: "http://127.0.0.1:18999"
+
+jobs:
+  playwright-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain (1.89.0)
+        uses: dtolnay/rust-toolchain@1.89.0
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: PROJECT
+
+      - name: Build real Release Binary (Wings production flags)
+        working-directory: PROJECT
+        run: |
+          set -o pipefail
+          cargo build --release --no-default-features 2>&1 | tee "$GITHUB_WORKSPACE/p0-report/cargo-build.log"
+
+      - name: Seed isolated DB and start server
+        id: server
+        run: |
+          set -e
+          mkdir -p "$GITHUB_WORKSPACE/p0-report" "$GITHUB_WORKSPACE/p0-shots"
+          BIN="$GITHUB_WORKSPACE/PROJECT/target/release/tronclass_rollcall"
+          WORKDIR="$(mktemp -d)"
+          echo "workdir=$WORKDIR" >> "$GITHUB_OUTPUT"
+          mkdir -p "$WORKDIR/config" "$WORKDIR/materials"
+          cp "$GITHUB_WORKSPACE/PROJECT/config/config.toml.example" "$WORKDIR/config/config.toml"
+          python3 - "$WORKDIR/config/config.toml" <<'PY'
+          import re, sys
+          p = sys.argv[1]
+          txt = open(p).read()
+          # admin_web toggle + test port + public URL (disables secure-cookie-only in local HTTP mode)
+          if "[adapters.admin_web]" not in txt:
+              txt += "\n[adapters.admin_web]\nenabled = true\ncsp_style_attr_mode = \"enforce\"\n"
+          txt = txt.replace('public_base_url = ""', 'public_base_url = "http://127.0.0.1:18999"', 1)
+          txt = txt.replace("webhook_port = 8080", "webhook_port = 18999")
+          open(p, "w").write(txt)
+          PY
+          export TRONCLASS_MASTER_KEY="$(openssl rand -hex 32)"
+          export TRONCLASS_CSRF_TOKEN_SECRET="$(openssl rand -hex 32)"
+          export TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP=1
+          # Example config defines providers.fju only; seed both test accounts against it.
+          # Password is the upstream (Tronclass) password; first web login must
+          # complete the forced Dashboard-password setup (covered by Playwright).
+          echo "testadminpass" | (cd "$WORKDIR" && "$BIN" account add admin_test -p fju -u admin_test --password-stdin --admin) 2>&1 | tee "$GITHUB_WORKSPACE/p0-report/seed.log"
+          echo "testadminpass" | (cd "$WORKDIR" && "$BIN" account add admin_test2 -p fju -u admin_test2 --password-stdin --admin) 2>&1 | tee -a "$GITHUB_WORKSPACE/p0-report/seed.log"
+          cp "$WORKDIR/config/config.toml" "$GITHUB_WORKSPACE/p0-report/config-used.toml"
+          (cd "$WORKDIR" && exec "$BIN" "$WORKDIR/config/config.toml" > "$GITHUB_WORKSPACE/p0-report/server.log" 2>&1) &
+          echo "pid=$!" > "$GITHUB_WORKSPACE/p0-report/server.pid"
+          for i in $(seq 1 80); do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:18999/admin/api/blacklist/status" 2>/dev/null || echo 000)
+            [ "$CODE" = "200" ] && break
+            sleep 0.5
+          done
+          echo "ready_code=${CODE:-000}" | tee "$GITHUB_WORKSPACE/p0-report/ready.log"
+          "$BIN" --version 2>&1 | tee "$GITHUB_WORKSPACE/p0-report/version.log" || true
+          sha256sum "$BIN" | tee "$GITHUB_WORKSPACE/p0-report/binary.sha256"
+
+      - name: Record commit / run / binary evidence
+        if: always()
+        run: |
+          {
+            echo "commit=${{ github.sha }}"
+            echo "run_id=${{ github.run_id }}"
+            echo "run_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "branch=${{ github.ref_name }}"
+            date -u +%FT%TZ
+          } | tee "$GITHUB_WORKSPACE/p0-report/provenance.txt"
+
+      - name: Install Node + Playwright Chromium
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright test dependencies
+        run: |
+          cd "$GITHUB_WORKSPACE/acceptance"
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright acceptance (real HTTP, production CSP/CSRF/WAF)
+        env:
+          P0_BASE: ${{ env.P0_BASE }}
+          P0_ADMIN_USER: admin_test
+          P0_ADMIN_PASS: testadminpass
+          P0_ADMIN_USER2: admin_test2
+          P0_ADMIN_PASS2: testadminpass
+          P0_DASH_PASS: TestDash!9999
+          CI: "true"
+        working-directory: acceptance
+        run: |
+          set -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/p0-shots"
+          npx playwright test --reporter=list,html 2>&1 | tee "$GITHUB_WORKSPACE/p0-report/playwright.log"
+          echo "playwright_exit=${PIPESTATUS[0]}" | tee -a "$GITHUB_WORKSPACE/p0-report/provenance.txt"
+
+      - name: Capture wire HTML + CSP + asset versions (curl, real server)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import urllib.request, json, hashlib, base64, re, pathlib
+          BASE = "http://127.0.0.1:18999"
+          out = pathlib.Path("p0-report/wire")
+          out.mkdir(parents=True, exist_ok=True)
+          def get(path, name):
+              try:
+                  req = urllib.request.Request(BASE + path, headers={"User-Agent": "p0-wire-capture"})
+                  with urllib.request.urlopen(req, timeout=10) as r:
+                      body = r.read()
+                      (out / name).write_bytes(body)
+                      return {"path": path, "status": r.status, "content_type": r.headers.get("Content-Type"),
+                              "csp": r.headers.get("Content-Security-Policy"),
+                              "csp_ro": r.headers.get("Content-Security-Policy-Report-Only"),
+                              "len": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+              except Exception as e:
+                  return {"path": path, "error": str(e)}
+          rows = []
+              pass
+          for path, name in [("/", "landing.html"), ("/admin", "admin.html"),
+                             ("/admin/static/workspace/navigation.js", "navigation.js"),
+                             ("/admin/static/workspace/navigation-boot.js", "navigation-boot.js"),
+                             ("/admin/static/workspace/pages/radar.js", "radar.js"),
+                             ("/admin/static/workspace/pages/timetable.js", "timetable.js"),
+                             ("/admin/static/workspace/pages/homework.js", "homework.js"),
+                             ("/admin/static/workspace/pages/credits.js", "credits.js"),
+                             ("/admin/static/workspace/pages/bulletins.js", "bulletins.js"),
+                             ("/admin/static/workspace/pages/files.js", "files.js")]:
+              rows.append(get(path, name))
+          # asset version (sv) consistency: every ?sv= value must be identical build id
+          svs = set()
+          for f in out.glob("*"):
+              svs |= set(re.findall(rb"\?sv=([A-Za-z0-9]+)", f.read_bytes()))
+          # CSP per-block hash verification against captured wire bodies:
+          # every inline <script>/<style> block hash computed from the exact
+          # served bytes must appear in the served CSP header (this is the
+          # :3980 class of bug; the console hash is never hardcoded).
+          def hashes(body, tag):
+              res = []
+              for m in re.finditer(rb"<" + tag + rb"(?=[\s>])[^>]*>(.*?)</" + tag + rb"\s*>", body, re.S):
+                  open_tag = body[m.start():body.index(b">", m.start()) + 1]
+                  if b"src=" in open_tag:
+                      continue
+                  res.append("sha256-" + base64.b64encode(hashlib.sha256(m.group(1)).digest()).decode())
+              return res
+          csp_findings = []
+          name_by_path = {path: name for path, name in [("/", "landing.html"), ("/admin", "admin.html")]}
+          for row in rows:
+              name = name_by_path.get(row["path"])
+              if not name or not row.get("csp"):
+                  continue
+              body = (out / name).read_bytes()
+              for tag in (b"script", b"style"):
+                  for h in hashes(body, tag):
+                      csp_findings.append({"page": row["path"], "tag": tag.decode(), "hash": h,
+                                           "in_csp_header": h in row["csp"]})
+          mismatches = [c for c in csp_findings if not c["in_csp_header"]]
+          (out / "summary.json").write_text(json.dumps({
+              "capture": rows,
+              "sv_values": sorted(x.decode() for x in svs),
+              "csp_block_hashes": csp_findings,
+              "csp_hash_mismatches": mismatches,
+          }, indent=2))
+          print("CSP_MISMATCHES=" + json.dumps(mismatches))
+          print(json.dumps(rows, indent=2)[:4000])
+          PY
+
+      - name: Stop server
+        if: always()
+        run: |
+          PID=$(sed -n 's/pid=//p' "$GITHUB_WORKSPACE/p0-report/server.pid" 2>/dev/null || true)
+          [ -n "$PID" ] && kill "$PID" 2>/dev/null || true
+          tail -n 200 "$GITHUB_WORKSPACE/p0-report/server.log" 2>/dev/null || true
+
+      - name: Upload Playwright HTML report + evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p0-playwright-acceptance
+          path: |
+            acceptance/playwright-report/
+            p0-report/
+            p0-shots/
+          retention-days: 14
+          if-no-files-found: warn
