@@ -2386,7 +2386,7 @@ function renderAttendance(){
     }else if(uniqueNames.length<=2&&targetList.length<=2){
       var badges=targetList.map(function(u){
         var n=(u.label||u.user_name||u.account_id||'');
-        return '<span class="pill bad" style="margin-right:4px;cursor:pointer;" data-view-unattended="'+cNameEsc+'" onclick="window.openUnattendedModal&&window.openUnattendedModal(\''+cNameArg+'\');return false;">'+esc(n)+'</span>';
+        return '<span class="pill bad" style="margin-right:4px;cursor:pointer;" data-view-unattended="'+cNameEsc+'">'+esc(n)+'</span>';
       }).join('');
       unHtml=badges;
     }else{
@@ -2398,8 +2398,8 @@ function renderAttendance(){
       }else{
         summaryText=esc(uniqueNames[0])+'、'+esc(uniqueNames[1])+' 等 '+targetList.length+' 人';
       }
-      unHtml='<span class="pill bad" style="margin-right:6px;cursor:pointer;" data-view-unattended="'+cNameEsc+'" onclick="window.openUnattendedModal&&window.openUnattendedModal(\''+cNameArg+'\');return false;">'+summaryText+'</span>'+
-        '<button type="button" class="button secondary btn-compact un-btn" style="min-height:30px;padding:0 12px;font-size:12px;cursor:pointer;border-radius:999px;margin-top:4px;" data-view-unattended="'+cNameEsc+'" onclick="window.openUnattendedModal&&window.openUnattendedModal(\''+cNameArg+'\');return false;">查看名單</button>';
+      unHtml='<span class="pill bad" style="margin-right:6px;cursor:pointer;" data-view-unattended="'+cNameEsc+'">'+summaryText+'</span>'+
+        '<button type="button" class="button secondary btn-compact un-btn" style="min-height:30px;padding:0 12px;font-size:12px;cursor:pointer;border-radius:999px;margin-top:4px;" data-view-unattended="'+cNameEsc+'">查看名單</button>';
     }
 
     var ls=c.latest_session;
