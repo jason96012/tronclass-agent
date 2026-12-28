@@ -67,9 +67,8 @@ jobs:
           import re, sys
           p = sys.argv[1]
           txt = open(p).read()
-          if "[adapters.line]" in txt:
-              txt = re.sub(r'(\[adapters\.line\][\s\S]*?)enabled\s*=\s*false', r'\1enabled = true', txt, count=1)
-              txt = re.sub(r'(\[adapters\.line\][\s\S]*?)webhook_port\s*=\s*\d+', r'\1webhook_port = 18999', txt, count=1)
+          txt = txt.replace("enabled = false\nchannel_secret", "enabled = true\nchannel_secret")
+          txt = txt.replace("webhook_port = 8080", "webhook_port = 18999")
           open(p, "w").write(txt)
           PY
 
