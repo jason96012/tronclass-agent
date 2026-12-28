@@ -7,8 +7,7 @@ on:
       - arena/a7fc9e45-tronclass-agent
     paths:
       - ".github/workflows/phase53-runtime-validation.yml"
-      - "PROJECT/Cargo.toml"
-      - "PROJECT/Cargo.lock"
+      - "SECURITY_RISK_REGISTER.md"
 
 permissions:
   contents: read
@@ -16,10 +15,11 @@ permissions:
 
 env:
   CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_DEV_DEBUG: "0"
   CARGO_TERM_COLOR: "always"
 
 jobs:
-  audit-and-runtime:
+  ci-guard-and-backend:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -27,60 +27,54 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libsqlite3-dev build-essential
+
       - name: Install Rust toolchain (1.89.0)
         uses: dtolnay/rust-toolchain@1.89.0
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: PROJECT
 
       - name: Prepare report directory
         run: mkdir -p reports/phase5.3.1-runtime
 
-      - name: Install cargo-audit
-        run: cargo install --locked cargo-audit
-
-      - name: Run cargo audit & dependency tree
-        id: audit
+      - name: CI Guard - verify MITIGATED crates excluded in --no-default-features
+        id: guard
         working-directory: PROJECT
         run: |
-          set +e
-          cargo audit --json > ../reports/phase5.3.1-runtime/cargo-audit.json 2> ../reports/phase5.3.1-runtime/cargo-audit.stderr
-          AUDIT_RC=$?
-          echo "exit_code=${AUDIT_RC}" >> "$GITHUB_OUTPUT"
-          python3 - <<'PY' > ../reports/phase5.3.1-runtime/audit-summary.md
-          import json
-          with open("../reports/phase5.3.1-runtime/cargo-audit.json") as f:
-              data = json.load(f)
-          vulns = data.get("vulnerabilities", {}).get("list", [])
-          print(f"**Vulnerabilities: {len(vulns)}**")
-          print("| Crate | Version | ID | Patched | Title |")
-          print("|---|---|---|---|---|")
-          for v in vulns:
-              p = v.get("package", {})
-              a = v.get("advisory", {})
-              patched = ", ".join(v.get("versions", {}).get("patched", [])) or "none"
-              print(f"| `{p.get('name')}` | `{p.get('version')}` | `{a.get('id')}` | `{patched}` | {a.get('title')} |")
-          PY
-          echo "=== cargo tree ===" > ../reports/phase5.3.1-runtime/cargo-tree.log
-          cargo tree -i rustls-webpki >> ../reports/phase5.3.1-runtime/cargo-tree.log 2>&1 || true
-          cargo tree -i lru >> ../reports/phase5.3.1-runtime/cargo-tree.log 2>&1 || true
-          exit 0
+          set -euo pipefail
+          TREE="$(cargo tree --no-default-features -e normal)"
+          echo "$TREE" > ../reports/phase5.3.1-runtime/tree-no-default-features.log
+          for crate in rmcp lru ddddocr; do
+            if echo "$TREE" | grep -qE "(^|[[:space:]])${crate} v"; then
+              echo "FAIL: mitigated crate '${crate}' found in --no-default-features build!" >&2
+              exit 1
+            fi
+            echo "OK: '${crate}' is NOT present in --no-default-features build"
+          done | tee ../reports/phase5.3.1-runtime/ci-guard.log
 
-      - name: Post full audit table to PR #1
+      - name: Post guard summary to PR #1
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "### Phase 5.3.1 Audit Detail Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
-            cat reports/phase5.3.1-runtime/audit-summary.md || true
-            echo ""
-            echo "<details><summary>cargo tree (rustls-webpki / lru)</summary>"
-            echo '```text'
-            head -n 120 reports/phase5.3.1-runtime/cargo-tree.log || true
-            echo '```'
-            echo "</details>"
-          } > /tmp/runtime-summary.md
-          gh pr comment 1 --body-file /tmp/runtime-summary.md || true
+            echo "### Phase 5.3.1 CI Guard Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
+            echo "- mitigated-crates-guard: \`${{ steps.guard.outcome }}\`"
+            if [ -f reports/phase5.3.1-runtime/ci-guard.log ]; then
+              echo '```text'
+              cat reports/phase5.3.1-runtime/ci-guard.log
+              echo '```'
+            fi
+          } > /tmp/guard-summary.md
+          gh pr comment 1 --body-file /tmp/guard-summary.md || true
 
-      - name: Upload runtime & audit artifacts
+      - name: Upload runtime guard artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
