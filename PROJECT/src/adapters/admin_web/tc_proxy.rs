@@ -670,7 +670,7 @@ async fn tc_proxy_core(
                     upstream_method,
                     &url,
                     headers,
-                    &cooki_value,
+                    &cookie_value,
                     csrf_token.as_deref(),
                     &body,
                 )
