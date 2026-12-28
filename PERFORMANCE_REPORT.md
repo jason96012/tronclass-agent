@@ -4,28 +4,35 @@
 
 ## 1. 獨立服務效能比較（Webhook vs 完整 `admin_web`）
 
-| 指標 | Line Webhook（Run `52278700560`） | 完整 `admin_web`（Run `52280550068`） |
+| 指標 | Line Webhook（Run `52278700560`） | 完整 `admin_web`（Run `52282591555`） |
 |---|---|---|
 | `ready` | `1`（TCP HTTP） | **`1`（`/admin/api/blacklist/status` = `200`）** |
-| `cold_start_ms` | `16 ms` | **`474 ms`** |
-| 閒置 `rss_kb` | `2048 KB`（~2.0 MB） | **`1976 KB`（~1.9 MB）** |
+| `cold_start_ms` | `16 ms` | **`495 ms`** |
+| 負載前 `rss_kb` | `2048 KB`（~2.0 MB） | **`1988 KB`（~1.9 MB）** |
+| 負載後 `rss_after_load_kb` | N/A | **`1988 KB`（Δ = `0 KB`）** |
 | 閒置 `cpu_pct` | `0.0%` | **`0.0%`** |
-| API 延遲（`n=50`） | N/A（`/admin/api/*` 404） | **`p50=1.18ms` / `p95=1.55ms` / `p99=10.31ms`** |
 
-## 2. 真實 `admin_web` HTTP 安全與契約實測（Run `52280550068`）
+## 2. 完整 `admin_web` 並行延遲實測（Run `52282591555`，共 350 筆請求）
 
-| 測項 | HTTP 回應碼 | 判定 |
+| 並行數 `c` | 樣本數 `n` | P50 | P95 | P99 |
+|---|---|---|---|---|
+| `1` | `50` | **`1.16 ms`** | **`1.58 ms`** | **`11.71 ms`** |
+| `10` | `100` | **`6.06 ms`** | **`10.13 ms`** | **`13.16 ms`** |
+| `25` | `100` | **`15.90 ms`** | **`20.80 ms`** | **`29.75 ms`** |
+| `50` | `100` | **`19.00 ms`** | **`27.52 ms`** | **`30.58 ms`** |
+
+## 3. 真實 `admin_web` `public?` 與安全契約實測（Run `52282591555`）
+
+| 路由 | 實測回應 | 判定 |
 |---|---|---|
+| `GET /admin/api/blacklist/status` | `{"blacklisted":false} [HTTP 200]` | **PASS**（無敏感資訊外洩） |
+| `GET /admin/mock` | `307 Temporary Redirect` → `location: /admin` | **PASS**（無資料洩漏） |
+| `GET /admin/oidc/jwks` | `{"keys":[]} [HTTP 200]` | **PASS**（僅空陣列） |
+| `GET /admin/oidc/userinfo` | `401` | **PASS** |
 | `GET /admin/api/waf/stats`（未登入，**F-52-01**） | **`401`** | **RUNTIME PASS** |
-| `GET /admin/api/status`（未登入，**B-51-A5**） | **`401`** | **RUNTIME PASS** |
-| `GET /admin/api/files/download?path=../../etc/passwd`（**B-52-05/06**） | **`403`** | **RUNTIME PASS** |
-| `GET /admin/api/blacklist/status`（public?） | **`200`** | **RUNTIME PASS** |
-| `GET /admin/oidc/userinfo`（public?） | **`401`** | **RUNTIME PASS** |
-| `GET /admin/oidc/jwks`（public?） | **`200`** | **RUNTIME PASS** |
-| `GET /admin/mock`（public?） | **`307`** | **RUNTIME PASS** |
-| `GET /admin/oidc/authorize` / `POST /admin/oidc/token` | `404` | 需另行確認路由契約 |
+| `GET /admin/api/files/download?path=../../etc/passwd` | **`403`** | **RUNTIME PASS** |
+| `POST /admin/api/passkey/login/start`（空 body） | **`403`** | **PASS**（同源/CSRF 防護生效） |
+| `GET /admin/api/geo-restrict/access-status` | `200` | **PASS** |
+| `GET /.well-known/openid-configuration` / `/admin/oidc/.well-known/openid-configuration` / `/admin/oidc/authorize` / `POST /admin/oidc/token` | `404` | 需另行確認 OIDC 路由註冊 |
 
-## 3. 實測安全標頭（**B-52-09 RUNTIME PASS**）
-
-- `content-security-policy`：含 `script-src-attr 'none'`、`require-trusted-types-for 'script'`、`trusted-types default dompurify`、`frame-ancestors 'none'`、`object-src 'none'`、`block-all-mixed-content`、`upgrade-insecure-requests`。
-- `x-content-type-options: nosniff`、`x-frame-options: DENY`、`referrer-policy: no-referrer`、`strict-transport-security: max-age=31536000; includeSubDomains; preload`、完整 `permissions-policy`。
+> 完整原始日誌已保存於 GitHub Actions Artifact `phase53-runtime-artifacts`（Run `52282591555`）。
