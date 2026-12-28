@@ -135,6 +135,13 @@ pub(super) async fn controller() -> Response {
     )
 }
 
+pub(super) async fn boot_controller() -> Response {
+    admin_static_asset(
+        "application/javascript; charset=utf-8",
+        include_str!("static/workspace/navigation-boot.js"),
+    )
+}
+
 pub(super) async fn styles() -> Response {
     admin_static_asset(
         "text/css; charset=utf-8",

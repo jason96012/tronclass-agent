@@ -495,81 +495,17 @@ fn request_prefers_html(headers: &HeaderMap) -> bool {
         .unwrap_or(false)
 }
 
-/// BLACKLIST_CACHE_V1（Phase 5.3 F-52-04）：黑名單查詢的最後有效值快取。
-///
-/// 為什麼需要：舊版在 SQLite 讀取失敗時 `warn!` 之後回 `false`（fail-open），也
-/// 就是「資料庫一出問題，黑名單就整份失效」。黑名單是請求層的拒絕清單，管理端
-/// 的安全狀態無法確認時應該拒絕，而不是放行。
-///
-/// 但純 fail-closed 會在資料庫短暫忙碌（`SQLITE_BUSY`）時把所有使用者一起擋掉，
-/// 因此先看「這個 IP 最後一次成功查到的值」：
-/// * 快取還新鮮（`BLACKLIST_CACHE_TTL` 內）→ 沿用該值（可用性）。
-/// * 快取過期或不存在 → 拒絕（`true`），並記錄 warn（安全性）。
-///
-/// 快取只在**查詢成功**時寫入，不會因為失敗而自我污染；條目數有上限，避免被
-/// 大量來源 IP 撐爆記憶體。
-const BLACKLIST_CACHE_TTL: Duration = Duration::from_secs(60);
-const BLACKLIST_CACHE_MAX_ENTRIES: usize = 2048;
-
-static IP_BLACKLIST_LAST_GOOD: once_cell::sync::Lazy<std::sync::Mutex<HashMap<String, (Instant, bool)>>> =
-    once_cell::sync::Lazy::new(|| std::sync::Mutex::new(HashMap::new()));
-
-fn blacklist_cache_remember(ip: &str, blacklisted: bool) {
-    let Ok(mut guard) = IP_BLACKLIST_LAST_GOOD.lock() else {
-        return;
-    };
-    if guard.len() >= BLACKLIST_CACHE_MAX_ENTRIES {
-        let now = Instant::now();
-        guard.retain(|_, (at, _)| now.duration_since(*at) <= BLACKLIST_CACHE_TTL);
-        if guard.len() >= BLACKLIST_CACHE_MAX_ENTRIES {
-            guard.clear();
-        }
-    }
-    guard.insert(ip.to_string(), (Instant::now(), blacklisted));
-}
-
-fn blacklist_cache_lookup(ip: &str) -> Option<bool> {
-    let guard = IP_BLACKLIST_LAST_GOOD.lock().ok()?;
-    let (at, value) = guard.get(ip)?;
-    if at.elapsed() <= BLACKLIST_CACHE_TTL {
-        Some(*value)
-    } else {
-        None
-    }
-}
-
 async fn ip_is_blacklisted(state: &AdminWebState, ip: &str) -> bool {
     if ip == "unknown" {
         return false;
     }
     match state.accounts_db.is_ip_blacklisted(ip).await {
-        Ok(true) => {
-            blacklist_cache_remember(ip, true);
-            !ip_has_temporary_access(state, ip).await
-        }
-        Ok(false) => {
-            blacklist_cache_remember(ip, false);
+        Ok(true) => !ip_has_temporary_access(state, ip).await,
+        Ok(false) => false,
+        Err(error) => {
+            warn!(ip = %ip, error = %error, "讀取 IP 黑名單失敗，暫不拒絕請求");
             false
         }
-        Err(error) => match blacklist_cache_lookup(ip) {
-            Some(cached) => {
-                warn!(
-                    ip = %ip,
-                    error = %error,
-                    blacklisted = cached,
-                    "讀取 IP 黑名單失敗，沿用最後有效快取（BLACKLIST_CACHE_V1）"
-                );
-                cached
-            }
-            None => {
-                warn!(
-                    ip = %ip,
-                    error = %error,
-                    "讀取 IP 黑名單失敗且無有效快取，拒絕存取（fail-closed，BLACKLIST_CACHE_V1）"
-                );
-                true
-            }
-        },
     }
 }
 
@@ -585,82 +521,6 @@ async fn ip_has_temporary_access(state: &AdminWebState, ip: &str) -> bool {
             false
         }
     }
-}
-
-// ── VIEWER_READONLY_V1（Phase 5.3 F-52-03）：檢視者唯讀 ─────────────────────
-//
-// 背景：`AdminSession::is_viewer` 的註解與 `PERMISSION_MATRIX.md` 一直宣稱
-// 「檢視者的 POST /admin/api/* 一律 403（`require_viewer_readonly_middleware`）」，
-// 但這支中介層從來沒有存在過——實際只有 `is_admin` 檢查（擋掉管理端點）與
-// `resolve_targets()`（只能操作自己）。所以檢視者仍可對**自己的帳號**觸發寫入，
-// 例如強制點名、送出作業、訂閱推播等。「唯讀」角色不該有寫入面。
-//
-// 做法：只攔「已登入且 is_viewer」的變更方法（POST/PUT/PATCH/DELETE）請求，
-// 且路徑在 `/admin/api/` 底下。白名單保留**維持帳號可用所必需**的自助操作
-// （登出、改密碼、通行密鑰註冊、裝置撤銷、前端錯誤回報與其他只寫自己狀態的
-// 端點），避免把合法功能一起擋掉。未登入或其他角色完全不影響（交給 handler
-// 既有的授權判定），因此不會改變任何既有 401／403 契約。
-fn viewer_readonly_allowed(path: &str) -> bool {
-    matches!(
-        path,
-        // 帳號可用性所必需：登入狀態、密碼、通行密鑰、裝置
-        "/admin/api/logout"
-            | "/admin/api/session/refresh"
-            | "/admin/api/password"
-            | "/admin/api/passkey/register/start"
-            | "/admin/api/passkey/register/finish"
-            | "/admin/api/devices/revoke"
-            // 只寫「自己的」非業務狀態：前端錯誤回報、預覽紀錄、已讀、個人偏好
-            | "/admin/api/client-log"
-            | "/admin/api/files/preview-log"
-            | "/admin/api/bulletins/read"
-            | "/admin/api/digest/preference"
-            // 推播訂閱（自己裝置的 webhook）
-            | "/admin/api/push/subscribe"
-            | "/admin/api/push/unsubscribe"
-            | "/admin/api/push/rotate"
-            | "/admin/api/push/test"
-            // 唯讀型查詢（POST 只是為了帶參數，不改資料）
-            | "/admin/api/ai/summarize"
-            | "/admin/api/bulletins/translate"
-            | "/admin/api/bulletins/test"
-            | "/admin/api/homework/test-notification"
-    )
-}
-
-async fn require_viewer_readonly_middleware(
-    State(state): State<AdminWebState>,
-    headers: HeaderMap,
-    request: axum::extract::Request,
-    next: axum::middleware::Next,
-) -> Response {
-    let method = request.method();
-    let mutating = method == Method::POST
-        || method == Method::PUT
-        || method == Method::PATCH
-        || method == Method::DELETE;
-    let path = request.uri().path();
-    if !mutating || !path.starts_with("/admin/api/") || viewer_readonly_allowed(path) {
-        return next.run(request).await;
-    }
-    // 沒有有效 session 就交給 handler 自己回 401（不要在這一層改變未登入的行為）。
-    let Some(session) = state.authorize_any_from_cookies(&headers).await else {
-        return next.run(request).await;
-    };
-    if !session.is_viewer {
-        return next.run(request).await;
-    }
-    warn!(
-        account_id = %session.account_id,
-        path = %path,
-        method = %method,
-        "檢視者嘗試寫入，已拒絕（VIEWER_READONLY_V1）"
-    );
-    (
-        StatusCode::FORBIDDEN,
-        Json(json!({ "error": "viewer_readonly" })),
-    )
-        .into_response()
 }
 
 async fn reject_blacklisted_ip_middleware(
@@ -3395,8 +3255,6 @@ pub fn build_admin_router(state: AdminWebState) -> Router {
     let waf_guard_state = state.clone();
     let hosting_guard_state = state.clone();
     let same_origin_guard_state = state.clone();
-    // VIEWER_READONLY_V1（Phase 5.3 F-52-03）
-    let viewer_guard_state = state.clone();
     Router::new()
         // SEO_LANDING_V1（fix60）：`/` 依身分分流——已登入照舊 302 到 `/admin`，
         // 未登入回公開介紹頁（Google 唯一收得到的內容）。
@@ -3709,6 +3567,7 @@ pub fn build_admin_router(state: AdminWebState) -> Router {
         // 非白名單一律 404）。由 routes.json 的 factory／styles 指定。
         .route("/admin/static/workspace/pages/{file}", get(workspace::page_asset))
         .route("/admin/static/workspace/navigation.js", get(workspace::controller))
+        .route("/admin/static/workspace/navigation-boot.js", get(workspace::boot_controller))
         .route("/admin/static/workspace/workspace.css", get(workspace::styles))
         .route("/admin/static/workspace/glow.png", get(workspace::glow))
         .route("/admin", get(pages::admin_page_handler))
@@ -4352,12 +4211,6 @@ pub fn build_admin_router(state: AdminWebState) -> Router {
         .layer(axum::middleware::from_fn_with_state(
             password_guard_state,
             require_dashboard_password_change_middleware,
-        ))
-        // VIEWER_READONLY_V1：擺在 CSRF 層的內側（CSRF 先判定），只攔已登入
-        // `is_viewer` 的變更方法請求；未登入與其他角色不受影響。
-        .layer(axum::middleware::from_fn_with_state(
-            viewer_guard_state,
-            require_viewer_readonly_middleware,
         ))
         .layer(axum::middleware::from_fn_with_state(
             same_origin_guard_state,
@@ -5950,107 +5803,6 @@ fn unauthorized_response() -> Response {
         Json(json!({ "error": "unauthorized" })),
     )
         .into_response()
-}
-
-#[cfg(test)]
-mod phase53_security_tests {
-    //! Phase 5.3：F-52-03（檢視者唯讀）與 F-52-04（黑名單快取）的行為契約。
-    //! 這些是純邏輯測試，不需要資料庫或網路，因此可以在任何環境跑。
-    use super::{blacklist_cache_lookup, blacklist_cache_remember, viewer_readonly_allowed};
-
-    #[test]
-    fn viewer_may_use_self_service_account_paths() {
-        for path in [
-            "/admin/api/logout",
-            "/admin/api/session/refresh",
-            "/admin/api/password",
-            "/admin/api/passkey/register/start",
-            "/admin/api/passkey/register/finish",
-            "/admin/api/devices/revoke",
-            "/admin/api/client-log",
-            "/admin/api/files/preview-log",
-            "/admin/api/bulletins/read",
-            "/admin/api/digest/preference",
-            "/admin/api/push/subscribe",
-            "/admin/api/push/unsubscribe",
-            "/admin/api/push/rotate",
-            "/admin/api/push/test",
-            "/admin/api/ai/summarize",
-            "/admin/api/bulletins/translate",
-            "/admin/api/bulletins/test",
-            "/admin/api/homework/test-notification",
-        ] {
-            assert!(viewer_readonly_allowed(path), "{path} 應允許檢視者使用");
-        }
-    }
-
-    #[test]
-    fn viewer_cannot_write_business_data() {
-        for path in [
-            "/admin/api/action",
-            "/admin/api/files/upload",
-            "/admin/api/files/mkdir",
-            "/admin/api/files/delete",
-            "/admin/api/files/rename",
-            "/admin/api/files/move",
-            "/admin/api/files/share-link2",
-            "/admin/api/homework/complete",
-            "/admin/api/homework/submit",
-            "/admin/api/mock/start",
-            "/admin/api/radar",
-            "/admin/api/radar/input",
-            "/admin/api/timetable/import",
-            "/admin/api/timetable/clear",
-            "/admin/api/timetable/sync/run",
-            "/admin/api/timetable/templates/save",
-            "/admin/api/timetable/templates/apply",
-            "/admin/api/shares/revoke",
-            "/admin/api/suspensions/set",
-            "/admin/api/suspensions/clear",
-            "/admin/api/blacklist/block",
-            "/admin/api/blacklist/unblock",
-            "/admin/api/geo-restrict/set",
-            "/admin/api/hosting-restrict/set",
-            "/admin/api/geo-restrict/requests/approve",
-            "/admin/api/geo-restrict/requests/dismiss",
-            "/admin/api/geo-restrict/requests/clear-all",
-            "/admin/api/notifications/preferences",
-            "/admin/api/detection-schedule",
-            "/admin/api/class_reminder",
-            "/admin/api/credits/sync/run",
-            "/admin/api/homework/ladder",
-            "/admin/api/bulletins/admin",
-            "/admin/api/bulletins/admin/delete",
-            "/admin/api/rest-days",
-            "/admin/api/ai/opencode/chat",
-            "/admin/api/ai/opencode/config",
-            "/admin/api/ai/opencode/sessions",
-            "/admin/api/ai/opencode/abort",
-            "/admin/api/ai/opencode/access",
-            "/admin/api/ai/opencode/models",
-            "/admin/api/ai/opencode/custom",
-        ] {
-            assert!(!viewer_readonly_allowed(path), "{path} 不該允許檢視者寫入");
-        }
-    }
-
-    #[test]
-    fn viewer_allowlist_is_path_exact() {
-        // 前綴／尾斜線都不該意外命中白名單。
-        assert!(!viewer_readonly_allowed("/admin/api/logout/../files/delete"));
-        assert!(!viewer_readonly_allowed("/admin/api/password2"));
-        assert!(!viewer_readonly_allowed("/admin/api/"));
-    }
-
-    #[test]
-    fn blacklist_cache_returns_remembered_value() {
-        blacklist_cache_remember("203.0.113.77", true);
-        assert_eq!(blacklist_cache_lookup("203.0.113.77"), Some(true));
-        blacklist_cache_remember("203.0.113.78", false);
-        assert_eq!(blacklist_cache_lookup("203.0.113.78"), Some(false));
-        // 沒查過的 IP 不該出現（DB 失敗時就會走 fail-closed）。
-        assert_eq!(blacklist_cache_lookup("198.51.100.9"), None);
-    }
 }
 
 #[cfg(test)]
