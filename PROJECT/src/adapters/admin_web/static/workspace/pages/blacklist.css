@@ -214,3 +214,14 @@ html:not([data-theme="light"]) [data-tc6-page="blacklist"] .failure{ color:#ff9b
 [data-tc6-page="blacklist"] input{ min-height:40px; font-size:16px; }
 }
 /* ===== PHASE 4.5 END ===== */
+
+/* PHASE 6.3 FIX_TOPBAR_ACTIONS_W100：上面 4.5 的 `.actions{width:100%}`（手機版
+   卡片工具列整行換行用）同時命中 `.topbar` 內的 .actions（回總覽按鈕容器）。
+   它與本檔 L89 的 `flex:0 0 auto` 相加後，頂列變成 brand(可壓縮)+actions(100%)+
+   #tcLauncher(44px，app-settings.js 會附加)——實測 390px 視窗下 docW=436、brand 被
+   壓成 0。把 header 內的 .actions 改回 auto 寬、允許收縮，brand 加上省略號保護。 */
+@media (max-width:820px){
+[data-tc6-page="blacklist"] .topbar .actions{ width:auto; flex:0 1 auto; margin-left:auto; min-width:0; }
+[data-tc6-page="blacklist"] .topbar .brand{ flex:1 1 auto; min-width:0; }
+[data-tc6-page="blacklist"] .topbar .brand-title{ overflow:hidden; text-overflow:ellipsis; }
+}

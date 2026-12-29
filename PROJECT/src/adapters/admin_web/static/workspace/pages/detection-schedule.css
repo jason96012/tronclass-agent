@@ -74,6 +74,7 @@ body[data-tc6-page="detection-schedule"]{margin:0;min-height:100%;background:var
 [data-tc6-page="detection-schedule"] .message{min-height:22px;margin-top:12px;font-size:14px}
 [data-tc6-page="detection-schedule"] .good{color:#16a34a}
 [data-tc6-page="detection-schedule"] .bad{color:#dc2626}
+html[data-theme="dark"] [data-tc6-page="detection-schedule"] .bad,html:not([data-theme="light"]) [data-tc6-page="detection-schedule"] .bad{color:#ff9b93}
 [data-tc6-page="detection-schedule"] .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
 [data-tc6-page="detection-schedule"] .metric{background:var(--dsx-soft);border:1px solid var(--dsx-line-soft);padding:13px;border-radius:14px}
 [data-tc6-page="detection-schedule"] .metric b{display:block;color:var(--dsx-text);font-size:20px;margin-top:3px}

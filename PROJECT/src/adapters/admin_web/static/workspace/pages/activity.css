@@ -422,7 +422,7 @@ html[data-theme="dark"] [data-tc6-page="activity"] .topbar{background:rgba(9,13,
      （該注入在部分環境可能因 CSP nonce 等因素失效），確保底部導覽列不擋內容。 */
 @media(max-width:820px){[data-tc6-page="activity"] .activity-main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== /* ===== PHASE 4.6 · DS-1.2 對齊層（單行；色票來自 workspace.css 的 --ds-*，深色由 token 自動切換） ===== */
-html body[data-tc6-page="activity"],html[data-workspace-route="activity"] [data-tc6-page="activity"]{--bad:var(--ds-bad);--bg:var(--ds-bg);--card:var(--ds-paper);--info:var(--ds-info);--line:var(--ds-line);--line2:var(--ds-line2);--muted:var(--ds-muted);--ok:var(--ds-ok);--primary:var(--ds-brand);--shadow:var(--ds-shadow);--soft:var(--ds-layer);--soft2:var(--ds-soft2);--text:var(--ds-text);--warn:var(--ds-warn)}
+html body[data-tc6-page="activity"],html[data-workspace-route="activity"] [data-tc6-page="activity"]{--bad:var(--ds-bad);--bg:var(--ds-bg);--card:var(--ds-paper);--info:var(--ds-info);--line:var(--ds-line);--line2:var(--ds-line2);--muted:var(--ds-muted);--ok:var(--ds-ok);--primary:var(--ds-brand);--primaryText:var(--ds-on-brand);--shadow:var(--ds-shadow);--soft:var(--ds-layer);--soft2:var(--ds-soft2);--text:var(--ds-text);--warn:var(--ds-warn)}
 /* 背景光暈：沿用外殼 ambient 光暈的位置感，強度收斂 */
 html[data-workspace-route="activity"] body,[data-tc6-page="activity"]{ background-image:radial-gradient(820px 380px at 12% -10%, rgba(83,73,223,.055) 0%, transparent 62%); background-repeat:no-repeat; }
 @media (prefers-color-scheme:dark){

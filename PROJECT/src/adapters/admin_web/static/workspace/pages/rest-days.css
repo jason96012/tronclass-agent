@@ -4,20 +4,20 @@
 [data-tc6-page="rest-days"]{
   color-scheme:light;
   --rd-bg:#f5f7fb;--rd-card:#ffffff;--rd-soft:#f1f5f9;--rd-soft-strong:#e8eef7;
-  --rd-text:#172033;--rd-muted:#64748b;--rd-line:#d8e0eb;--rd-line-soft:#e8edf4;
+  --rd-text:#172033;--rd-muted:#64748b;--rd-muted-strong:#5b6b82;--rd-line:#d8e0eb;--rd-line-soft:#e8edf4;
   --rd-shadow:0 10px 30px rgba(15,23,42,.07);
   --rd-hero-a:#eff6ff;--rd-hero-b:#e8f0ff;--rd-hero-text:#172033;
-  --c-weekend:#94a3b8;--c-holiday:#ef4444;--c-break:#3b82f6;--c-extra:#f59e0b;--c-closed:#a855f7;--c-work:#22c55e;
+  --c-weekend:#64748b;--c-holiday:#dc2626;--c-break:#2563eb;--c-extra:#b45309;--c-closed:#7e22ce;--c-work:#15803d;
 }
 @media(prefers-color-scheme:dark){[data-tc6-page="rest-days"]{
     color-scheme:dark;
     --rd-bg:#0f141d;--rd-card:#161d29;--rd-soft:#111827;--rd-soft-strong:#1e293b;
-    --rd-text:#eef2ff;--rd-muted:#9aa4b5;--rd-line:#303948;--rd-line-soft:#252e3c;
+    --rd-text:#eef2ff;--rd-muted:#9aa4b5;--rd-muted-strong:#9aa4b5;--rd-line:#303948;--rd-line-soft:#252e3c;
     --rd-shadow:0 14px 36px rgba(0,0,0,.24);
     --rd-hero-a:#111d2d;--rd-hero-b:#13294b;--rd-hero-text:#f1f5f9;
   }}
-html[data-theme="light"] [data-tc6-page="rest-days"]{color-scheme:light;--rd-bg:#f5f7fb;--rd-card:#fff;--rd-soft:#f1f5f9;--rd-soft-strong:#e8eef7;--rd-text:#172033;--rd-muted:#64748b;--rd-line:#d8e0eb;--rd-line-soft:#e8edf4;--rd-shadow:0 10px 30px rgba(15,23,42,.07);--rd-hero-a:#eff6ff;--rd-hero-b:#e8f0ff;--rd-hero-text:#172033}
-html[data-theme="dark"] [data-tc6-page="rest-days"]{color-scheme:dark;--rd-bg:#0f141d;--rd-card:#161d29;--rd-soft:#111827;--rd-soft-strong:#1e293b;--rd-text:#eef2ff;--rd-muted:#9aa4b5;--rd-line:#303948;--rd-line-soft:#252e3c;--rd-shadow:0 14px 36px rgba(0,0,0,.24);--rd-hero-a:#111d2d;--rd-hero-b:#13294b;--rd-hero-text:#f1f5f9}
+html[data-theme="light"] [data-tc6-page="rest-days"]{color-scheme:light;--rd-bg:#f5f7fb;--rd-card:#fff;--rd-soft:#f1f5f9;--rd-soft-strong:#e8eef7;--rd-text:#172033;--rd-muted:#64748b;--rd-muted-strong:#5b6b82;--rd-line:#d8e0eb;--rd-line-soft:#e8edf4;--rd-shadow:0 10px 30px rgba(15,23,42,.07);--rd-hero-a:#eff6ff;--rd-hero-b:#e8f0ff;--rd-hero-text:#172033}
+html[data-theme="dark"] [data-tc6-page="rest-days"]{color-scheme:dark;--rd-bg:#0f141d;--rd-card:#161d29;--rd-soft:#111827;--rd-soft-strong:#1e293b;--rd-text:#eef2ff;--rd-muted:#9aa4b5;--rd-muted-strong:#9aa4b5;--rd-line:#303948;--rd-line-soft:#252e3c;--rd-shadow:0 14px 36px rgba(0,0,0,.24);--rd-hero-a:#111d2d;--rd-hero-b:#13294b;--rd-hero-text:#f1f5f9}
 [data-tc6-page="rest-days"] *{box-sizing:border-box}
 [data-tc6-page="rest-days"],[data-tc6-page="rest-days"]{margin:0;min-height:100%;background:var(--rd-bg)!important;color:var(--rd-text)!important}
 [data-tc6-page="rest-days"]{font-family:Inter,"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
@@ -62,7 +62,7 @@ html[data-theme="dark"] [data-tc6-page="rest-days"]{color-scheme:dark;--rd-bg:#0
 [data-tc6-page="rest-days"] .tag.closed{background:var(--c-closed)}
 [data-tc6-page="rest-days"] .tag.work{background:var(--c-work)}
 [data-tc6-page="rest-days"] .tag.weekend{background:var(--c-weekend)}
-[data-tc6-page="rest-days"] .tag.soft{background:var(--rd-soft-strong);color:var(--rd-muted)}
+[data-tc6-page="rest-days"] .tag.soft{background:var(--rd-soft-strong);color:var(--rd-muted-strong,var(--rd-muted))}
 [data-tc6-page="rest-days"] .holiday-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 [data-tc6-page="rest-days"] .holiday-cols h3{font-size:14px;margin:0 0 8px;color:var(--rd-muted)}
 [data-tc6-page="rest-days"] .hlist{display:grid;gap:6px}
@@ -144,6 +144,7 @@ html:not([data-theme="light"]) [data-tc6-page="rest-days"] .day.closed{color:#d8
 [data-tc6-page="rest-days"] .empty-box{padding:22px;text-align:center;color:var(--rd-muted);border:1px dashed var(--rd-line);border-radius:14px;background:var(--rd-soft)}
 [data-tc6-page="rest-days"] .message{min-height:22px;margin-top:10px;font-size:14px}
 [data-tc6-page="rest-days"] .bad{color:#dc2626}
+html[data-theme="dark"] [data-tc6-page="rest-days"] .bad,html:not([data-theme="light"]) [data-tc6-page="rest-days"] .bad{color:#ff9b93}
 [data-tc6-page="rest-days"] .good{color:#16a34a}
 [data-tc6-page="rest-days"] .calendar-card{margin-bottom:18px}
 /* 平板 */
@@ -251,6 +252,7 @@ html:not([data-theme="light"]) [data-tc6-page="rest-days"] [data-workspace-conte
 
 /* 8. 狀態標籤 */
 [data-tc6-page="rest-days"] .tag,[data-tc6-page="rest-days"] .state{ display:inline-flex; align-items:center; gap:5px; min-height:22px; padding:0 9px; border-radius:999px; font-size:11.5px; font-weight:600; border:1px solid var(--tc6-border); background:var(--tc6-soft); color:var(--tc6-muted); }
+[data-tc6-page="rest-days"] .tag.break,[data-tc6-page="rest-days"] .tag.holiday,[data-tc6-page="rest-days"] .tag.extra,[data-tc6-page="rest-days"] .tag.closed,[data-tc6-page="rest-days"] .tag.work,[data-tc6-page="rest-days"] .tag.weekend{ color:#fff; border-color:transparent; }
 @media (prefers-color-scheme:dark){
 }
 
