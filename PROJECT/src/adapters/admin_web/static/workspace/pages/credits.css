@@ -9,9 +9,9 @@
 [data-tc6-page="credits"] .brand{display:flex;align-items:center;gap:12px;min-width:0}
 [data-tc6-page="credits"] .brand b{color:var(--text)}
 [data-tc6-page="credits"] .brand .meta{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}
-[data-tc6-page="credits"] .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#38bdf8,#4f46e5);display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 10px 26px rgba(37,99,235,.28);flex:0 0 auto}
+[data-tc6-page="credits"] .logo{width:42px;height:42px;border-radius:14px;background:var(--ds-brand);display:grid;place-items:center;color:var(--ds-on-brand);font-weight:900;box-shadow:0 10px 26px color-mix(in srgb,var(--ds-brand) 32%,transparent);flex:0 0 auto}
 [data-tc6-page="credits"] .top a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;color:var(--text)!important;text-decoration:none;border:1px solid var(--line)!important;background:var(--card)!important;padding:0 16px;border-radius:999px;font-weight:760;box-shadow:0 1px 2px rgba(15,23,42,.03);white-space:nowrap}
-[data-tc6-page="credits"] .top a:hover{border-color:#60a5fa!important;color:#2563eb!important}
+[data-tc6-page="credits"] .top a:hover{border-color:var(--ds-brand)!important;color:var(--ds-brand)!important}
 [data-tc6-page="credits"] .credit-main{max-width:1140px;margin:0 auto;padding:18px 16px 48px}
 [data-tc6-page="credits"] .page-head{margin:2px 2px 16px}
 [data-tc6-page="credits"] .page-head h1{margin:0 0 4px;font-size:23px}
@@ -22,7 +22,7 @@
 [data-tc6-page="credits"] .sec-head .desc{color:var(--muted);font-size:13px;line-height:1.5;font-weight:650;margin-top:3px}
 [data-tc6-page="credits"] .small{color:var(--muted);font-size:13px;font-weight:700;line-height:1.5}
 [data-tc6-page="credits"] .hidden-init{display:none}
-[data-tc6-page="credits"] button.primary{min-height:44px;padding:0 18px;border:0;border-radius:13px;background:var(--primary);color:#fff;font:inherit;font-size:14px;font-weight:850;cursor:pointer}
+[data-tc6-page="credits"] button.primary{min-height:44px;padding:0 18px;border:0;border-radius:13px;background:var(--primary);color:var(--ds-on-brand);font:inherit;font-size:14px;font-weight:850;cursor:pointer}
 [data-tc6-page="credits"] button.sec{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--text);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 [data-tc6-page="credits"] button:active{transform:scale(.97)}
 [data-tc6-page="credits"] button:disabled{opacity:.55;cursor:default;transform:none}
@@ -39,7 +39,7 @@
 [data-tc6-page="credits"] .bigbar-label b{font-size:30px;font-weight:900;letter-spacing:-.5px}
 [data-tc6-page="credits"] .bigbar-label b small{font-size:15px;color:var(--muted);font-weight:800}
 [data-tc6-page="credits"] .bar{height:14px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
-[data-tc6-page="credits"] .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#4f46e5);min-width:0}
+[data-tc6-page="credits"] .bar>i{display:block;height:100%;width:0;border-radius:999px;background:var(--primary);min-width:0}
 [data-tc6-page="credits"] .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
 [data-tc6-page="credits"] .stat{padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
 [data-tc6-page="credits"] .stat .k{color:var(--muted);font-size:12px;font-weight:800}
@@ -51,22 +51,22 @@
 /* 通識學門 */
 [data-tc6-page="credits"] .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
 [data-tc6-page="credits"] .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:800;color:var(--text)}
-[data-tc6-page="credits"] .chip .code{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:8px;background:var(--primary);color:#fff;font-size:12px;font-weight:900}
-[data-tc6-page="credits"] .chip.done{border-color:transparent;background:rgba(21,128,61,.12)}
-[data-tc6-page="credits"] .chip.done .code{background:#15803d}
-[data-tc6-page="credits"] .chip.doing{border-color:transparent;background:rgba(37,99,235,.12)}
-[data-tc6-page="credits"] .chip.doing .code{background:#2563eb}
+[data-tc6-page="credits"] .chip .code{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:8px;background:var(--primary);color:var(--ds-on-brand);font-size:12px;font-weight:900}
+[data-tc6-page="credits"] .chip.done{border-color:transparent;background:color-mix(in srgb,var(--ds-ok) 12%,transparent)}
+[data-tc6-page="credits"] .chip.done .code{background:var(--ds-ok);color:var(--ds-on-brand)}
+[data-tc6-page="credits"] .chip.doing{border-color:transparent;background:color-mix(in srgb,var(--ds-info) 12%,transparent)}
+[data-tc6-page="credits"] .chip.doing .code{background:var(--ds-info);color:var(--ds-on-brand)}
 [data-tc6-page="credits"] .chip .g{color:var(--muted);font-size:12px;font-weight:750}
 [data-tc6-page="credits"] .ge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 [data-tc6-page="credits"] .ge-item{padding:12px 13px;border:1px solid var(--line);border-radius:15px;background:var(--card)}
 [data-tc6-page="credits"] .ge-item .t{display:flex;align-items:center;gap:9px;font-weight:850;font-size:14px}
 [data-tc6-page="credits"] .ge-item .t .code{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:9px;background:var(--soft);border:1px solid var(--line);font-size:12px;font-weight:900;color:var(--muted);flex:0 0 auto}
-[data-tc6-page="credits"] .ge-item.done .t .code{background:#15803d;border-color:transparent;color:#fff}
-[data-tc6-page="credits"] .ge-item.doing .t .code{background:#2563eb;border-color:transparent;color:#fff}
+[data-tc6-page="credits"] .ge-item.done .t .code{background:var(--ds-ok);border-color:transparent;color:var(--ds-on-brand)}
+[data-tc6-page="credits"] .ge-item.doing .t .code{background:var(--ds-info);border-color:transparent;color:var(--ds-on-brand)}
 [data-tc6-page="credits"] .ge-item .d{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:5px;line-height:1.5}
 [data-tc6-page="credits"] .badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800}
-[data-tc6-page="credits"] .badge.ok{color:var(--ok);border-color:transparent;background:rgba(21,128,61,.12)}
-[data-tc6-page="credits"] .badge.warn{color:var(--bad);border-color:transparent;background:rgba(185,28,28,.12)}
+[data-tc6-page="credits"] .badge.ok{color:var(--ok);border-color:transparent;background:color-mix(in srgb,var(--ds-ok) 12%,transparent)}
+[data-tc6-page="credits"] .badge.warn{color:var(--bad);border-color:transparent;background:color-mix(in srgb,var(--ds-bad) 12%,transparent)}
 [data-tc6-page="credits"] .bad-text{color:var(--bad)}
 [data-tc6-page="credits"] .code-inline{color:var(--muted);font-size:11.5px;font-weight:700}
 [data-tc6-page="credits"] .mb6{margin-bottom:6px}
@@ -82,8 +82,8 @@
 [data-tc6-page="credits"] details.gap-more{margin:4px 0 8px}
 [data-tc6-page="credits"] details.gap-more summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:750;padding:4px 2px}
 [data-tc6-page="credits"] details.gap-more .req-row{margin-top:6px}
-[data-tc6-page="credits"] .badge.todo{color:var(--primary);border-color:transparent;background:rgba(37,99,235,.12)}
-[data-tc6-page="credits"] .badge.doing{color:var(--primary);border-color:transparent;background:rgba(37,99,235,.12)}
+[data-tc6-page="credits"] .badge.todo{color:var(--primary);border-color:transparent;background:color-mix(in srgb,var(--ds-info) 12%,transparent)}
+[data-tc6-page="credits"] .badge.doing{color:var(--primary);border-color:transparent;background:color-mix(in srgb,var(--ds-info) 12%,transparent)}
 /* 學期卡 */
 [data-tc6-page="credits"] .sem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 [data-tc6-page="credits"] .sem-card{padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
@@ -99,8 +99,8 @@
 [data-tc6-page="credits"] table.tbl td.wrap{white-space:normal;min-width:200px}
 [data-tc6-page="credits"] table.tbl tr.failed td{color:var(--bad)}
 [data-tc6-page="credits"] table.tbl td .pill{display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line);color:var(--muted);background:var(--soft)}
-[data-tc6-page="credits"] table.tbl td .pill.req{color:#7c3aed;border-color:transparent;background:rgba(124,58,237,.12)}
-[data-tc6-page="credits"] table.tbl td .pill.ge{color:#0e7490;border-color:transparent;background:rgba(14,116,144,.12)}
+[data-tc6-page="credits"] table.tbl td .pill.req{color:var(--ds-brand);border-color:transparent;background:color-mix(in srgb,var(--ds-brand) 12%,transparent)}
+[data-tc6-page="credits"] table.tbl td .pill.ge{color:var(--ds-info);border-color:transparent;background:color-mix(in srgb,var(--ds-info) 12%,transparent)}
 [data-tc6-page="credits"] .credit-num{font-variant-numeric:tabular-nums;font-weight:850}
 /* 必修清單 */
 [data-tc6-page="credits"] .req-group{margin-bottom:14px}
@@ -111,8 +111,8 @@
 [data-tc6-page="credits"] .req-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
 [data-tc6-page="credits"] .req-row .name{flex:1;min-width:0;font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [data-tc6-page="credits"] .req-row .meta{color:var(--muted);font-size:12px;font-weight:750;white-space:nowrap;min-width:0}
-[data-tc6-page="credits"] .req-row.done{border-color:transparent;background:rgba(21,128,61,.10)}
-[data-tc6-page="credits"] .req-row.doing{border-color:transparent;background:rgba(37,99,235,.10)}
+[data-tc6-page="credits"] .req-row.done{border-color:transparent;background:color-mix(in srgb,var(--ds-ok) 10%,transparent)}
+[data-tc6-page="credits"] .req-row.doing{border-color:transparent;background:color-mix(in srgb,var(--ds-info) 10%,transparent)}
 [data-tc6-page="credits"] .req-row .mark{font-size:15px;flex:0 0 auto;width:24px;text-align:center}
 /* 空狀態 */
 [data-tc6-page="credits"] .empty{display:grid;place-items:center;gap:10px;padding:44px 16px;text-align:center}
@@ -185,7 +185,7 @@
 [data-tc6-page="credits"] #accountSel,[data-tc6-page="credits"] #syncBtn{box-shadow:none!important;background:none!important;border:0!important;min-height:44px;padding:0 4px;font-size:14px}
 [data-tc6-page="credits"] #accountSel{width:100%;text-align:right;color:var(--text);text-overflow:ellipsis}
 [data-tc6-page="credits"] #syncBtn{width:auto;flex:none;color:var(--primary)!important}
-html[data-theme=dark] [data-tc6-page="credits"] #syncBtn{color:#b6c3ff!important}
+html[data-theme=dark] [data-tc6-page="credits"] #syncBtn{color:var(--ds-brand)!important}
 [data-tc6-page="credits"] #syncMsg{grid-column:1/-1;line-height:1.6}
 [data-tc6-page="credits"] #syncMsg:empty{display:none}
 [data-tc6-page="credits"] #content>.card{padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow-wrap:anywhere}
@@ -193,12 +193,12 @@ html[data-theme=dark] [data-tc6-page="credits"] #syncBtn{color:#b6c3ff!important
 [data-tc6-page="credits"] .credit-mobile{display:block}
 [data-tc6-page="credits"] .credit-campus{display:block;float:right;width:34%;max-width:150px;margin:-3px -8px 0 0}
 [data-tc6-page="credits"] .bigbar-wrap .bar{clear:both}
-[data-tc6-page="credits"] .bigbar-wrap{order:-3;background:linear-gradient(115deg,#182d56,#354f8c);border-radius:20px;padding:18px 20px;color:white;margin:0}
+[data-tc6-page="credits"] .bigbar-wrap{order:-3;background:linear-gradient(115deg,#172854,#334886);border-radius:20px;padding:18px 20px;color:white;margin:0}
 [data-tc6-page="credits"] .bigbar-label{margin:7px 0 13px}
 [data-tc6-page="credits"] #earnedBig{overflow-wrap:anywhere;font-size:35px;font-weight:700}
 [data-tc6-page="credits"] #earnedBig small{white-space:nowrap;color:#dce6fd;font-weight:500;font-size:16px}
 [data-tc6-page="credits"] .bigbar-wrap .bar{background:#ffffff30;height:7px;border:none}
-[data-tc6-page="credits"] #earnedBar{background:#7ae1c4}
+[data-tc6-page="credits"] #earnedBar{background:#5fd6a8}
 [data-tc6-page="credits"] #creditGap{color:#eaf2ff;margin-top:12px;font-size:15px}
 [data-tc6-page="credits"] #creditAlert{order:-2;color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0}
 [data-tc6-page="credits"] #creditAlert:empty{display:none}
@@ -278,7 +278,7 @@ html[data-tc6-shell] [data-tc6-page="credits"] .page-head h1{ display:none; }
 [data-tc6-page="credits"] .sync-row{ gap:10px; }
 
 [data-tc6-page="credits"] .card{
-  border-radius:14px;
+  border-radius:var(--ds-radius);
   border:1px solid var(--line);
   box-shadow:0 1px 2px rgba(23,26,38,.04);
   background:var(--card);
@@ -384,3 +384,14 @@ html[data-theme="dark"] :is([data-tc6-page="credits"]):is([data-workspace-conten
 html[data-theme="dark"] :is([data-tc6-page="credits"]) :is([data-workspace-content]),
 html[data-theme="dark"] :is([data-tc6-page="credits"]) .wrap{
   background-image:radial-gradient(820px 380px at 12% -10%, rgba(195,186,255,.07) 0%, transparent 62%)}
+
+/* ===== Phase 6 · DS-1.2 精修層（學分狀態）=====
+   「還缺什麼」展開列的觸控高度與全站一致（44px）；卡片/按鈕/狀態籤已由
+   共用層與上方 DS-1.2 對齊層負責，本層不重複宣告。 */
+@media (pointer:coarse){
+  [data-tc6-page="credits"] details.gap-more summary{
+    min-height:44px;
+    display:flex;
+    align-items:center;
+  }
+}

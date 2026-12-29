@@ -213,7 +213,7 @@ dark 在同選擇器加 `[data-theme=dark]`）。
 
 ## 12. 尚未納入（下一階段候選）
 
-- 個別頁面**內容區**（卡片、表格、表單、KPI 版面）尚未套用 V6 間距與字級。
+- 個別頁面**內容區**（卡片、表格、表單、KPI 版面）尚未套用 V6 間距與字級。→ 共用元件層已於 Phase 6（§19）落地；各頁版面結構仍留待逐頁覆核。
 - `theme.css` 內仍有多條 `body[data-section=…]` 的 header／sidebar 補洞規則
   （例如 `theme.css:1136`、`1170`、`1202`），確認新契約穩定後應整段移除。
 - `files.html` inline 樣式自行把 header 改成 `height:86px`、sidebar 改成 `position:fixed` rail，
@@ -577,3 +577,65 @@ Phase 4.5 的 DS-1.2 對齊層在 12 個頁面各寫了一份，而且是 4 段�
 | 路由矩陣 | **55/55**（執行期實測 40、靜態契約 15、N/A 15 不計入執行期） |
 | `phase44_audit`／`ai_43_audit`／`radar_421_audit` | 110/110、111/111、86/86 |
 | CSS 清理 | hex −938、`var(--ds-*)` +542、色票宣告 −112、`!important` −8 |
+
+---
+
+## 19. Phase 6：共用內容元件層與第一批精修（DS-1.2 維護更新）
+
+> 範圍：管理總覽（驗證、未改版面）、課表、雷達點名、作業截止、學分狀態、學校公告。
+> 回滾基準：`13046fb`（tag `phase6-rollback-baseline-13046fb`）。
+> 原則不變：不改 API／DOM ID／事件／權限；不新增 `!important`；頁面專屬調整留在各頁檔尾，
+> 共用規則只進 `workspace.css` 的共用層（不用頁面專屬選擇器）。
+
+### 19.1 共用內容元件層（`workspace.css` 的 `PHASE6_CONTENT_V1`）
+
+殼層統一（Phase 4）之後，內容區元件第一次有共用正本（§12 的未納入項就此關閉）。
+作用域：`:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content])`，
+靠特異度 `(0,2,1)` 前綴勝過各頁 `[data-tc6-page] .x` 的 `(0,2,0)`，**不新增任何 `!important`**；
+頁面以 ID／深選擇器寫的規則（bulletins `#list .card` 等）仍由頁面自己決定。
+
+| 元件 | 統一值 | 來源 |
+|---|---|---|
+| `color-scheme`（html） | light／dark 依 `data-theme`＋`prefers-color-scheme`（第一幀捲軸與控件顏色正確） | §17.2 同模式 |
+| `.card` 圓角／陰影 | `var(--ds-radius)`／`var(--ds-shadow)` | §17.2、Golden 總覽 16px |
+| 按鈕高度下限 | 34px（桌機）、44px（`pointer:coarse`） | §16.3、§8 |
+| 狀態籤 `.badge/.chip/.tag/.pill/.status-pill/.countdown-badge` | 11.5px、行高 20、min-height 22（顏色仍由語意類名決定） | §16.3 |
+| 表格 `th` | 底 `--ds-layer`、字 `--ds-muted` 11.5px/600 | §16.3 |
+| 空狀態 `.empty/.err` | 1px dashed `--ds-line`、圓角 12、12.5px muted；`:empty` 不畫框 | §13 M5、§16.3 |
+| 輸入控件 | min-height 36px（觸控 40）；checkbox/radio 除外 | §16.3 |
+| 焦點 | `button/a/summary/[role=button]:focus-visible` 一律 2px `--ds-brand` 輪廓 | §6 |
+| `.toast` 形狀、`.skel` 圓角、圖片 `max-width:100%` | 12px、字重 650、避免撐破容器 | §16.3 |
+| `prefers-reduced-motion` | `.skel` 與狀態籤動畫停止 | §7、§8 |
+
+### 19.2 第一批各頁（只換值，不動版型）
+
+共同問題與修法：舊 slate/blue 硬編碼色改吃 `--ds-*`（含 `var(--x,#舊色)` 這種淺色 fallback，
+深色下原本會錯色）；深色 `--ds-brand:#c3baff` 上原本配白字（幾乎看不見）改 `--ds-on-brand`；
+primary 色塊漸層（logo／進度條／active 分頁）改 DS brand 純色；卡片圓角改 `var(--ds-radius)`。
+
+| 頁 | 硬編碼 hex（前→後） | `!important`（前→後） | 附帶修正 |
+|---|---|---|---|
+| 課表 timetable | 205→65 | 352→352 | 手機週列 active/今日色改 token；header 底色改 `--ds-bg` color-mix（刪深色硬寫一份）；`.now` 10px→11px |
+| 作業 homework | 157→46 | 118→106 | pill-btn 深色雙生規則刪除（改由 `--ds-info/--ds-warn` 切換）；倒數徽章粉彩底改 DS tint；`.hw-meta-label` 10px→11px |
+| 學分 credits | 25→7 | 15→15 | 進度條漸層原本因特異度蓋過 DS 對齊層（真 bug），改 `var(--primary)`；手機 hero 與總覽同款 navy 漸層停數 |
+| 雷達 radar | 2→0 | 3→3 | logo 改 brand tint；badge 重複死規則刪除；`--rd-r-card` 改 `var(--ds-radius)`；手機座標輸入 16px（防 iOS 放大） |
+| 公告 bulletins | 11→4 | 18→18 | 補頁面 `--soft/--soft2/--ok/--bad` 對映（原本吃宿主舊 slate）；`.smmeta/.blp-att-ext` 10.5/10px→11.5/11px |
+| 管理總覽 overview | — | — | Golden Reference 鎖定（§13.9），仅驗證 parity，**版面與數值未動** |
+
+保留未動：跨頁手機 navy hero 漸層 motif（停數已統一）、各頁版面結構、DOM ID、JS 行為、
+`theme.css` 的 `:root` 舊 token（dashboard 宿主所有，留待其專屬批次）。
+
+### 19.3 本機驗收清單（第一批）
+
+- [ ] 五頁 × 桌機/手機 × 深/淺色截圖：卡片圓角一致、深色下無淺色硬編碼殘影（尤其舊 fallback 色）
+- [ ] 深色下主按鈕／active 分頁／active 日鈕文字可讀（`--ds-on-brand`）
+- [ ] 觸控 44px 下限沒有撐破工具列：公告卡片底按鈕列、作業篩選分頁籤、雷達座標操作列、課表週列
+- [ ] 雷達手機座標輸入聚焦時 iOS 不再放大、六位小數完整可見
+- [ ] 學分手機版透明卡片列表（ID 規則）未被共用層蓋回卡片樣式
+- [ ] 管理總覽畫面與基準 `13046fb` 完全一致（本批未改）
+
+### 19.4 尚未納入（第二批候選）
+
+- 各頁自有 modal／sheet／toast 的底色與形狀再統一（目前只統形狀：`.toast`、confirm 已共用）
+- `theme.css` `:root` 舊 slate token 與 dashboard 宿主（總覽 Golden 鎖定範圍外另行評估）
+- 其餘頁面（Phase 4.5 的 12 頁）套用同一共用層後的逐頁覆核

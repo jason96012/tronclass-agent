@@ -365,3 +365,115 @@ main[data-tc6-outlet-host] > .protected {display:none}
 @media (prefers-color-scheme:light){
 :is(html[data-tc6-shell],html[data-workspace-route])[data-theme=light]{ --ds-bg:#f7f7fa;--ds-paper:#ffffff;--ds-layer:#f4f4f7;--ds-soft2:#ececf2;--ds-line:#e7e7ec;--ds-line2:#efeff3;--ds-text:#22232b;--ds-muted:#767b8a;--ds-brand:#5349df;--ds-on-brand:#ffffff;--ds-ok:#12795a;--ds-bad:#c0322a;--ds-warn:#9a6708;--ds-info:#2f6fd0;--ds-hero-b:#f1f0fb;--ds-input:#ffffff;--ds-shadow:0 1px 2px rgba(20,22,29,.06);--ds-radius:16px; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PHASE 6 · DS-1.2 共用內容元件層（PHASE6_CONTENT_V1）
+   --------------------------------------------------------------------------
+   背景：殼層（header／sidebar／手機列）Phase 4 已統一，但「內容區元件」
+   （卡片／按鈕／表格頭／狀態籤／空狀態／輸入框）從未有共用正本 —— DS §12
+   明確列為未納入，各頁靠自己檔尾的對齊層各寫一份，於是圓角 14/16/20/22/24、
+   按鈕高 30/32/34/40/44、badge 字級 10–13px 並存，深色下還各自殘留淺色硬編碼。
+
+   本層只定「一次」：所有掛載頁（[data-workspace-content]）與獨立頁
+   （[data-tc6-page]）共用同一組數值；頁面專屬造型仍留在 pages/*.css，
+   不在本檔加頁面專屬選擇器（DS §9）。數值來源：DS §16.3＋§17.2。
+   特異度說明：前綴 `:is(html[data-tc6-shell],html[data-workspace-route])`
+   ＋根節點屬性 ＝ (0,2,1)，加上元件類名後高於各頁 `[data-tc6-page] .x`
+   的 (0,2,0)，因此不需額外加權宣告；頁面用 ID 或更深選擇器寫的規則
+   （如 bulletins `#list .card`）仍由頁面自己決定，不被本層蓋過。
+
+   本層不碰：管理總覽（dashboard 宿主、Golden Reference 鎖定區，不在作用域內）、
+   各頁版面結構（grid／欄寬／間距節奏由頁面負責）、任何 DOM ID 或行為。
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* --- 1. color-scheme：第一幀的捲軸／表單控件就跟主題走，不等 JS 掛 data-theme --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) { color-scheme:light; }
+:is(html[data-tc6-shell],html[data-workspace-route])[data-theme=dark] { color-scheme:dark; }
+@media (prefers-color-scheme:dark) {
+  :is(html[data-tc6-shell],html[data-workspace-route]):not([data-theme=light]) { color-scheme:dark; }
+}
+
+/* --- 2. 卡片：圓角與陰影全站一個值（--ds-radius／--ds-shadow，深淺色自動切） --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) .card {
+  border-radius:var(--ds-radius);
+  box-shadow:var(--ds-shadow);
+}
+
+/* --- 3. 按鈕：桌機 34px、觸控（coarse pointer）44px 下限；只抬下限不改外觀色 --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(button,.btn) {
+  min-height:34px;
+}
+
+/* --- 4. 狀態籤／膠囊：字級與高度統一（顏色仍由各頁語意類名決定） --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(.badge,.chip,.tag,.pill,.status-pill,.countdown-badge) {
+  font-size:11.5px;
+  line-height:20px;
+  min-height:22px;
+}
+
+/* --- 5. 表格表頭：底色／文字／字級統一（列高與欄寬仍由各頁負責） --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) th {
+  background:var(--ds-layer);
+  color:var(--ds-muted);
+  font-size:11.5px;
+  font-weight:600;
+}
+
+/* --- 6. 空狀態：虛線框＋一句短文字；完全沒內容時不畫空框（避免版面跳動） --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(.empty,.err) {
+  border:1px dashed var(--ds-line);
+  border-radius:12px;
+  color:var(--ds-muted);
+  font-size:12.5px;
+}
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(.empty,.err):empty {
+  display:none;
+}
+
+/* --- 7. 輸入控件：36px 下限（checkbox／radio 不在此列，避免被撐大） --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(input,select,textarea):not([type=checkbox]):not([type=radio]) {
+  min-height:36px;
+}
+
+/* --- 8. 觸控裝置：按鈕 44px、輸入 40px（DS §1.5／§8 可達性下限） --- */
+@media (pointer:coarse) {
+  :is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(button,.btn) {
+    min-height:44px;
+  }
+  :is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(input,select,textarea):not([type=checkbox]):not([type=radio]) {
+    min-height:40px;
+  }
+}
+
+/* --- 9. 焦點與選取：focus-visible 一律 2px brand 輪廓（輸入框保留各頁 ring） --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(button,a,summary,[role=button]):focus-visible {
+  outline:2px solid var(--ds-brand);
+  outline-offset:2px;
+}
+:is(html[data-tc6-shell],html[data-workspace-route]) ::selection {
+  background:color-mix(in srgb,var(--ds-brand) 28%,transparent);
+}
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(button,a,.btn,.chip) {
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* --- 10. Toast 形狀：全站 12px 圓角矩形（底色仍由各頁 dark toast 決定） --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) .toast {
+  border-radius:12px;
+  font-weight:650;
+}
+
+/* --- 11. 骨架與圖片：載入佔位圓角統一；圖片不撐出容器（防版面跳動） --- */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) .skel {
+  border-radius:12px;
+}
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) img {
+  max-width:100%;
+}
+
+/* --- 12. 減少動態：骨架與狀態籤的呼吸動畫在 reduce 時停下 --- */
+@media (prefers-reduced-motion:reduce) {
+  :is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(.skel,.badge,.chip,.tag,.pill,.status-pill,.countdown-badge) {
+    animation:none;
+  }
+}

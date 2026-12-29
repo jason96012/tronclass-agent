@@ -11,14 +11,14 @@ html.tron-auth-logged-out [data-tc6-page="timetable"] #loginCard:has(.animated-l
 /* TOPBAR_LOGOUT_ONLY_V1: 頂欄僅顯示原生按鈕（回控制台/我的頁面/登出），隱藏任何腳本注入的按鈕 */
 [data-tc6-page="timetable"] .top .top-actions>*:not(#logoutBtn):not(#backDashboard):not(#meLink){display:none!important}
 /* LOGOUT_NEUTRAL_V1: 登出鈕改中性膠囊，跟隨深淺色主題，與其他頂欄按鈕一致 */
-[data-tc6-page="timetable"] header .top .top-actions #logoutBtn{background:var(--card,#fff)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:0 1px 2px rgba(15,23,42,.03)!important}
-[data-tc6-page="timetable"] header .top .top-actions #logoutBtn:hover{border-color:#7c72f0!important;color:#2563eb!important}
+[data-tc6-page="timetable"] header .top .top-actions #logoutBtn{background:var(--card,var(--ds-paper))!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:0 1px 2px rgba(15,23,42,.03)!important}
+[data-tc6-page="timetable"] header .top .top-actions #logoutBtn:hover{border-color:var(--primary)!important;color:var(--primary)!important}
 /* CSP_STYLE_ATTR_STAGED_V1：原 inline style 改為 class／data 屬性（消除 style-src-attr 回報） */
 [data-tc6-page="timetable"] .hidden-init{display:none}
 [data-tc6-page="timetable"] .tt-poster-corner{grid-column:1;grid-row:1}
 /* mobile 週列二態：specificity (0,3,0) 維持原 inline 覆寫行為（蓋過基礎與 .is-today:not(.is-active)） */
-[data-tc6-page="timetable"] .tt-mobile-days .tt-mobile-day:not(.is-active){background:#4b5563;color:#e5e7eb;border:0;box-shadow:none}
-[data-tc6-page="timetable"] .tt-mobile-days .tt-mobile-day.is-active{background:#2563eb;color:#fff;border:0;box-shadow:0 8px 18px rgba(37,99,235,.4)}
+[data-tc6-page="timetable"] .tt-mobile-days .tt-mobile-day:not(.is-active){background:var(--ds-layer);color:var(--ds-muted);border:0;box-shadow:none}
+[data-tc6-page="timetable"] .tt-mobile-days .tt-mobile-day.is-active{background:var(--primary);color:var(--ds-on-brand);border:0;box-shadow:0 8px 18px color-mix(in srgb,var(--ds-brand) 40%,transparent)}
 html.tron-auth-pending [data-tc6-page="timetable"] .timetable-main > :not(#loginCard):not(#authCard),html.tron-auth-logged-out [data-tc6-page="timetable"] .timetable-main > :not(#loginCard):not(#authCard),html.tron-auth-pending [data-tc6-page="timetable"] .protected,html.tron-auth-logged-out [data-tc6-page="timetable"] .protected,html.tron-auth-pending [data-tc6-page="timetable"] .tabs,html.tron-auth-logged-out [data-tc6-page="timetable"] .tabs,html.tron-auth-pending [data-tc6-page="timetable"] .view,html.tron-auth-logged-out [data-tc6-page="timetable"] .view,html.tron-auth-pending [data-tc6-page="timetable"] .hero,html.tron-auth-logged-out [data-tc6-page="timetable"] .hero{
     display:none !important;
   }
@@ -31,7 +31,7 @@ html.tron-auth-logged-out [data-tc6-page="timetable"] #brandSub,html.tron-auth-p
   }
 html.tron-auth-logged-out [data-tc6-page="timetable"] #brandSub::after,html.tron-auth-pending [data-tc6-page="timetable"] #brandSub::after{
     content:'請先登入';
-    color:var(--muted,#64748b);
+    color:var(--muted,var(--ds-muted));
     position:absolute;
     left:0;
     top:0;
@@ -44,18 +44,18 @@ html.tron-auth-pending [data-tc6-page="timetable"] #brandSub::after{ content:'�
 [data-tc6-page="timetable"],[data-tc6-page="timetable"]{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-anchor:none;-webkit-text-size-adjust:100%}
 html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="timetable"],html.tron-auth-pending [data-tc6-page="timetable"],body.auth-ok [data-tc6-page="timetable"],body.dash-auth-ok [data-tc6-page="timetable"],body.logged-in [data-tc6-page="timetable"]{visibility:visible!important}
 [data-tc6-page="timetable"] button,[data-tc6-page="timetable"] .button{min-height:44px;border:1px solid var(--line);border-radius:16px;background:var(--soft);color:var(--text);font-weight:950;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;white-space:nowrap}
-[data-tc6-page="timetable"] button.primary,[data-tc6-page="timetable"] .button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
-[data-tc6-page="timetable"] button.danger{background:#fff;color:#dc2626;border-color:#fecaca}
+[data-tc6-page="timetable"] button.primary,[data-tc6-page="timetable"] .button.primary{background:var(--primary);border-color:var(--primary);color:var(--ds-on-brand)}
+[data-tc6-page="timetable"] button.danger{background:color-mix(in srgb,var(--ds-bad) 10%,transparent);color:var(--ds-bad);border-color:transparent}
 [data-tc6-page="timetable"] button:disabled{opacity:.62;cursor:not-allowed}
 [data-tc6-page="timetable"] input,[data-tc6-page="timetable"] select{min-height:44px;border:1px solid var(--line);border-radius:16px;background:var(--card)!important;color:var(--text)!important;font:inherit;padding:0 14px;min-width:0}
 [data-tc6-page="timetable"] .small{font-size:13px;color:var(--muted);line-height:1.45}
 [data-tc6-page="timetable"] .ok{color:var(--ok)!important;font-weight:950}
 [data-tc6-page="timetable"] .bad{color:var(--bad)!important;font-weight:950}
-[data-tc6-page="timetable"] header{position:sticky;top:0;z-index:30;background:rgba(246,248,252,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-@media(prefers-color-scheme:dark){[data-tc6-page="timetable"] header{background:rgba(20,22,29,.94)}}
+[data-tc6-page="timetable"] header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ds-bg) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* Phase 6：header 底色改由 --ds-bg color-mix 統一（深色自動切換），舊深色硬寫已刪除 */
 [data-tc6-page="timetable"] .top{max-width:1240px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 [data-tc6-page="timetable"] .brand{display:flex;align-items:center;gap:12px;min-width:0}
-[data-tc6-page="timetable"] .logo{width:44px;height:44px;border-radius:16px;background:#dfe8ff;color:#2563eb;display:grid;place-items:center;font-size:20px;font-weight:950}
+[data-tc6-page="timetable"] .logo{width:44px;height:44px;border-radius:16px;background:color-mix(in srgb,var(--ds-brand) 14%,transparent);color:var(--ds-brand);display:grid;place-items:center;font-size:20px;font-weight:950}
 [data-tc6-page="timetable"] .brand-title{font-size:20px;font-weight:950;line-height:1.1;letter-spacing:-.03em}
 [data-tc6-page="timetable"] .brand-sub{font-size:13px;color:var(--muted);margin-top:3px}
 [data-tc6-page="timetable"] .top-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
@@ -82,7 +82,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
 [data-tc6-page="timetable"] .row input,[data-tc6-page="timetable"] .row select{width:100%;min-height:42px;border-radius:14px}
 [data-tc6-page="timetable"] .time{font-weight:950;color:var(--muted);text-align:center;white-space:nowrap;font-size:14px}
 [data-tc6-page="timetable"] .msg{min-height:22px;margin-top:10px;font-size:13px;color:var(--muted);font-weight:800}
-[data-tc6-page="timetable"] .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:999;background:#172033;color:#fff;border-radius:999px;padding:12px 16px;font-weight:950;box-shadow:0 18px 42px rgba(15,23,42,.25);transition:.18s}
+[data-tc6-page="timetable"] .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:999;background:#1e293b;color:#fff;border-radius:999px;padding:12px 16px;font-weight:950;box-shadow:0 18px 42px rgba(15,23,42,.25);transition:.18s}
 [data-tc6-page="timetable"] .toast.visible{opacity:1;transform:translateX(-50%)}
 [data-tc6-page="timetable"] .toast:empty,[data-tc6-page="timetable"] .toast.visible:empty{display:none!important}
 /* 隱藏課表頁面的點名彈出視窗與懸浮提醒按鈕 */
@@ -109,15 +109,15 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
 [data-tc6-page="timetable"] .view-table{min-width:720px}}
 /* 手機版課表卡片美化：徹底移除課程名稱下方深藍色線條與左側厚藍條 */
 @media(max-width: 820px){[data-tc6-page="timetable"] .view-table tbody tr,[data-tc6-page="timetable"] .tt-stable-table tbody tr,[data-tc6-page="timetable"] .tt-table tbody tr,[data-tc6-page="timetable"] table.view-table tbody tr{
-      border: 1px solid var(--line, #e2e8f0) !important;
-      border-left: 1px solid var(--line, #e2e8f0) !important;
+      border: 1px solid var(--line, var(--ds-line2)) !important;
+      border-left: 1px solid var(--line, var(--ds-line2)) !important;
       border-radius: 16px !important;
-      background: var(--card, #ffffff) !important;
+      background: var(--card, var(--ds-paper)) !important;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
       padding: 14px 16px !important;
     }
 @media (prefers-color-scheme: dark){[data-tc6-page="timetable"] .view-table tbody tr,[data-tc6-page="timetable"] .tt-stable-table tbody tr,[data-tc6-page="timetable"] .tt-table tbody tr,[data-tc6-page="timetable"] table.view-table tbody tr{
-        border-color: var(--line, #20242f) !important;
+        border-color: var(--line, var(--ds-line)) !important;
         background: var(--card, #1b1e28) !important;
       }}
 /* 課程名稱標題：移除下方深色/深藍色底線與分隔線 */
@@ -151,7 +151,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
     }
 @media (prefers-color-scheme: dark){[data-tc6-page="timetable"] header,[data-tc6-page="timetable"] .topbar,[data-tc6-page="timetable"] .app-header{
         background: rgba(20, 22, 29, 0.94) !important;
-        border-bottom-color: var(--line, #20242f) !important;
+        border-bottom-color: var(--line, var(--ds-line)) !important;
       }}
 /* 電腦版嚴格隱藏所有手機版底部導覽列 */
 [data-tc6-page="timetable"] #mobileNav,[data-tc6-page="timetable"] .mobile-nav,[data-tc6-page="timetable"] .mobilebar,[data-tc6-page="timetable"] #mobileSheet,[data-tc6-page="timetable"] .mobile-sheet{
@@ -174,8 +174,8 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
 [data-tc6-page="timetable"] #ttPanelBackDashboard{display:none!important}
 /* Weekly timetable grid — matches dashboard tokens, readable type. */
 [data-tc6-page="timetable"] .tt-poster-wrap{
-  background:var(--soft,#eef3fb);
-  border:1px solid var(--line,#dbe3ef);
+  background:var(--soft,var(--ds-layer));
+  border:1px solid var(--line,var(--ds-line));
   border-radius:28px;
   padding:26px 20px 28px;
   overflow:auto;
@@ -186,7 +186,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   font-size:32px;
   font-weight:850;
   letter-spacing:.04em;
-  color:var(--text,#172033);
+  color:var(--text,var(--ds-text));
 }
 [data-tc6-page="timetable"] .tt-poster{
   display:grid;
@@ -205,7 +205,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   font-weight:850;
   letter-spacing:.08em;
   text-transform:uppercase;
-  color:var(--text,#172033);
+  color:var(--text,var(--ds-text));
 }
 [data-tc6-page="timetable"] .tt-poster-period{
   display:flex;
@@ -213,7 +213,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   align-items:center;
   justify-content:center;
   gap:4px;
-  background:var(--muted,#64748b);
+  background:var(--muted,var(--ds-muted));
   color:#fff;
   border-radius:16px;
   padding:8px 6px;
@@ -234,7 +234,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   color:#fff;
 }
 [data-tc6-page="timetable"] .tt-poster-empty,[data-tc6-page="timetable"] .tt-poster-course{
-  background:var(--card,#fff);
+  background:var(--card,var(--ds-paper));
   border-radius:16px;
   min-height:68px;
   box-shadow:0 1px 2px rgba(15,23,42,.04);
@@ -252,7 +252,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   min-width:0;
   box-sizing:border-box;
   cursor:pointer;
-  color:var(--text,#172033);
+  color:var(--text,var(--ds-text));
   text-align:center;
   overflow:hidden;
 }
@@ -268,7 +268,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   font-weight:850;
   letter-spacing:.01em;
   line-height:1.35;
-  color:var(--text,#172033);
+  color:var(--text,var(--ds-text));
 }
 [data-tc6-page="timetable"] .tt-poster .tt-poster-name{
   display:-webkit-box;
@@ -291,7 +291,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   font-weight:750;
   letter-spacing:0;
   line-height:1.3;
-  color:var(--muted,#64748b);
+  color:var(--muted,var(--ds-muted));
   pointer-events:none;
 }
 [data-tc6-page="timetable"] .tt-poster .tt-poster-meta{
@@ -300,14 +300,14 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   max-width:100%;
 }
 [data-tc6-page="timetable"] .tt-poster-empty-msg{
-  border:1px dashed var(--line,#dbe3ef);
+  border:1px dashed var(--line,var(--ds-line));
   border-radius:18px;
   min-height:220px;
   display:grid;
   place-items:center;
   text-align:center;
-  color:var(--muted,#64748b);
-  background:var(--soft2,#f8fafc);
+  color:var(--muted,var(--ds-muted));
+  background:var(--soft2,var(--ds-soft2));
   padding:20px;
   font-size:16px;
 }
@@ -331,7 +331,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
     top:0;
     z-index:8;
     padding:4px 0 12px;
-    background:var(--card,#fff);
+    background:var(--card,var(--ds-paper));
   }
 [data-tc6-page="timetable"] .tt-mobile-day{
     appearance:none;
@@ -339,7 +339,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
     border-radius:14px;
     border:1.5px solid rgba(148,163,184,.38);
     background:transparent;
-    color:var(--muted,#64748b);
+    color:var(--muted,var(--ds-muted));
     font-size:16px;
     font-weight:750;
     display:inline-flex;
@@ -350,16 +350,16 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
     cursor:pointer;
   }
 [data-tc6-page="timetable"] .tt-mobile-day .now{
-    font-size:10px;
+    font-size:11px;
     font-weight:900;
     letter-spacing:.04em;
     padding:2px 5px;
     border-radius:999px;
-    background:rgba(37,99,235,.14);
-    color:var(--primary,#2563eb);
+    background:color-mix(in srgb,var(--ds-brand) 14%,transparent);
+    color:var(--primary);
   }
 [data-tc6-page="timetable"] .tt-mobile-day.is-today:not(.is-active){
-    color:var(--text,#172033);
+    color:var(--text,var(--ds-text));
     border-color:rgba(37,99,235,.4);
   }
 [data-tc6-page="timetable"] .tt-mobile-day.is-active{
@@ -388,8 +388,8 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
     align-items:center;
     justify-content:center;
     gap:4px;
-    background:#64748b;
-    color:#fff;
+    background:var(--ds-layer);
+    color:var(--ds-muted);
     border-radius:16px;
     padding:10px 4px;
     min-height:76px;
@@ -440,7 +440,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
     line-height:1.35;
     white-space:normal;
     overflow:visible;
-    color:var(--muted,#64748b);
+    color:var(--muted,var(--ds-muted));
   }
 [data-tc6-page="timetable"] .tt-mobile-empty{
     display:flex;
@@ -448,9 +448,9 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
     justify-content:center;
     min-height:48px;
     border-radius:16px;
-    border:1px dashed var(--line,#dbe3ef);
+    border:1px dashed var(--line,var(--ds-line));
     background:transparent;
-    color:var(--muted,#64748b);
+    color:var(--muted,var(--ds-muted));
     font-size:13px;
     font-weight:750;
   }
@@ -463,32 +463,32 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
   }
 [data-tc6-page="timetable"] .tt-mobile-slot.is-empty .tt-mobile-period .n{font-size:16px}
 [data-tc6-page="timetable"] .tt-mobile-empty-day{
-    border:1px dashed var(--line,#dbe3ef);
+    border:1px dashed var(--line,var(--ds-line));
     border-radius:18px;
     min-height:140px;
     display:grid;
     place-items:center;
-    color:var(--muted,#64748b);
+    color:var(--muted,var(--ds-muted));
     font-size:16px;
     font-weight:750;
     padding:20px;
   }
-@media(prefers-color-scheme:dark){[data-tc6-page="timetable"] .tt-mobile-days{background:var(--card,#1b1e28)}
-[data-tc6-page="timetable"] .tt-mobile-day:not(.is-active){background:transparent;border-color:#2b3040;color:#9aa1b2}
-[data-tc6-page="timetable"] .tt-mobile-day.is-active{background:#5349df;border-color:#7c72f0;color:#fff}
-[data-tc6-page="timetable"] .tt-mobile-period{background:#20242f}
+@media(prefers-color-scheme:dark){[data-tc6-page="timetable"] .tt-mobile-days{background:var(--card,var(--ds-paper))}
+[data-tc6-page="timetable"] .tt-mobile-day:not(.is-active){background:transparent;border-color:var(--ds-line);color:var(--ds-muted)}
+[data-tc6-page="timetable"] .tt-mobile-day.is-active{background:var(--ds-brand);border-color:transparent;color:var(--ds-on-brand)}
+[data-tc6-page="timetable"] .tt-mobile-period{background:var(--ds-layer)}
 [data-tc6-page="timetable"] .tt-mobile-course.tt-poster-course{box-shadow:0 10px 24px rgba(0,0,0,.28)}}
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-days{background:var(--card,#1b1e28)}
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day:not(.is-active){background:transparent;border-color:#2b3040;color:#9aa1b2}
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day.is-active{background:#5349df;border-color:#7c72f0;color:#fff}
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-period{background:#20242f}}
-@media(prefers-color-scheme:dark){[data-tc6-page="timetable"] .tt-poster-period{background:#20242f;color:#eceef5}
-[data-tc6-page="timetable"] .tt-poster-period .n,[data-tc6-page="timetable"] .tt-poster-period .t{color:#eceef5}
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-days{background:var(--card,var(--ds-paper))}
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day:not(.is-active){background:transparent;border-color:var(--ds-line);color:var(--ds-muted)}
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day.is-active{background:var(--ds-brand);border-color:transparent;color:var(--ds-on-brand)}
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-period{background:var(--ds-layer)}}
+@media(prefers-color-scheme:dark){[data-tc6-page="timetable"] .tt-poster-period{background:var(--ds-layer);color:var(--ds-text)}
+[data-tc6-page="timetable"] .tt-poster-period .n,[data-tc6-page="timetable"] .tt-poster-period .t{color:var(--ds-text)}
 [data-tc6-page="timetable"] .tt-poster-empty,[data-tc6-page="timetable"] .tt-poster-course{
-    background:var(--card,#1b1e28);
-    border-color:var(--line,#20242f);
+    background:var(--card,var(--ds-paper));
+    border-color:var(--line,var(--ds-line));
   }}
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period{background:#20242f}
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period{background:var(--ds-layer)}
 html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .n,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .t{color:#eceef5}
 /* TT_MOBILE_CHROME_V1 */
 @media (max-width:820px){[data-tc6-page="timetable"] .panel > .head,[data-tc6-page="timetable"] .tt-stable-head{
@@ -555,44 +555,44 @@ html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .n,html[da
     opacity:1 !important;
   }
 [data-tc6-page="timetable"] button.tt-mobile-day.is-today:not(.is-active),[data-tc6-page="timetable"] .tt-mobile-day.is-today:not(.is-active){
-    background:#6b7280 !important;
-    color:#f3f4f6 !important;
+    background:color-mix(in srgb,var(--ds-brand) 18%,transparent) !important;
+    color:var(--ds-text) !important;
   }
 [data-tc6-page="timetable"] button.tt-mobile-day.is-active,[data-tc6-page="timetable"] .tt-mobile-day.is-active{
-    background:#2563eb !important;
+    background:var(--ds-brand) !important;
     border:0 !important;
-    color:#fff !important;
+    color:var(--ds-on-brand) !important;
     font-weight:900 !important;
-    box-shadow:0 8px 18px rgba(37,99,235,.42) !important;
+    box-shadow:0 8px 18px color-mix(in srgb,var(--ds-brand) 42%,transparent) !important;
   }
 [data-tc6-page="timetable"] button.tt-mobile-day.is-active .now,[data-tc6-page="timetable"] .tt-mobile-day.is-active .now{
-    background:rgba(255,255,255,.22) !important;
-    color:#fff !important;
+    background:color-mix(in srgb,var(--ds-on-brand) 16%,transparent) !important;
+    color:var(--ds-on-brand) !important;
   }
 html[data-theme="dark"] [data-tc6-page="timetable"] button.tt-mobile-day:not(.is-active),html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day:not(.is-active){
-    background:#4b5563 !important;
-    color:#e5e7eb !important;
+    background:var(--ds-layer) !important;
+    color:var(--ds-muted) !important;
     border:0 !important;
   }
 html[data-theme="dark"] [data-tc6-page="timetable"] button.tt-mobile-day.is-active,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day.is-active{
-    background:#2563eb !important;
-    color:#fff !important;
+    background:var(--ds-brand) !important;
+    color:var(--ds-on-brand) !important;
     border:0 !important;
   }
 html[data-theme="light"] [data-tc6-page="timetable"] button.tt-mobile-day:not(.is-active),html[data-theme="light"] [data-tc6-page="timetable"] .tt-mobile-day:not(.is-active){
-    background:#d1d5db !important;
-    color:#374151 !important;
+    background:var(--ds-layer) !important;
+    color:var(--ds-muted) !important;
   }
 html[data-theme="light"] [data-tc6-page="timetable"] button.tt-mobile-day.is-active,html[data-theme="light"] [data-tc6-page="timetable"] .tt-mobile-day.is-active{
-    background:#2563eb !important;
-    color:#fff !important;
+    background:var(--ds-brand) !important;
+    color:var(--ds-on-brand) !important;
   }}
 [data-tc6-page="timetable"] .sync-bar{border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:12px 14px;margin:0 0 14px}
 [data-tc6-page="timetable"] .sync-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 [data-tc6-page="timetable"] .sync-info{min-width:0;flex:1 1 320px}
 [data-tc6-page="timetable"] .sync-title{font-weight:950;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-[data-tc6-page="timetable"] .sync-badge{font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;background:#e2e8f0;color:#475569}
-[data-tc6-page="timetable"] .sync-badge.on{background:#dcfce7;color:#15803d}
+[data-tc6-page="timetable"] .sync-badge{font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--ds-layer);color:var(--ds-muted)}
+[data-tc6-page="timetable"] .sync-badge.on{background:color-mix(in srgb,var(--ds-ok) 14%,transparent);color:var(--ds-ok)}
 [data-tc6-page="timetable"] .sync-badge.err{background:#fee2e2;color:#b91c1c}
 [data-tc6-page="timetable"] .sync-detail{font-size:13px;color:var(--muted);margin-top:4px;font-weight:700;word-break:break-word}
 [data-tc6-page="timetable"] .sync-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -605,7 +605,7 @@ html[data-theme="light"] [data-tc6-page="timetable"] button.tt-mobile-day.is-act
 @media(max-width:820px){[data-tc6-page="timetable"] .sync-row{display:grid}
 [data-tc6-page="timetable"] .sync-actions{display:grid;grid-template-columns:auto 1fr;gap:8px}
 [data-tc6-page="timetable"] .sync-actions button{width:100%}}
-@media(prefers-color-scheme:dark){[data-tc6-page="timetable"] .sync-badge{background:#1e293b;color:#9aa1b2}
+@media(prefers-color-scheme:dark){[data-tc6-page="timetable"] .sync-badge{background:var(--ds-layer);color:var(--ds-muted)}
 [data-tc6-page="timetable"] .sync-badge.on{background:#14532d;color:#86efac}
 [data-tc6-page="timetable"] .sync-badge.err{background:#7f1d1d;color:#fca5a5}
 [data-tc6-page="timetable"] #ttSyncNowBtn.other-account{border-color:#b45309;background:#422006;color:#fbbf24}}
@@ -647,24 +647,24 @@ html[data-theme="light"] [data-tc6-page="timetable"] button.tt-mobile-day.is-act
     text-underline-offset:3px;
   }
 [data-tc6-page="timetable"] .tt-course-history-link:hover{filter:brightness(.9)}
-[data-tc6-page="timetable"] .tt-course-history-link::after{content:'點名紀錄';font-size:11px;font-weight:900;color:var(--muted,#64748b);text-decoration:none;border:1px solid var(--line,#dbe3ef);border-radius:999px;padding:2px 6px;background:var(--soft,#eef3fb)}
+[data-tc6-page="timetable"] .tt-course-history-link::after{content:'點名紀錄';font-size:11px;font-weight:900;color:var(--muted,var(--ds-muted));text-decoration:none;border:1px solid var(--line,var(--ds-line));border-radius:999px;padding:2px 6px;background:var(--soft,var(--ds-layer))}
 [data-tc6-page="timetable"] .tt-history-modal-backdrop{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.42);padding:18px;backdrop-filter:blur(4px)}
 [data-tc6-page="timetable"] .tt-history-modal-backdrop.visible{display:flex}
-[data-tc6-page="timetable"] .tt-history-modal{width:min(720px,100%);max-height:min(82vh,720px);overflow:auto;background:var(--card,#fff);border:1px solid var(--line,#dbe3ef);border-radius:24px;box-shadow:0 24px 80px rgba(15,23,42,.28);padding:18px;color:var(--text,#0f172a)}
+[data-tc6-page="timetable"] .tt-history-modal{width:min(720px,100%);max-height:min(82vh,720px);overflow:auto;background:var(--card,var(--ds-paper));border:1px solid var(--line,var(--ds-line));border-radius:24px;box-shadow:0 24px 80px rgba(15,23,42,.28);padding:18px;color:var(--text,var(--ds-text))}
 [data-tc6-page="timetable"] .tt-history-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 [data-tc6-page="timetable"] .tt-history-modal h2{margin:0;font-size:22px;font-weight:950;letter-spacing:-.02em}
-[data-tc6-page="timetable"] .tt-history-close{min-height:38px;border-radius:999px;border:1px solid var(--line,#dbe3ef);background:var(--soft,#eef3fb);color:var(--text,#0f172a);font-weight:950;padding:0 12px;cursor:pointer}
-[data-tc6-page="timetable"] .tt-history-meta{font-size:13px;color:var(--muted,#64748b);line-height:1.5;margin-top:4px}
+[data-tc6-page="timetable"] .tt-history-close{min-height:38px;border-radius:999px;border:1px solid var(--line,var(--ds-line));background:var(--soft,var(--ds-layer));color:var(--text,var(--ds-text));font-weight:950;padding:0 12px;cursor:pointer}
+[data-tc6-page="timetable"] .tt-history-meta{font-size:13px;color:var(--muted,var(--ds-muted));line-height:1.5;margin-top:4px}
 [data-tc6-page="timetable"] .tt-history-list{display:grid;gap:10px;margin-top:12px}
-[data-tc6-page="timetable"] .tt-history-item{border:1px solid var(--line,#dbe3ef);border-radius:16px;background:var(--soft2,#f8fafc);padding:12px}
+[data-tc6-page="timetable"] .tt-history-item{border:1px solid var(--line,var(--ds-line));border-radius:16px;background:var(--soft2,var(--ds-soft2));padding:12px}
 [data-tc6-page="timetable"] .tt-history-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-weight:950}
-[data-tc6-page="timetable"] .tt-history-pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:950;background:var(--soft,#eef3fb);color:var(--muted,#64748b);white-space:nowrap}
+[data-tc6-page="timetable"] .tt-history-pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:950;background:var(--soft,var(--ds-layer));color:var(--muted,var(--ds-muted));white-space:nowrap}
 [data-tc6-page="timetable"] .tt-history-pill.ok{background:#dcfce7;color:#166534}
 [data-tc6-page="timetable"] .tt-history-pill.bad{background:#fee2e2;color:#991b1b}
-[data-tc6-page="timetable"] .tt-history-detail{font-size:13px;color:var(--muted,#64748b);line-height:1.55;margin-top:6px;white-space:pre-wrap;word-break:break-word}
-[data-tc6-page="timetable"] .tt-history-empty{border:1px dashed var(--line,#dbe3ef);border-radius:16px;background:var(--soft2,#f8fafc);padding:16px;text-align:center;color:var(--muted,#64748b);line-height:1.55}
+[data-tc6-page="timetable"] .tt-history-detail{font-size:13px;color:var(--muted,var(--ds-muted));line-height:1.55;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+[data-tc6-page="timetable"] .tt-history-empty{border:1px dashed var(--line,var(--ds-line));border-radius:16px;background:var(--soft2,var(--ds-soft2));padding:16px;text-align:center;color:var(--muted,var(--ds-muted));line-height:1.55}
 [data-tc6-page="timetable"] .tt-history-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-[data-tc6-page="timetable"] .tt-history-actions a,[data-tc6-page="timetable"] .tt-history-actions button{min-height:40px;border-radius:14px;border:1px solid var(--line,#dbe3ef);background:var(--soft,#eef3fb);color:var(--text,#0f172a);font-weight:950;padding:0 12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+[data-tc6-page="timetable"] .tt-history-actions a,[data-tc6-page="timetable"] .tt-history-actions button{min-height:40px;border-radius:14px;border:1px solid var(--line,var(--ds-line));background:var(--soft,var(--ds-layer));color:var(--text,var(--ds-text));font-weight:950;padding:0 12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 @media(max-width:760px){[data-tc6-page="timetable"] .tt-course-history-link{display:inline;line-height:1.45}
 [data-tc6-page="timetable"] .tt-course-history-link::after{display:inline-flex;margin-left:6px}
 [data-tc6-page="timetable"] .tt-history-modal-backdrop{align-items:flex-end;padding:10px 10px max(10px,env(safe-area-inset-bottom))}
@@ -675,16 +675,16 @@ html[data-theme="light"] [data-tc6-page="timetable"] button.tt-mobile-day.is-act
 /* DARK_MIRROR_V1: 自動鏡像 prefers-color-scheme:dark → html[data-theme="dark"]；手動深色與系統深色同調色盤 */
 /* PHASE 4.6.1：原本這裡是 8 條深色 !important 硬寫值，已由 --ds-* 取代 */
 html[data-theme="dark"] [data-tc6-page="timetable"] header{background:rgba(20,22,29,.94) !important;}
-html[data-theme="dark"] [data-tc6-page="timetable"] .view-table tbody tr,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-stable-table tbody tr,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-table tbody tr,html[data-theme="dark"] [data-tc6-page="timetable"] table.view-table tbody tr{border-color: var(--line, #20242f) !important;background: var(--card, #1b1e28) !important;}
-html[data-theme="dark"] [data-tc6-page="timetable"] header,html[data-theme="dark"] [data-tc6-page="timetable"] .topbar,html[data-theme="dark"] [data-tc6-page="timetable"] .app-header{background: rgba(20, 22, 29, 0.94) !important;border-bottom-color: var(--line, #20242f) !important;}
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-days{background:var(--card,#1b1e28) !important;}
+html[data-theme="dark"] [data-tc6-page="timetable"] .view-table tbody tr,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-stable-table tbody tr,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-table tbody tr,html[data-theme="dark"] [data-tc6-page="timetable"] table.view-table tbody tr{border-color: var(--line, var(--ds-line)) !important;background: var(--card, #1b1e28) !important;}
+html[data-theme="dark"] [data-tc6-page="timetable"] header,html[data-theme="dark"] [data-tc6-page="timetable"] .topbar,html[data-theme="dark"] [data-tc6-page="timetable"] .app-header{background: rgba(20, 22, 29, 0.94) !important;border-bottom-color: var(--line, var(--ds-line)) !important;}
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-days{background:var(--card,var(--ds-paper)) !important;}
 html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day:not(.is-active){background:transparent !important;border-color:#2b3040 !important;color:#9aa1b2 !important;}
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day.is-active{background:#5349df !important;border-color:#7c72f0 !important;color:#fff !important;}
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-day.is-active{background:var(--ds-brand) !important;border-color:transparent !important;color:var(--ds-on-brand) !important;}
 html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-period{background:#20242f !important;}
 html[data-theme="dark"] [data-tc6-page="timetable"] .tt-mobile-course.tt-poster-course{box-shadow:0 10px 24px rgba(0,0,0,.28) !important;}
 html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period{background:#20242f !important;color:#eceef5 !important;}
 html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .n,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .t{color:#eceef5 !important;}
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-empty,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-course{background:var(--card,#1b1e28) !important;border-color:var(--line,#20242f) !important;}
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-empty,html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-course{background:var(--card,var(--ds-paper)) !important;border-color:var(--line,var(--ds-line)) !important;}
 html[data-theme="dark"] [data-tc6-page="timetable"] .sync-badge{background:#1e293b !important;color:#9aa1b2 !important;}
 html[data-theme="dark"] [data-tc6-page="timetable"] .sync-badge.on{background:#14532d !important;color:#86efac !important;}
 html[data-theme="dark"] [data-tc6-page="timetable"] .sync-badge.err{background:#7f1d1d !important;color:#fca5a5 !important;}
@@ -730,7 +730,7 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 [data-tc6-page="timetable"] #panel .edit-actions,[data-tc6-page="timetable"] #panel.filesOpen .template-bar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 [data-tc6-page="timetable"] #panel #templateSelect{grid-column:1/-1}
 [data-tc6-page="timetable"] #panel #editor :is(button,[data-tc6-page="timetable"] input,[data-tc6-page="timetable"] select){min-height:44px!important;min-width:0!important;font-size:16px!important;width:100%!important;box-shadow:none!important}
-[data-tc6-page="timetable"] #panel #editor #saveBtn{background:#4f46e5!important;color:white!important}}
+[data-tc6-page="timetable"] #panel #editor #saveBtn{background:var(--ds-brand)!important;color:var(--ds-on-brand)!important}}
 [data-tc6-page="timetable"] .fieldName{display:none}
 @media(max-width:820px){[data-tc6-page="timetable"] #panel .head .actions #accountSelect{grid-area:1/1!important;max-width:100%!important;font-size:16px!important}
 [data-tc6-page="timetable"] #panel .head .actions #reloadBtn{grid-area:2/1!important}
@@ -738,7 +738,7 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 [data-tc6-page="timetable"] #panel .head .actions #editBtn{grid-area:1/2!important}
 [data-tc6-page="timetable"] #panel .head .actions #weekMore{grid-area:1/3!important}
 [data-tc6-page="timetable"] header .top .brand-title{line-height:1.3!important;font-size:14px!important;font-weight:700!important}
-[data-tc6-page="timetable"] header .top .logo{background:#4f46e5!important;color:white!important}
+[data-tc6-page="timetable"] header .top .logo{background:var(--ds-brand)!important;color:var(--ds-on-brand)!important}
 [data-tc6-page="timetable"] header .top #backDashboard{background:none!important;box-shadow:none!important;border:none!important;color:var(--accent)!important}
 [data-tc6-page="timetable"] #weekAgenda .lesson strong{font-weight:650!important}
 [data-tc6-page="timetable"] #panel #rows .row{display:grid!important;grid-template-columns:1.4fr 1fr 1fr!important;gap:7px!important;padding:14px 0!important;background:none!important;border:0!important;border-radius:0!important;border-top:1px solid var(--edge)!important;box-shadow:none!important}
@@ -749,7 +749,7 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 [data-tc6-page="timetable"] #panel #rows .row .del{border:none!important;background:none!important;font-size:14px!important}
 [data-tc6-page="timetable"] #panel #rows .row :is(input,[data-tc6-page="timetable"] select){padding:0 8px!important;background:var(--wash)!important;border:none!important;color:var(--ink)!important;border-radius:10px!important}
 [data-tc6-page="timetable"] #panel #editor .edit-actions button{background:var(--wash)!important;color:var(--ink)!important;font-weight:600!important;border:0!important}
-[data-tc6-page="timetable"] #panel #editor .edit-actions #saveBtn{color:white!important;background:#4f46e5!important}
+[data-tc6-page="timetable"] #panel #editor .edit-actions #saveBtn{color:var(--ds-on-brand)!important;background:var(--ds-brand)!important}
 [data-tc6-page="timetable"] #panel #editor .edit-actions #backViewBtn{background:none!important;color:var(--accent)!important;grid-column:1/-1}
 [data-tc6-page="timetable"] #panel:not(.filesOpen) #reloadEditBtn{display:none!important}
 [data-tc6-page="timetable"] #panel.filesOpen #editor .edit-actions #backViewBtn{grid-column:auto}
@@ -770,10 +770,10 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 [data-tc6-page="timetable"] #panel:not(.mode-edit) .head .actions{grid-template-columns:minmax(0,1fr) auto!important;margin:18px 0 6px!important;gap:12px!important}
 [data-tc6-page="timetable"] #panel .head .actions #agendaDay{display:block!important;grid-area:1/1!important;background:none!important;font-size:17px!important;font-weight:700;text-align:left!important;padding:0!important;width:fit-content!important;max-width:100%}
 [data-tc6-page="timetable"] #panel .head .actions #weekMore{grid-area:1/2!important;font-size:14px!important;color:var(--accent)!important;font-weight:600;padding:0 14px!important}
-[data-tc6-page="timetable"] #panel .head .actions #weekMore[aria-expanded=true]{background:#4f46e5!important;color:white!important}
+[data-tc6-page="timetable"] #panel .head .actions #weekMore[aria-expanded=true]{background:var(--ds-brand)!important;color:var(--ds-on-brand)!important}
 [data-tc6-page="timetable"] #panel .head .actions :is(#accountSelect,[data-tc6-page="timetable"] #editBtn){display:none!important}
 [data-tc6-page="timetable"] #panel .head .actions #accountSelect{grid-area:2/1/3/-1!important}
-[data-tc6-page="timetable"] #panel .head .actions #editBtn{grid-area:3/1/4/-1!important;color:white!important;background:#4f46e5!important}
+[data-tc6-page="timetable"] #panel .head .actions #editBtn{grid-area:3/1/4/-1!important;color:var(--ds-on-brand)!important;background:var(--ds-brand)!important}
 [data-tc6-page="timetable"] #panel .head .actions #reloadBtn{grid-area:4/1/5/-1!important}
 [data-tc6-page="timetable"] #panel .head .actions #wallpaperBtn{grid-area:5/1/6/-1!important}
 [data-tc6-page="timetable"] #panel .head .actions button{font-weight:600!important}
@@ -845,12 +845,12 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 /* ③ 外框與頁首：一張卡就夠，陰影收到最低 */
 [data-tc6-page="timetable"] main.page{ padding-top:6px; }
 [data-tc6-page="timetable"] .panel{
-  border-radius:14px;
-  border-color:var(--line,#e7e7ec);
+  border-radius:var(--ds-radius);
+  border-color:var(--line,var(--ds-line));
   box-shadow:var(--shadow);
-  background:var(--card,#fff);
+  background:var(--card,var(--ds-paper));
 }
-[data-tc6-page="timetable"] .panel .head{ padding-bottom:12px; border-bottom:1px solid var(--line,#e7e7ec); }
+[data-tc6-page="timetable"] .panel .head{ padding-bottom:12px; border-bottom:1px solid var(--line,var(--ds-line)); }
 [data-tc6-page="timetable"] .panel .head h1{ font-size:20px; letter-spacing:-.01em; font-weight:650; }
 [data-tc6-page="timetable"] .panel .head .small{ font-size:12.5px; color:var(--muted,#767b8a); }
 
@@ -867,7 +867,7 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
   box-shadow:none;
   border-radius:10px;
 }
-[data-tc6-page="timetable"] .tt-poster-empty:hover{ background:var(--soft,#f4f4f7); }
+[data-tc6-page="timetable"] .tt-poster-empty:hover{ background:var(--soft,var(--ds-layer)); }
 [data-tc6-page="timetable"] .tt-poster-day,
 [data-tc6-page="timetable"] .tt-poster-corner{
   background:transparent;
@@ -881,7 +881,7 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 [data-tc6-page="timetable"] .tt-poster-period{
   /* 深色主題這條被舊規則以 !important 固定成 #20242f，淺色也給同樣的「節次籤」造型，
      兩邊視覺一致（不新增 !important）。 */
-  background:var(--soft,#f4f4f7);
+  background:var(--soft,var(--ds-layer));
   color:var(--muted,#767b8a);
   border:0;
   border-radius:10px;
@@ -889,16 +889,16 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 }
 [data-tc6-page="timetable"] .tt-poster-course{
   border-radius:10px;
-  border:1px solid color-mix(in srgb, var(--accent,#5349df) 26%, transparent);
-  background:color-mix(in srgb, var(--accent,#5349df) 10%, transparent);
-  color:var(--text,#22232b);
+  border:1px solid color-mix(in srgb, var(--accent,var(--ds-brand)) 26%, transparent);
+  background:color-mix(in srgb, var(--accent,var(--ds-brand)) 10%, transparent);
+  color:var(--text,var(--ds-text));
 }
 [data-tc6-page="timetable"] .tt-poster-course :is(.tt-poster-name,strong){
   font-weight:650;
   letter-spacing:-.005em;
 }
 [data-tc6-page="timetable"] .tt-poster-course :is(.tt-poster-meta,small){
-  color:var(--sub,#606473);
+  color:var(--sub,var(--ds-muted));
   font-size:11.5px;
 }
 
@@ -908,22 +908,22 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
   [data-tc6-page="timetable"] .panel{ border-radius:12px; }
   [data-tc6-page="timetable"] .panel .head{ padding:12px 12px 10px; gap:10px; }
   [data-tc6-page="timetable"] div:has(> #weekHeadline){
-    background:color-mix(in srgb, var(--accent,#5349df) 8%, transparent);
-    color:var(--text,#22232b);
-    border:1px solid color-mix(in srgb, var(--accent,#5349df) 22%, transparent);
+    background:color-mix(in srgb, var(--accent,var(--ds-brand)) 8%, transparent);
+    color:var(--text,var(--ds-text));
+    border:1px solid color-mix(in srgb, var(--accent,var(--ds-brand)) 22%, transparent);
     border-radius:12px;
     padding:12px 14px;
   }
-  [data-tc6-page="timetable"] #weekHeadline{ color:var(--text,#22232b); font-size:16px; font-weight:650; }
-  [data-tc6-page="timetable"] #weekCaption{ color:var(--sub,#606473); font-size:12px; }
+  [data-tc6-page="timetable"] #weekHeadline{ color:var(--text,var(--ds-text)); font-size:16px; font-weight:650; }
+  [data-tc6-page="timetable"] #weekCaption{ color:var(--sub,var(--ds-muted)); font-size:12px; }
   [data-tc6-page="timetable"] .tt-mobile-days .tt-mobile-day:not(.is-active){
-    background:var(--soft,#f4f4f7);
-    color:var(--sub,#606473);
-    border:1px solid var(--line,#e7e7ec);
+    background:var(--soft,var(--ds-layer));
+    color:var(--sub,var(--ds-muted));
+    border:1px solid var(--line,var(--ds-line));
   }
   [data-tc6-page="timetable"] .tt-mobile-days .tt-mobile-day.is-active{
-    background:var(--accent,#5349df);
-    color:#fff;
+    background:var(--accent);
+    color:var(--ds-on-brand);
     border:1px solid transparent;
     box-shadow:none;
   }
@@ -932,7 +932,7 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 /* Phase 4.4 追加：表格區底色與密度 */
 [data-tc6-page="timetable"] .tt-poster-wrap{ background:transparent; }
 [data-tc6-page="timetable"] .tt-poster-period{
-  color:var(--sub,#606473);
+  color:var(--sub,var(--ds-muted));
   font-weight:600;
   letter-spacing:.01em;
 }
@@ -959,7 +959,7 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
 /* Phase 4.4 追加：節次欄。舊版把 `.n/.t` 寫成白字（給深色節次欄用），淺色下等於看不見。
    這裡以同樣特異度、較晚出現的規則改回 DS-1.2 的文字色。 */
 [data-tc6-page="timetable"] .tt-poster-period .n{
-  color:var(--text,#22232b);
+  color:var(--text,var(--ds-text));
   font-size:12.5px;
   font-weight:650;
   line-height:1.2;
@@ -970,11 +970,11 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
   line-height:1.3;
 }
 @media (prefers-color-scheme: dark){
-  html:not([data-theme="light"]) [data-tc6-page="timetable"] .tt-poster-period .n{ color:#eceef5; }
-  html:not([data-theme="light"]) [data-tc6-page="timetable"] .tt-poster-period .t{ color:#9aa1b2; }
+  html:not([data-theme="light"]) [data-tc6-page="timetable"] .tt-poster-period .n{ color:var(--ds-text); }
+  html:not([data-theme="light"]) [data-tc6-page="timetable"] .tt-poster-period .t{ color:var(--ds-muted); }
 }
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .n{ color:#eceef5; }
-html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .t{ color:#9aa1b2; }
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .n{ color:var(--ds-text); }
+html[data-theme="dark"] [data-tc6-page="timetable"] .tt-poster-period .t{ color:var(--ds-muted); }
 
 /* 外殼已印頁名（左上「課表」），頁內 h1 不再重複一次；獨立開啟仍保留。 */
 html[data-tc6-shell] [data-tc6-page="timetable"] .panel .head h1{ display:none; }
@@ -1006,3 +1006,11 @@ html[data-theme="dark"] :is([data-tc6-page="timetable"]):is([data-workspace-cont
 html[data-theme="dark"] :is([data-tc6-page="timetable"]) :is([data-workspace-content]),
 html[data-theme="dark"] :is([data-tc6-page="timetable"]) .wrap{
   background-image:radial-gradient(820px 380px at 12% -10%, rgba(195,186,255,.07) 0%, transparent 62%)}
+
+/* ===== Phase 6 · DS-1.2 精修層（課表）=====
+   同步列／範本列的圓角與全站卡片（--ds-radius）對齊；其餘元件已在上方
+   DS-1.2 對齊層，本輪只換硬編碼色為 token（見各該規則），不動版型。 */
+[data-tc6-page="timetable"] .sync-bar,
+[data-tc6-page="timetable"] .template-bar{
+  border-radius:var(--ds-radius);
+}
