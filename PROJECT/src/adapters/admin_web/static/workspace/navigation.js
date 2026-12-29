@@ -1358,6 +1358,32 @@
     if (!resolved) return;
     currentId = resolved.id;
 
+    /* 只有「文件本身是宿主」時才由前端掛載，獨立 URL 由頁面自己啟動 factory。 */
+    const isHostDocument = Boolean(document.querySelector('main > .protected'));
+
+    /* STANDALONE_SHELL_BOUNCE_V1（phase 6.4）：直接載入／重新整理 shell 可掛載
+       頁面（routes.json shell:true）時，這份文件是頁面自己的獨立排版——使用者
+       「導覽進來是新殼、重整就變回舊版」。把請求交回宿主文件：記下
+       tc6.mount-on-load（宿主 boot 的既有讀取點）後 location.replace 到宿主；
+       宿主掛載完成後 finish() 會把網址寫回本頁 route.url（NAV_ADDRESSABLE_V1），
+       query 由宿主 writeHistory 的 urlWithSearch 保留。replace() 不留多餘的
+       history 一格；sessionStorage／URL 不可用時留在獨立文件，行為與現狀相同。 */
+    if (!isHostDocument && isMountable(resolved, location.origin)) {
+      try {
+        sessionStorage.setItem('tc6.mount-on-load', resolved.id);
+        const hostRoute = catalog.find(entry => entry && entry.id === 'dashboard');
+        const hostUrl = new URL(
+          (hostRoute && typeof hostRoute.url === 'string' && hostRoute.url) || '/admin/dashboard',
+          location.origin,
+        );
+        hostUrl.search = location.search;
+        location.replace(hostUrl.href);
+      } catch {
+        /* 交回宿主失敗：留在本文件（獨立排版），導覽功能不受影響。 */
+      }
+      return;
+    }
+
     if (!target) document.body.prepend(chrome);
     else if (target.matches('header')) target.after(chrome);
     else if (target.matches('.shell')) target.before(chrome);
@@ -1366,15 +1392,14 @@
     display(currentId);
     syncStyles(resolved);
 
-    /* 直接在 shell 內掛載的頁面（例如 /admin/detection-schedule 由宿主開啟）：
-       只有「文件本身是宿主」時才由前端掛載，獨立 URL 由頁面自己啟動 factory。 */
-    const isHostDocument = Boolean(document.querySelector('main > .protected'));
     /* SHELL_HOST_FLAG_V1：宿主 document 標記，供頁面專用 CSS 區分
        「被掛載在 shell 內」（不套整頁底色）與「獨立開啟」（需要整頁底色）。 */
     if (isHostDocument) root.dataset.workspaceShell = '1';
     /* STORAGE_GUARD_V1：沙箱化 iframe（origin 為 null）與 Safari 私密模式
-       存取 sessionStorage 會丟 SecurityError；導覽不該因此整體失敗。 */
-    if (isHostDocument && isMountable(resolved, location.origin)) {
+       存取 sessionStorage 會丟 SecurityError；導覽不該因此整體失敗。
+       STANDALONE_SHELL_BOUNCE_V1：讀取點改以「請求的路由」為準——宿主自身
+       resolved 是 dashboard，比對 resolved.id 永遠接不到別頁的交棒。 */
+    if (isHostDocument) {
       let requested = null;
       try {
         requested = sessionStorage.getItem('tc6.mount-on-load');
@@ -1382,7 +1407,15 @@
       } catch {
         requested = null;
       }
-      if (requested === resolved.id) return mountPage(resolved, { push: false });
+      if (requested && requested !== resolved.id) {
+        const requestedRoute = routeById(requested);
+        if (requestedRoute && isMountable(requestedRoute, location.origin)) {
+          /* push:true（NAV_ADDRESSABLE_V1）：掛載一開始就寫入 route.url（query 由
+             urlWithSearch 帶回），位址列即時回到使用者要的頁面；掛載失敗時網址
+             仍指向該頁（重新整理＝重試），上一頁回宿主總覽。 */
+          return mountPage(requestedRoute, { push: true });
+        }
+      }
     }
     if (isHostDocument && resolved.host === true) {
       /* 宿主分頁：確保 history 帶著可還原的 state（重新整理／書籤都靠它）。 */

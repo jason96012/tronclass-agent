@@ -1418,12 +1418,20 @@ body.logged-in .item { border-radius: 10px; box-shadow: none; }
     }
   }
 
-  /* --- Toast 通知 --- */
+  /* --- Toast 通知 ---
+     TOAST_INK_V1（phase 6.4）：背景一律是深色玻璃，但文字色先前沿用各頁自己的
+     --text／.bad／.error 變數——淺色模式下變成深字配深底（files 1.04、ai 2.89，
+     儀表板自己的 toast 也一樣）。玻璃底既然固定深色，文字／語意色一併固定為
+     深底可讀的淺色（對比 ≈10 / 6.1 / 6.6）。 */
   .toast {
     backdrop-filter: blur(14px) !important;
     -webkit-backdrop-filter: blur(14px) !important;
     background: rgba(23, 32, 51, 0.88) !important;
+    color: #f2f2f6 !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
   }
+  .toast:is(.bad, .error) { color: #ffb3ab !important; }
+  .toast.ok { color: #8fe0b6 !important; }
 
   /* --- 維護頁卡片 --- */
   .maint-final-card,
