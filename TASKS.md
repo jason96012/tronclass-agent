@@ -41,3 +41,6 @@
 - [x] 衍生缺陷修復：chrome 深色連結 2.95（CHROME_LINK_OWNER_V1）、toast 深底深字 1.04/2.89（TOAST_INK_V1，儀表板自身 toast 一併修復）
 - [x] Codex 手機更多選單保留並驗證（mobile-more-open/close/logout styled）
 - [x] 導航/排版/觸控/溢出/跨裝置迴歸：probe 132 組合 + interact 28 + console 62 全綠
+- [x] 深連結 query 穿越 bounce 保留（BOUNCE_QUERY_V1）：?token=/主題/檢視參數實測保留、data-admin=0 正確
+- [x] viewer 權限 UI bounce 後迴歸：8/8 PASS
+- [x] 55 路由 title 稽核重跑：與接管前一致（39 條皆為已分類的非缺陷差異）
