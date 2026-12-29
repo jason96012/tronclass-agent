@@ -5151,7 +5151,20 @@ fn same_origin_request(headers: &HeaderMap) -> bool {
         return false;
     }
     let expected = format!("{proto}://{host}");
-    origin.trim_end_matches('/') == expected.trim_end_matches('/')
+    let origin = origin.trim_end_matches('/');
+    if origin == expected.trim_end_matches('/') {
+        return true;
+    }
+    // P0_LOCAL_HTTP_SAME_ORIGIN_V1：正式站是 HTTPS（預設 proto=https 不變）；
+    // 但明文 HTTP 只在操作者明確設定 TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP=1
+    // （https_redirect_middleware 的既有本機例外開關）時，body 的 Origin
+    // 才可能合法地以 http:// 出現——同一個 opt-in 下接受 http 同 Host 比對，
+    // 否則本機 HTTP 部署連登入 POST 都會被誤判 cross-origin 403。
+    // 未設定 opt-in 時行為與改前完全一致（expected 仍只認 https）。
+    let local_http_opt_in = std::env::var("TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP")
+        .ok()
+        .is_some_and(|value| value == "1");
+    local_http_opt_in && origin == format!("http://{host}").trim_end_matches('/')
 }
 
 /// Reject browser cross-site state changes before they reach authenticated
@@ -6218,6 +6231,37 @@ mod security_toggle_cache_generation_tests {
         assert!(cache.finish_load("geo", generation, load_id, now, false));
         assert!(matches!(cache.lookup("geo", now + Duration::from_millis(500)), SecurityToggleLookup::Cached(false)));
         assert!(matches!(cache.lookup("geo", now + SECURITY_SETTING_CACHE_TTL), SecurityToggleLookup::Load { .. }));
+    }
+}
+
+
+#[cfg(test)]
+mod p0_same_origin_local_http_tests {
+    use super::*;
+
+    fn headers_with(origin: &str, host: &str) -> HeaderMap {
+        let mut headers = HeaderMap::new();
+        headers.insert(header::ORIGIN, origin.parse().unwrap());
+        headers.insert(header::HOST, host.parse().unwrap());
+        headers.insert("sec-fetch-site", "same-origin".parse().unwrap());
+        headers
+    }
+
+    /// P0_LOCAL_HTTP_SAME_ORIGIN_V1：正式部署維持 https 預設；只有明確的
+    /// TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP=1 本機 opt-in 才接受 http Origin。
+    #[test]
+    fn local_http_opt_in_gates_http_origin_acceptance() {
+        std::env::remove_var("TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP");
+        // https 正式路徑不受影響
+        assert!(same_origin_request(&headers_with("https://example.com", "example.com")));
+        // 明文 HTTP 在無 opt-in 時仍被拒絕（與改前一致）
+        assert!(!same_origin_request(&headers_with("http://127.0.0.1:18999", "127.0.0.1:18999")));
+        // 明確 opt-in 後接受 http://127.0.0.1:18999
+        std::env::set_var("TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP", "1");
+        assert!(same_origin_request(&headers_with("http://127.0.0.1:18999", "127.0.0.1:18999")));
+        // opt-in 不放寬跨站：別的 host 仍拒絕
+        assert!(!same_origin_request(&headers_with("http://evil.example", "127.0.0.1:18999")));
+        std::env::remove_var("TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP");
     }
 }
 
