@@ -736,11 +736,21 @@
     });
   }
 
-  function writeHistory(route, push) {
+  function writeHistory(route, push, searchOverride) {
     const target = route && route.url ? parseRouteUrl(route.url, location.origin) : null;
     if (!target) return;
-    /* 沿用目前的 query string（例如 ?token=…），見 urlWithSearch。 */
-    const url = urlWithSearch(target, new URL(location.href)) || target;
+    /* 沿用目前的 query string（例如 ?token=…），見 urlWithSearch。
+       BOUNCE_QUERY_V1（phase 6.4）：searchOverride 是「bounce 交棒時目的地自己的
+       query」——urlWithSearch 只沿用同 pathname 的 query，交棒後 pathname 已換成
+       目的地，原 query 會被丟掉；這裡允許明確帶回。 */
+    let url = urlWithSearch(target, new URL(location.href)) || target;
+    if (push && searchOverride) {
+      try {
+        const withSearch = new URL(url.href);
+        withSearch.search = searchOverride;
+        url = withSearch;
+      } catch { /* 無法套用時維持原 URL */ }
+    }
     const state = { tc6: { id: route.id } };
     if (push) {
       history.pushState(state, '', url.href);
@@ -864,7 +874,7 @@
     /* NAV_ADDRESSABLE_V1：一旦決定要掛載就先寫 history。
        若之後載入失敗，網址仍然是指向使用者要去的那一頁 —— 重新整理就是重試，
        上一頁也一定回得去；不會出現「畫面是錯誤狀態、網址卻還停在舊頁」。 */
-    if (opts.push) writeHistory(route, true);
+    if (opts.push) writeHistory(route, true, opts.searchOverride || null);
     showState(box, 'loading', '載入中…', route);
 
     let fetched;
@@ -1410,10 +1420,11 @@
       if (requested && requested !== resolved.id) {
         const requestedRoute = routeById(requested);
         if (requestedRoute && isMountable(requestedRoute, location.origin)) {
-          /* push:true（NAV_ADDRESSABLE_V1）：掛載一開始就寫入 route.url（query 由
-             urlWithSearch 帶回），位址列即時回到使用者要的頁面；掛載失敗時網址
-             仍指向該頁（重新整理＝重試），上一頁回宿主總覽。 */
-          return mountPage(requestedRoute, { push: true });
+          /* push:true（NAV_ADDRESSABLE_V1）：掛載一開始就寫入 route.url，位址列
+             即時回到使用者要的頁面；掛載失敗時網址仍指向該頁（重新整理＝重試），
+             上一頁回宿主總覽。searchOverride：交棒 URL 上的 query 屬於目的地，
+             寫回時帶回（深連結參數不因 bounce 丢失）。 */
+          return mountPage(requestedRoute, { push: true, searchOverride: location.search });
         }
       }
     }
