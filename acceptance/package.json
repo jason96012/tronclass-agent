@@ -1,0 +1,12 @@
+{
+  "name": "tronclass-p0-acceptance",
+  "private": true,
+  "version": "1.0.0",
+  "description": "P0 formal-site acceptance: Playwright Chromium over real HTTP against the real Rust release binary. No static HTML, no mock router, no API interception.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
