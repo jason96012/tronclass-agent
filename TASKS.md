@@ -32,3 +32,12 @@
 - [x] 分支 `arena/aafed865-tronclass-agent` + rollback tag `rollback/phase6.3-base`
 - [x] commits：54c7bb8（dashboard 語法）、5f86b20（AA/深色/手機）、4f95b25（harness 工具）+ 本輪 hostViewOf/互動探針
 - [x] TASKS.md / PROGRESS.md 維護
+
+## 5. 接管後（Codex 分支不存在，見備註）
+> Codex 宣稱 `arena/038228ea-phase6.3` @ `4259b23`：遠端 ls-remote 無此 branch、GitHub API 422 無此 SHA、無對應 PR → 無可整合內容。本分支已含 Codex 已推送的全部成果（基底 18b8d68 + 移植 3bbd618）。回滾點 tag `rollback/pre-takeover-f91ce44`。
+
+- [x] **重整恢復舊版介面**（STANDALONE_SHELL_BOUNCE_V1）：20 條 shell 路由直接載入/重整交回宿主掛載、網址寫回、宿主視圖 ID 級隱藏修復 → probe run 9 HARD=0、interact 28/28
+- [x] 電腦版移除重複返回總覽鈕（≥761px 隱藏 .tc6-back）、手機保留（≤760px）→ 實測 desktop hidden / mobile visible
+- [x] 衍生缺陷修復：chrome 深色連結 2.95（CHROME_LINK_OWNER_V1）、toast 深底深字 1.04/2.89（TOAST_INK_V1，儀表板自身 toast 一併修復）
+- [x] Codex 手機更多選單保留並驗證（mobile-more-open/close/logout styled）
+- [x] 導航/排版/觸控/溢出/跨裝置迴歸：probe 132 組合 + interact 28 + console 62 全綠
