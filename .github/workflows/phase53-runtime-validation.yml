@@ -1,0 +1,217 @@
+name: Phase 5.3.1 Runtime & Audit Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/a7fc9e45-tronclass-agent
+    paths:
+      - ".github/workflows/phase53-runtime-validation.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_TERM_COLOR: "always"
+
+jobs:
+  real-backend-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libsqlite3-dev build-essential curl jq
+
+      - name: Install Rust toolchain (1.89.0)
+        uses: dtolnay/rust-toolchain@1.89.0
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: PROJECT
+
+      - name: Prepare report directory
+        run: mkdir -p reports/phase5.3.1-runtime
+
+      - name: Build production feature set (--no-default-features)
+        working-directory: PROJECT
+        run: |
+          set -o pipefail
+          cargo build --no-default-features 2>&1 | tee ../reports/phase5.3.1-runtime/cargo-build.log
+
+      - name: Launch isolated backend, run HTTP tests & measure perf
+        id: runtime
+        working-directory: PROJECT
+        run: |
+          set +e
+          BIN="$GITHUB_WORKSPACE/PROJECT/target/debug/tronclass_rollcall"
+          LOG_DIR="$GITHUB_WORKSPACE/reports/phase5.3.1-runtime"
+          WORKDIR="$(mktemp -d)"
+          mkdir -p "$WORKDIR/config" "$WORKDIR/materials"
+
+          export TRONCLASS_MASTER_KEY="$(openssl rand -hex 32)"
+          export TRONCLASS_CSRF_TOKEN_SECRET="$(openssl rand -hex 32)"
+          export TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP=1
+
+          (cd "$WORKDIR" && "$BIN" init) > "$LOG_DIR/init.log" 2>&1 || cp "$GITHUB_WORKSPACE/PROJECT/config/config.toml.example" "$WORKDIR/config/config.toml"
+          python3 - "$WORKDIR/config/config.toml" <<'PY'
+          import re, sys
+          p = sys.argv[1]
+          txt = open(p).read()
+          txt = txt.replace("enabled = false\nchannel_secret", "enabled = true\nchannel_secret")
+          txt = txt.replace("webhook_port = 8080", "webhook_port = 18999")
+          txt = txt.replace('public_base_url = ""', 'public_base_url = "http://127.0.0.1:18999"', 1)
+          if "[adapters.admin_web]" not in txt:
+              txt += '\n[adapters.admin_web]\nenabled = true\n'
+          open(p, "w").write(txt)
+          PY
+
+          "$BIN" --version 2>&1 | tee "$LOG_DIR/version.log" || true
+          cp "$WORKDIR/config/config.toml" "$LOG_DIR/config-used.toml"
+
+          printf '%s' 'TestAdmin!123456' | (cd "$WORKDIR" && "$BIN" account add admin_test -p nchu -u admin_test --password-stdin --admin) > "$LOG_DIR/account-seed.log" 2>&1 || true
+          printf '%s' 'TestUser!123456'  | (cd "$WORKDIR" && "$BIN" account add user_test -p nchu -u user_test  --password-stdin) >> "$LOG_DIR/account-seed.log" 2>&1 || true
+          printf '%s' 'TestView!123456'  | (cd "$WORKDIR" && "$BIN" account add viewer_test -p nchu -u viewer_test --password-stdin --viewer) >> "$LOG_DIR/account-seed.log" 2>&1 || true
+          START_NS=$(date +%s%N)
+          (cd "$WORKDIR" && "$BIN" "$WORKDIR/config/config.toml" > "$LOG_DIR/server.log" 2>&1) &
+          SERVER_PID=$!
+
+          READY=0
+          for i in $(seq 1 60); do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18999/admin/api/blacklist/status 2>/dev/null || echo "000")
+            if [ "$CODE" = "200" ]; then
+              READY=1
+              break
+            fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              break
+            fi
+            sleep 0.25
+          done
+          END_NS=$(date +%s%N)
+          COLD_START_MS=$(( (END_NS - START_NS) / 1000000 ))
+
+          {
+            echo "ready=${READY}"
+            echo "cold_start_ms=${COLD_START_MS}"
+            echo "server_pid=${SERVER_PID}"
+            if kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "rss_kb=$(ps -o rss= -p "$SERVER_PID" | tr -d ' ')"
+              echo "cpu_pct=$(ps -o %cpu= -p "$SERVER_PID" | tr -d ' ')"
+            fi
+          } | tee "$LOG_DIR/perf.log"
+
+          if [ "$READY" -eq 1 ]; then
+            echo "=== DEEP PUBLIC? & CONTRACT CHECKS ===" | tee "$LOG_DIR/http-checks.log"
+            {
+              echo -n "GET /admin/api/blacklist/status => "
+              curl -s -w " [HTTP %{http_code}]\n" http://127.0.0.1:18999/admin/api/blacklist/status
+              echo -n "GET /admin/mock Location => "
+              curl -sI http://127.0.0.1:18999/admin/mock | grep -iE "^(HTTP/|location:)" | tr '\r\n' ' '
+              echo ""
+              echo -n "GET /.well-known/openid-configuration => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/.well-known/openid-configuration
+              echo -n "GET /admin/oidc/.well-known/openid-configuration => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/.well-known/openid-configuration
+              echo -n "GET /admin/oidc/authorize => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/authorize
+              echo -n "POST /admin/oidc/token => "
+              curl -s -o /dev/null -w "%{http_code}\n" -X POST http://127.0.0.1:18999/admin/oidc/token
+              echo -n "GET /admin/oidc/userinfo => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/oidc/userinfo
+              echo -n "GET /admin/oidc/jwks => "
+              curl -s -w " [HTTP %{http_code}]\n" http://127.0.0.1:18999/admin/oidc/jwks
+              echo -n "GET /admin/api/geo-restrict/access-status => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/geo-restrict/access-status
+              echo -n "POST /admin/api/passkey/login/start (empty) => "
+              curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Content-Type: application/json" -d '{}' http://127.0.0.1:18999/admin/api/passkey/login/start
+              echo -n "GET /admin/api/waf/stats (unauth) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/waf/stats
+              echo -n "GET /admin/api/files/download (traversal unauth) => "
+              curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:18999/admin/api/files/download?path=../../etc/passwd"
+            } 2>&1 | tee -a "$LOG_DIR/http-checks.log"
+
+            python3 - <<'PY' | tee "$LOG_DIR/latency.log"
+          import concurrent.futures, time, urllib.request
+          URL = "http://127.0.0.1:18999/admin/api/blacklist/status"
+          def hit(_):
+              t0 = time.perf_counter()
+              with urllib.request.urlopen(URL, timeout=5) as r:
+                  r.read()
+              return (time.perf_counter() - t0) * 1000
+          for conc, n in [(1, 50), (10, 100), (25, 100), (50, 100)]:
+              with concurrent.futures.ThreadPoolExecutor(max_workers=conc) as ex:
+                  lat = sorted(ex.map(hit, range(n)))
+              print(f"c={conc:2d} n={n} p50={lat[int(n*0.50)]:.2f}ms p95={lat[int(n*0.95)]:.2f}ms p99={lat[n-1]:.2f}ms")
+          PY
+            if kill -0 "$SERVER_PID" 2>/dev/null; then
+              echo "rss_after_load_kb=$(ps -o rss= -p "$SERVER_PID" | tr -d ' ')" | tee -a "$LOG_DIR/perf.log"
+            fi
+          fi
+
+          echo "=== P0 Workspace Static Asset HTTP Regression ===" >> "$LOG_DIR/runtime.log"
+          NAV_BODY="$(curl -sS -w '\n%{http_code}|%{content_type}' http://127.0.0.1:18999/admin/static/workspace/navigation.js)"
+          NAV_META="$(echo "$NAV_BODY" | tail -n1)"
+          echo "navigation.js=${NAV_META}" >> "$LOG_DIR/runtime.log"
+          echo "$NAV_BODY" | grep -q "pages/?sv=" && { echo "P0_FAIL: pages/?sv= found in navigation.js" | tee -a "$LOG_DIR/runtime.log"; exit 1; } || echo "navigation.js_no_bad_prefix=PASS" >> "$LOG_DIR/runtime.log"
+          BOOT_META="$(curl -sS -o /dev/null -w '%{http_code}|%{content_type}' http://127.0.0.1:18999/admin/static/workspace/navigation-boot.js)"
+          echo "navigation-boot.js=${BOOT_META}" >> "$LOG_DIR/runtime.log"
+          for p in radar.js timetable.js homework.js credits.js bulletins.js; do
+            PMETA="$(curl -sS -o /dev/null -w '%{http_code}|%{content_type}' "http://127.0.0.1:18999/admin/static/workspace/pages/${p}")"
+            echo "pages/${p}=${PMETA}" >> "$LOG_DIR/runtime.log"
+          done
+          echo "=== End P0 Regression ===" >> "$LOG_DIR/runtime.log"
+
+          kill "$SERVER_PID" 2>/dev/null || true
+          wait "$SERVER_PID" 2>/dev/null || true
+          rm -rf "$WORKDIR"
+          exit 0
+
+      - name: Post backend runtime summary to PR #1
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Phase 5.3.1 Real Backend Runtime Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
+            if [ -f reports/phase5.3.1-runtime/perf.log ]; then
+              echo "**Perf & Startup**"
+              echo '```text'
+              cat reports/phase5.3.1-runtime/perf.log
+              cat reports/phase5.3.1-runtime/latency.log 2>/dev/null || true
+              echo '```'
+            fi
+            if [ -f reports/phase5.3.1-runtime/http-checks.log ]; then
+              echo "**HTTP Security & Public? Route Checks**"
+              echo '```text'
+              cat reports/phase5.3.1-runtime/http-checks.log
+              echo '```'
+            else
+              echo "**Account Seed Log**"
+              echo '```text'
+              cat reports/phase5.3.1-runtime/account-seed.log 2>/dev/null || true
+              echo '```'
+              echo "**Server Log Tail (did not become ready)**"
+              echo '```text'
+              tail -n 40 reports/phase5.3.1-runtime/server.log 2>/dev/null || true
+              echo '```'
+            fi
+          } > /tmp/backend-summary.md
+          gh pr comment 1 --body-file /tmp/backend-summary.md || true
+
+      - name: Upload runtime artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase53-runtime-artifacts
+          path: reports/phase5.3.1-runtime/
+          retention-days: 14

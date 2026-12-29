@@ -650,7 +650,7 @@ async fn tc_proxy_core(
     .await
     {
         Ok(resp) => resp,
-        Err(e) => {
+        Err(_e) => {
             warn!(account = %account_id, "iClass 代理請求失敗");
             return tc_error_page(StatusCode::BAD_GATEWAY, "iClass 連線失敗，請稍後再試");
         }
@@ -677,7 +677,7 @@ async fn tc_proxy_core(
                 .await
                 {
                     Ok(resp) => resp,
-                    Err(e) => {
+                    Err(_e) => {
                         warn!(account = %account_id, "iClass 代理重試請求失敗");
                         return tc_error_page(StatusCode::BAD_GATEWAY, "iClass 連線失敗，請稍後再試");
                     }
@@ -783,7 +783,7 @@ async fn tc_proxy_core(
                 bytes.extend_from_slice(&chunk);
             }
             Ok(None) => break,
-            Err(e) => {
+            Err(_e) => {
                 warn!(account = %account_id, "iClass 代理回應讀取失敗");
                 return tc_error_page(StatusCode::BAD_GATEWAY, "iClass 回應讀取失敗，請稍後再試");
             }

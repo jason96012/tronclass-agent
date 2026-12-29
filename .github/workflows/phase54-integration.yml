@@ -1,0 +1,188 @@
+name: Phase 5.4 Backend Integration Acceptance
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/a7fc9e45-tronclass-agent
+    paths:
+      - ".github/workflows/phase54-integration.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_TERM_COLOR: "always"
+
+jobs:
+  phase54-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libsqlite3-dev sqlite3 build-essential curl jq
+
+      - name: Install Rust toolchain (1.89.0)
+        uses: dtolnay/rust-toolchain@1.89.0
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: PROJECT
+
+      - name: Prepare report directory
+        run: mkdir -p reports/phase5.4
+
+      - name: Build production feature set (--no-default-features)
+        working-directory: PROJECT
+        run: |
+          set -o pipefail
+          cargo build --no-default-features 2>&1 | tee ../reports/phase5.4/cargo-build.log
+
+      - name: Run Phase 5.4 integration, rate-limit, audit-DB & stability checks
+        working-directory: PROJECT
+        run: |
+          set +e
+          BIN="$GITHUB_WORKSPACE/PROJECT/target/debug/tronclass_rollcall"
+          LOG_DIR="$GITHUB_WORKSPACE/reports/phase5.4"
+          WORKDIR="$(mktemp -d)"
+          mkdir -p "$WORKDIR/config" "$WORKDIR/materials"
+
+          export TRONCLASS_MASTER_KEY="$(openssl rand -hex 32)"
+          export TRONCLASS_CSRF_TOKEN_SECRET="$(openssl rand -hex 32)"
+          export TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP=1
+
+          (cd "$WORKDIR" && "$BIN" init) > "$LOG_DIR/init.log" 2>&1 || cp "$GITHUB_WORKSPACE/PROJECT/config/config.toml.example" "$WORKDIR/config/config.toml"
+          python3 - "$WORKDIR/config/config.toml" <<'PY'
+          import sys
+          p = sys.argv[1]
+          txt = open(p).read()
+          txt = txt.replace("enabled = false\nchannel_secret", "enabled = true\nchannel_secret")
+          txt = txt.replace("webhook_port = 8080", "webhook_port = 18999")
+          txt = txt.replace('public_base_url = ""', 'public_base_url = "http://127.0.0.1:18999"', 1)
+          if "[adapters.admin_web]" not in txt:
+              txt += '\n[adapters.admin_web]\nenabled = true\n'
+          open(p, "w").write(txt)
+          PY
+
+          printf '%s' 'TestAdmin!123456' | (cd "$WORKDIR" && "$BIN" account add admin_test -p nchu -u admin_test --password-stdin --admin) > "$LOG_DIR/seed.log" 2>&1 || true
+          printf '%s' 'TestUser!123456'  | (cd "$WORKDIR" && "$BIN" account add user_test -p nchu -u user_test  --password-stdin) >> "$LOG_DIR/seed.log" 2>&1 || true
+          printf '%s' 'TestView!123456'  | (cd "$WORKDIR" && "$BIN" account add viewer_test -p nchu -u viewer_test --password-stdin --viewer) >> "$LOG_DIR/seed.log" 2>&1 || true
+
+          (cd "$WORKDIR" && "$BIN" "$WORKDIR/config/config.toml" > "$LOG_DIR/server.log" 2>&1) &
+          SERVER_PID=$!
+
+          READY=0
+          for i in $(seq 1 60); do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18999/admin/api/blacklist/status 2>/dev/null || echo "000")
+            if [ "$CODE" = "200" ]; then
+              READY=1
+              break
+            fi
+            sleep 0.25
+          done
+
+          {
+            echo "ready=${READY}"
+            echo "server_pid=${SERVER_PID}"
+            echo "rss_before_kb=$(ps -o rss= -p "$SERVER_PID" | tr -d ' ')"
+            echo "fd_before=$(ls -1 /proc/$SERVER_PID/fd 2>/dev/null | wc -l)"
+          } | tee "$LOG_DIR/stability.log"
+
+          if [ "$READY" -eq 1 ]; then
+            echo "=== PHASE 5.4 NOT_TESTED COVERAGE ===" | tee "$LOG_DIR/integration.log"
+            {
+              echo -n "GET /number => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/number
+
+              echo -n "GET /admin/api/shares (unauth) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/shares
+
+              echo -n "GET /pub/share (invalid sig) => "
+              curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:18999/pub/share?path=a.txt&exp=1&sid=bad&sig=bad"
+
+              echo -n "GET /admin/api/waf/stats (unauth F-52-01) => "
+              curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18999/admin/api/waf/stats
+
+              echo "=== B-52-10 RATE LIMIT (8 failed logins) ==="
+              for i in $(seq 1 8); do
+                CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+                  -H "Origin: http://127.0.0.1:18999" \
+                  -H "Content-Type: application/json" \
+                  -d '{"username":"nonexistent_test","password":"wrong"}' \
+                  http://127.0.0.1:18999/admin/api/login)
+                echo "attempt_${i}=${CODE}"
+              done
+
+              echo "=== B-52-12 SQLITE AUDIT TABLES CHECK ==="
+              if [ -f "$WORKDIR/config/accounts.db" ]; then
+                echo "login_events_count=$(sqlite3 "$WORKDIR/config/accounts.db" "SELECT COUNT(*) FROM login_events;" 2>/dev/null || echo 'N/A')"
+                echo "activity_events_count=$(sqlite3 "$WORKDIR/config/accounts.db" "SELECT COUNT(*) FROM activity_events;" 2>/dev/null || echo 'N/A')"
+                echo "sqlite_integrity=$(sqlite3 "$WORKDIR/config/accounts.db" "PRAGMA integrity_check;" 2>/dev/null || echo 'N/A')"
+              fi
+            } 2>&1 | tee -a "$LOG_DIR/integration.log"
+
+            # Sustained load (500 concurrent requests across c=20)
+            python3 - <<'PY' | tee "$LOG_DIR/sustained.log"
+          import concurrent.futures, time, urllib.request
+          URL = "http://127.0.0.1:18999/admin/api/blacklist/status"
+          def hit(_):
+              t0 = time.perf_counter()
+              with urllib.request.urlopen(URL, timeout=5) as r:
+                  r.read()
+              return (time.perf_counter() - t0) * 1000
+          with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+              lat = sorted(ex.map(hit, range(500)))
+          print(f"sustained c=20 n=500 p50={lat[250]:.2f}ms p95={lat[475]:.2f}ms p99={lat[495]:.2f}ms")
+          PY
+
+            {
+              echo "rss_after_kb=$(ps -o rss= -p "$SERVER_PID" | tr -d ' ')"
+              echo "fd_after=$(ls -1 /proc/$SERVER_PID/fd 2>/dev/null | wc -l)"
+              echo "cpu_after_pct=$(ps -o %cpu= -p "$SERVER_PID" | tr -d ' ')"
+            } | tee -a "$LOG_DIR/stability.log"
+          fi
+
+          kill "$SERVER_PID" 2>/dev/null || true
+          wait "$SERVER_PID" 2>/dev/null || true
+          rm -rf "$WORKDIR"
+          exit 0
+
+      - name: Post Phase 5.4 summary to PR #1
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Phase 5.4 Integration Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
+            if [ -f reports/phase5.4/integration.log ]; then
+              echo '```text'
+              cat reports/phase5.4/integration.log
+              echo '```'
+            fi
+            if [ -f reports/phase5.4/stability.log ]; then
+              echo "**Stability & Load**"
+              echo '```text'
+              cat reports/phase5.4/stability.log
+              cat reports/phase5.4/sustained.log 2>/dev/null || true
+              echo '```'
+            fi
+          } > /tmp/p54-summary.md
+          gh pr comment 1 --body-file /tmp/p54-summary.md || true
+
+      - name: Upload Phase 5.4 artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase54-integration-artifacts
+          path: reports/phase5.4/
+          retention-days: 14

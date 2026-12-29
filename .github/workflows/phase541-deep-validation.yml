@@ -1,0 +1,173 @@
+name: Phase 5.4.1 Deep Validation (600s Soak + SQLite)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/a7fc9e45-tronclass-agent
+    paths:
+      - ".github/workflows/phase541-deep-validation.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_TERM_COLOR: "always"
+
+jobs:
+  soak-and-sqlite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libssl-dev libsqlite3-dev sqlite3 build-essential curl jq
+
+      - name: Install Rust toolchain (1.89.0)
+        uses: dtolnay/rust-toolchain@1.89.0
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: PROJECT
+
+      - name: Prepare report directory
+        run: mkdir -p reports/phase5.4.1
+
+      - name: Build production feature set (--no-default-features)
+        working-directory: PROJECT
+        run: cargo build --no-default-features
+
+      - name: Run 600s soak test + SQLite concurrency + login rate-limit
+        working-directory: PROJECT
+        run: |
+          set +e
+          BIN="$GITHUB_WORKSPACE/PROJECT/target/debug/tronclass_rollcall"
+          LOG_DIR="$GITHUB_WORKSPACE/reports/phase5.4.1"
+          WORKDIR="$(mktemp -d)"
+          mkdir -p "$WORKDIR/config" "$WORKDIR/materials"
+
+          export TRONCLASS_MASTER_KEY="$(openssl rand -hex 32)"
+          export TRONCLASS_CSRF_TOKEN_SECRET="$(openssl rand -hex 32)"
+          export TRONCLASS_ALLOW_INSECURE_LOCAL_HTTP=1
+
+          (cd "$WORKDIR" && "$BIN" init) > "$LOG_DIR/init.log" 2>&1 || cp "$GITHUB_WORKSPACE/PROJECT/config/config.toml.example" "$WORKDIR/config/config.toml"
+          python3 - "$WORKDIR/config/config.toml" <<'PY'
+          import sys
+          p = sys.argv[1]
+          txt = open(p).read()
+          txt = txt.replace("enabled = false\nchannel_secret", "enabled = true\nchannel_secret")
+          txt = txt.replace("webhook_port = 8080", "webhook_port = 18999")
+          txt = txt.replace('public_base_url = ""', 'public_base_url = "http://127.0.0.1:18999"', 1)
+          if "[adapters.admin_web]" not in txt:
+              txt += '\n[adapters.admin_web]\nenabled = true\n'
+          open(p, "w").write(txt)
+          PY
+
+          printf '%s' 'TestAdmin!123456' | (cd "$WORKDIR" && "$BIN" account add admin_test -p nchu -u admin_test --password-stdin --admin) > "$LOG_DIR/seed.log" 2>&1 || true
+          printf '%s' 'TestUser!123456'  | (cd "$WORKDIR" && "$BIN" account add user_test -p nchu -u user_test  --password-stdin) >> "$LOG_DIR/seed.log" 2>&1 || true
+          printf '%s' 'TestView!123456'  | (cd "$WORKDIR" && "$BIN" account add viewer_test -p nchu -u viewer_test --password-stdin --viewer) >> "$LOG_DIR/seed.log" 2>&1 || true
+
+          (cd "$WORKDIR" && "$BIN" "$WORKDIR/config/config.toml" > "$LOG_DIR/server.log" 2>&1) &
+          SERVER_PID=$!
+
+          for i in $(seq 1 60); do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:18999/admin/api/blacklist/status 2>/dev/null || echo "000")
+            if [ "$CODE" = "200" ]; then break; fi
+            sleep 0.25
+          done
+
+          echo "server_pid=${SERVER_PID}" > "$LOG_DIR/soak.log"
+          python3 - "$SERVER_PID" "$WORKDIR/config/accounts.db" <<'PY' >> "$LOG_DIR/soak.log"
+          import concurrent.futures, os, sqlite3, subprocess, sys, time, urllib.request
+
+          pid = int(sys.argv[1])
+          db_path = sys.argv[2]
+          url = "http://127.0.0.1:18999/admin/api/blacklist/status"
+
+          def sample_proc():
+              rss = subprocess.check_output(["ps", "-o", "rss=", "-p", str(pid)]).decode().strip()
+              cpu = subprocess.check_output(["ps", "-o", "%cpu=", "-p", str(pid)]).decode().strip()
+              fds = len(os.listdir(f"/proc/{pid}/fd"))
+              return rss, cpu, fds
+
+          def hit(_):
+              t0 = time.perf_counter()
+              try:
+                  with urllib.request.urlopen(url, timeout=5) as r:
+                      ok = r.status == 200
+                      r.read()
+                  return ok, (time.perf_counter() - t0) * 1000
+              except Exception:
+                  return False, (time.perf_counter() - t0) * 1000
+
+          print("t_sec,ok,err,p50_ms,p95_ms,p99_ms,rss_kb,cpu_pct,fds")
+          t_start = time.time()
+          for bucket in range(1, 11):  # 10 x 60s = 600s
+              b_end = t_start + bucket * 60
+              ok_n, err_n, lats = 0, 0, []
+              while time.time() < b_end:
+                  with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+                      for ok, dt in ex.map(hit, range(20)):
+                          if ok:
+                              ok_n += 1
+                          else:
+                              err_n += 1
+                          lats.append(dt)
+                  time.sleep(0.5)
+              lats.sort()
+              n = max(len(lats), 1)
+              rss, cpu, fds = sample_proc()
+              print(f"{bucket*60},{ok_n},{err_n},{lats[int(n*0.5)]:.2f},{lats[int(n*0.95)]:.2f},{lats[n-1]:.2f},{rss},{cpu},{fds}")
+
+          # SQLite concurrency & integrity check
+          if os.path.exists(db_path):
+              errs = []
+              def reader(_):
+                  try:
+                      con = sqlite3.connect(db_path, timeout=5)
+                      con.execute("SELECT COUNT(*) FROM sqlite_master;").fetchone()
+                      con.close()
+                  except Exception as e:
+                      errs.append(str(e))
+              with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+                  list(ex.map(reader, range(64)))
+              con = sqlite3.connect(db_path, timeout=5)
+              integrity = con.execute("PRAGMA integrity_check;").fetchone()[0]
+              con.close()
+              print(f"sqlite_concurrent_reads=64 errors={len(errs)} integrity={integrity}")
+          PY
+
+          kill "$SERVER_PID" 2>/dev/null || true
+          wait "$SERVER_PID" 2>/dev/null || true
+          rm -rf "$WORKDIR"
+          exit 0
+
+      - name: Post Phase 5.4.1 600s soak summary to PR #1
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Phase 5.4.1 Deep Validation (600s Soak + SQLite) Run \`${{ github.run_id }}\` (\`${{ github.sha }}\`)"
+            echo '```text'
+            cat reports/phase5.4.1/soak.log 2>/dev/null || echo "soak.log missing"
+            echo '```'
+          } > /tmp/p541-summary.md
+          gh pr comment 1 --body-file /tmp/p541-summary.md || true
+
+      - name: Upload Phase 5.4.1 deep artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase541-deep-artifacts
+          path: reports/phase5.4.1/
+          retention-days: 14

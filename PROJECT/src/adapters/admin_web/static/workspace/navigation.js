@@ -35,6 +35,10 @@
 
   /** factory 與頁面專用 CSS 的唯一來源目錄；不接受任何其他路徑。 */
   const PAGE_ASSET_DIR = '/admin/static/workspace/pages/';
+  // 只在檔名通過白名單後附加控制器的版本，避免 immutable 快取混用舊頁面。
+  const scriptSrc = document.currentScript && document.currentScript.src;
+  const buildId = scriptSrc && new URL(scriptSrc).searchParams.get('sv');
+  const pageVersion = /^b[0-9a-f]{12}$/.test(buildId) ? '?sv=' + buildId : '';
   /** 只允許 `name.js`／`name.css` 這種扁平檔名（杜絕 `..`、斜線、絕對路徑）。 */
   const PAGE_ASSET_NAME = /^[a-z0-9][a-z0-9-]*\.(js|css)$/;
   /** 內容區標記：遷移頁面必須把主內容包在這裡。 */
@@ -565,7 +569,7 @@
            `script.src = string` 是 Trusted Types 的 sink，會經過 default policy
            的 createScriptURL（trusted-types-init.js，只放行同源）。被擋下來時是
            丟例外而不是靜默失敗，這裡接住並轉成可重試的載入錯誤。 */
-        script.src = url;
+        script.src = url + pageVersion;
       } catch (error) {
         factoryLoads.delete(file);
         reject(new Error('頁面模組被 Trusted Types 拒絕：' + file));
@@ -589,7 +593,7 @@
       if (!link || link.dataset.tc6PageCss !== href) {
         link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = href;
+        link.href = href + pageVersion;
         link.dataset.tc6PageCss = href;
         link.dataset.tc6PageStyle = route.id;
         document.head.append(link);
@@ -890,8 +894,9 @@
           loadFactoryScript(route.factory),
           Promise.resolve(syncStyles(route)),
         ]);
-      } catch {
+      } catch (err) {
         if (seq !== mountSeq) return false;
+        console.error('[workspace] 頁面資源載入失敗:', route.id, route.factory, err);
         showState(box, 'error', '頁面資源載入失敗，請重試。', route);
         return false;
       }

@@ -333,7 +333,7 @@ const ASSETS: &[(&str, &str)] = &[
 
 static BUILD_ID: Lazy<String> = Lazy::new(|| {
     let mut hasher = Sha256::new();
-    for (path, content) in ASSETS {
+    for (path, content) in ASSETS.iter().copied().chain(super::workspace::versioned_assets()) {
         hasher.update(path.as_bytes());
         hasher.update(&[0]);
         hasher.update(content.as_bytes());
@@ -381,7 +381,41 @@ pub(super) fn rewrite_asset_versions(input: &str) -> Cow<'_, str> {
     if !input.contains("/admin/static/") && !input.contains("/pub/static/") {
         return Cow::Borrowed(input);
     }
-    let replacement = format!("$1?sv={}", *BUILD_ID);
-    ASSET_URL_RE.replace_all(input, replacement)
+    ASSET_URL_RE.replace_all(input, |caps: &regex::Captures<'_>| {
+        let path = caps.get(1).map(|m| m.as_str()).unwrap_or_default();
+        // P0 修復：目錄前綴（如 '/admin/static/workspace/pages/'）不得附加 ?sv=，
+        // 否則 JS 再拼接檔名會變成 'pages/?sv=bXXXXradar.js' 造成全站資源載入失敗。
+        if path.ends_with('/') {
+            return caps.get(0).map(|m| m.as_str()).unwrap_or_default().to_string();
+        }
+        format!("{path}?sv={}", *BUILD_ID)
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn csp_matches_versioned_inline_script() {
+        use super::super::{csp_sha256_token, html_page_response};
+        let script = "const src = '/admin/static/workspace/navigation.js';";
+        let response = html_page_response(&Default::default(), format!("<script>{script}</script>"));
+        let csp = response.headers()["content-security-policy"].to_str().unwrap().to_owned();
+        let body = axum::body::to_bytes(response.into_body(), 4096).await.unwrap();
+        let expected = format!("const src = '/admin/static/workspace/navigation.js?sv={}';", build_id());
+        assert_eq!(&body[..], format!("<script>{expected}</script>").as_bytes());
+        assert!(csp.contains(&csp_sha256_token(&expected)));
+        assert!(!csp.contains(&csp_sha256_token(script)));
+    }
+
+    #[test]
+    fn directory_prefix_is_not_versioned() {
+        let dir = "const PAGE_ASSET_DIR = '/admin/static/workspace/pages/';";
+        assert_eq!(rewrite_asset_versions(dir), dir);
+        let file = "/admin/static/workspace/pages/radar.js";
+        assert!(rewrite_asset_versions(file).starts_with("/admin/static/workspace/pages/radar.js?sv="));
+        assert!(!rewrite_asset_versions(file).contains("pages/?sv="));
+    }
 }
 

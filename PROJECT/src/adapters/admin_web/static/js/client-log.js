@@ -7,7 +7,7 @@
  * 設計：
  *   - 只在已登入的頁面生效（伺服器端要 session；未登入 401 就靜默丟棄）。
  *   - 每頁最多送 20 筆、同一訊息 60 秒內只送一次，避免錯誤迴圈灌爆。
- *   - 用 navigator.sendBeacon（頁面卸載時也能送出），不支援時退回 fetch keepalive。
+ *   - 使用 fetch keepalive，讓卸載時的回報也能攜帶 CSRF header。
  *   - 不送 cookie 以外的任何識別；訊息、堆疊都在伺服器端截斷與過濾控制字元。
  *   - PAGE_BOOT_WATCHDOG_V1 在 sessionStorage 留下的重載紀錄（tronclass_boot_watchdog_v1）
  *     於下一次載入時補送一筆「boot_watchdog_reload」，讓看門狗真的被觸發時有跡可循。
@@ -73,15 +73,11 @@
     };
     var body = JSON.stringify(payload);
     try {
-      if (navigator.sendBeacon) {
-        var blob = new Blob([body], { type: 'application/json' });
-        if (navigator.sendBeacon(ENDPOINT, blob)) return;
-      }
-    } catch (_) {}
-    try {
+      var token = document.documentElement.getAttribute('data-csrf');
+      if (!token) return;
       fetch(ENDPOINT, {
         method: 'POST', credentials: 'same-origin', keepalive: true, cache: 'no-store',
-        headers: { 'content-type': 'application/json' }, body: body
+        headers: { 'content-type': 'application/json', 'X-CSRF-Token': token }, body: body
       }).catch(function () {});
     } catch (_) {}
   }
