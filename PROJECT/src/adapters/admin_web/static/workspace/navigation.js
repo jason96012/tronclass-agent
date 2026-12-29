@@ -218,6 +218,19 @@
   /** 由 host route 取得要啟用的 dashboard `data-view`。 */
   function hostViewOf(route) {
     if (!route) return null;
+    /* HOST_HASH_VIEW_V1（phase 6.3）：`/admin/dashboard#accounts` 這種「宿主 URL +
+       in-shell 分頁 hash」在 popstate／回宿主解析時，原本一律吃 route.view
+       （dashboard 固定 overview），使用者按上一頁回到 #accounts 會被強制拉回
+       #overview 並改寫 hash（實測 probe-interact：back 後 hash=#overview、
+       active=overview）。hash 若指向本文件真實存在的分頁，且該視圖不是
+       nativeRedirect 整頁導向（timetable／materials 維持既定整頁行為、不搶），
+       就以 hash 為準；其餘維持原本 route.view 語意。 */
+    const hashView = (location.hash || '').replace(/^#/, '');
+    if (hashView && /^[A-Za-z][\w-]*$/.test(hashView)
+        && (!Array.isArray(catalog) || !nativeRedirectForView(hashView))
+        && document.querySelector('.tab[data-view="' + hashView + '"]')) {
+      return hashView;
+    }
     if (typeof route.view === 'string' && route.view) return route.view;
     return route.id === 'dashboard' ? 'overview' : route.id;
   }
