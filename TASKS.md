@@ -1,0 +1,33 @@
+# Phase 6.3 任務清單（TASKS.md）
+
+狀態標記：[x] 完成（附證據）、[~] 部分完成、[ ] 未做。
+
+## 1. 全站視覺/一致性（靜態殼層，33 路由 × 桌機/手機 × 深淺色）
+- [x] dashboard.html batch-2 兩處 inline script 缺 `}` → 修復（node --check 20/20；全站 30 HTML+79 JS 0 錯誤）
+- [x] 淺色 `--ds-muted` 對比不足 → `#666b7a`（≥4.52）
+- [x] DS token-map 缺 `--primaryText` → activity/settings 深色按鈕 1.09/1.78 → ≥4.5
+- [x] devices 深色 `.danger/.bad`、detection-schedule/rest-days 深色 `.message.bad` → `#ff9b93`
+- [x] rest-days 色票 + `.tag.soft` 4.08 → 4.65（深 5.81）
+- [x] login.html 分隔符/👁 對比 + 22 個深色選擇器 `:is(html.dark-mode,html[data-theme=dark])` 穩健化
+- [x] blacklist 手機版頂列溢出（docW 436→390、brand 壓成 0）→ 修復
+- [x] 最終 probe run 7：HARD(ratio<3/溢出)=0；nav aria-current 一致（hostViewOf 修復後迴歸通過）
+
+## 2. 導覽穩定性（55 路由）
+- [x] 直接 URL 載入 + title 稽核（runtime 全站一致 `X · TronClass Panel`）
+- [x] **hostViewOf() 忽略 hash 缺陷**：popstate 回 `/admin/dashboard#accounts` 被強制改寫成 `#overview`（真實產品缺陷，probe-interact 捕捉）→ hash 指向本文件 in-shell 分頁時以 hash 為準（nativeRedirect 視圖除外）→ back/forward 全過
+- [x] 宿主分頁語意確認：overview/accounts/rollcall/maintenance = in-shell；timetable→`/admin/timetable`、materials→`/admin/files` = 整頁導向（by design）
+- [x] 快速切換 / 前進後退 / 深連結直接載入 / 子視圖重整 → probe-interact 28/28 PASS
+- [x] 手機底部導覽 + 更多面板開合/登出樣式 → PASS（`#mobileMoreBtnFinalV2`/`.moreDone`）
+
+## 3. 功能互動（Console / pageerror / 資源載入）
+- [x] console-sweep：62 route-combos — pageerror=0、console error=0、資源 404=0
+  （修正過程中發現並補齊 harness 映射：js/ 白名單 4 檔、AI 白名單 10 檔、
+  `dashboard-ui.js` 與 `dashboard-extras.css` concat bundle、`/admin/mock` 307）
+- [x] routes.json ERR_ABORTED（password/passkey）= navigation.js 刻意的防護式可選 fetch，預期雜訊
+- [ ] 真實 API 資料流（loading/empty/error/permission）— **未驗證**：無 Rust 工具鏈 + Actions 禁用
+- [ ] Modal/表單提交後的 API 錯誤呈現 — 同上，僅完成開合與 UI 層驗證
+
+## 4. 交付
+- [x] 分支 `arena/aafed865-tronclass-agent` + rollback tag `rollback/phase6.3-base`
+- [x] commits：54c7bb8（dashboard 語法）、5f86b20（AA/深色/手機）、4f95b25（harness 工具）+ 本輪 hostViewOf/互動探針
+- [x] TASKS.md / PROGRESS.md 維護

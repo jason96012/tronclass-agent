@@ -57,8 +57,23 @@ const server = http.createServer((req, res) => {
   if (p.startsWith('/admin/static/') || p.startsWith('/pub/static/')) {
     const rel = p.replace(/^\/(admin|pub)\/static\//, '').split('?')[0];
     const FLAT_CSS = new Set(['maintenance-components.css', 'account-components.css', 'mobile-timetable.css', 'mobile-navigation.css', 'dashboard.css', 'dashboard-late-fixes.css', 'dashboard-mobile.css', 'dashboard-components.css', 'dashboard-access.css', 'dashboard-extras.css', 'material-preview.css']);
-    const FLAT_JS = new Set(['credits.js', 'maintenance-implementation.js', 'maintenance.js', 'dashboard-ui.js', 'app-settings.js', 'session-security.js', 'web-push.js', 'live-events.js', 'client-log.js', 'url-safety.js', 'rollcall-detect.js', 'rollcall-pending-fab.js', 'core-api.js', 'subpage-fetch.js']);
+    const FLAT_JS = new Set(['credits.js', 'maintenance-implementation.js', 'maintenance.js', 'dashboard-ui.js', 'app-settings.js', 'session-security.js', 'web-push.js', 'live-events.js', 'client-log.js', 'url-safety.js', 'rollcall-detect.js', 'rollcall-pending-fab.js', 'core-api.js', 'subpage-fetch.js', 'accounts.js', 'mock-rollcall.js', 'timetable.js', 'notifications-page.js']);
     let fsRel;
+    if (rel.startsWith('ai/')) {
+      // ai_chat.rs whitelist: opencode.css → static/opencode.css, js/opencode.js → static/js/opencode.js
+      const AI_JS = ['state.js', 'api.js', 'markdown.js', 'composer.js', 'timeline.js', 'panels.js', 'command-palette.js', 'keyboard.js', 'opencode.js', 'icons.js'];
+      if (rel === 'ai/opencode.css') return serveFile(res, path.join(STATIC_ROOT, 'opencode.css'));
+      const m = /^ai\/js\/(.+)$/.exec(rel);
+      if (m && AI_JS.includes(m[1])) return serveFile(res, path.join(STATIC_ROOT, 'js', m[1]));
+      res.writeHead(404); return res.end('not found');
+    }
+    if (rel === 'js/dashboard-ui.js' || rel === 'dashboard-ui.js') {
+      // Bundle URL: DASHBOARD_UI_JS = concat of dashboard-*.js modules (pages.rs:124)
+      const parts = ['dashboard-permissions.js', 'dashboard-cookie-badge.js', 'dashboard-more-buttons.js', 'dashboard-more-links.js', 'dashboard-modal.js', 'dashboard-more-pages.js', 'dashboard-live-alerts.js', 'dashboard-header-spacious.js']
+        .map(f => fs.readFileSync(path.join(STATIC_ROOT, 'js', f), 'utf8'));
+      res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(parts.join('\n'));
+    }
     if (rel === 'dashboard-extras.css') {
       // Bundle URL: DASHBOARD_EXTRAS_CSS = concat(dashboard-mobile, maintenance-components, dashboard-components, dashboard-access)
       const parts = ['dashboard-mobile.css', 'maintenance-components.css', 'dashboard-components.css', 'dashboard-access.css']
