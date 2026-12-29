@@ -333,7 +333,7 @@ const ASSETS: &[(&str, &str)] = &[
 
 static BUILD_ID: Lazy<String> = Lazy::new(|| {
     let mut hasher = Sha256::new();
-    for (path, content) in ASSETS {
+    for (path, content) in ASSETS.iter().copied().chain(super::workspace::versioned_assets()) {
         hasher.update(path.as_bytes());
         hasher.update(&[0]);
         hasher.update(content.as_bytes());
@@ -395,6 +395,19 @@ pub(super) fn rewrite_asset_versions(input: &str) -> Cow<'_, str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn csp_matches_versioned_inline_script() {
+        use super::super::{csp_sha256_token, html_page_response};
+        let script = "const src = '/admin/static/workspace/navigation.js';";
+        let response = html_page_response(&Default::default(), format!("<script>{script}</script>"));
+        let csp = response.headers()["content-security-policy"].to_str().unwrap().to_owned();
+        let body = axum::body::to_bytes(response.into_body(), 4096).await.unwrap();
+        let expected = format!("const src = '/admin/static/workspace/navigation.js?sv={}';", build_id());
+        assert_eq!(&body[..], format!("<script>{expected}</script>").as_bytes());
+        assert!(csp.contains(&csp_sha256_token(&expected)));
+        assert!(!csp.contains(&csp_sha256_token(script)));
+    }
 
     #[test]
     fn directory_prefix_is_not_versioned() {

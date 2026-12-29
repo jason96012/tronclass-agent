@@ -4,6 +4,9 @@ use axum::extract::Path;
 use axum::http::{header, HeaderValue, StatusCode};
 use axum::response::IntoResponse;
 
+const CONTROLLER: &str = include_str!("static/workspace/navigation.js");
+const BOOT: &str = include_str!("static/workspace/navigation-boot.js");
+const STYLES: &str = include_str!("static/workspace/workspace.css");
 const ROUTES: &str = include_str!("static/workspace/routes.json");
 
 /// SHELL_PAGE_ASSETS_V1：遷移頁面的 factory 與頁面專用 CSS 白名單。
@@ -124,6 +127,17 @@ const PAGE_STYLES: &[(&str, &str)] = &[
     ),
 ];
 
+pub(super) fn versioned_assets() -> impl Iterator<Item = (&'static str, &'static str)> {
+    [
+        ("navigation.js", CONTROLLER),
+        ("navigation-boot.js", BOOT),
+        ("workspace.css", STYLES),
+        ("routes.json", ROUTES),
+    ]
+    .into_iter()
+    .chain(PAGE_SCRIPTS.iter().chain(PAGE_STYLES).copied())
+}
+
 pub(super) async fn registry() -> Response {
     admin_static_asset("application/json; charset=utf-8", ROUTES)
 }
@@ -131,21 +145,21 @@ pub(super) async fn registry() -> Response {
 pub(super) async fn controller() -> Response {
     admin_static_asset(
         "application/javascript; charset=utf-8",
-        include_str!("static/workspace/navigation.js"),
+        CONTROLLER,
     )
 }
 
 pub(super) async fn boot_controller() -> Response {
     admin_static_asset(
         "application/javascript; charset=utf-8",
-        include_str!("static/workspace/navigation-boot.js"),
+        BOOT,
     )
 }
 
 pub(super) async fn styles() -> Response {
     admin_static_asset(
         "text/css; charset=utf-8",
-        include_str!("static/workspace/workspace.css"),
+        STYLES,
     )
 }
 
