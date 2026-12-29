@@ -651,9 +651,23 @@
        屬性由控制器負責加與移除（而不是靠 CSS :has），回宿主時一定復原。 */
     if (box) host.setAttribute('data-tc6-outlet-host', '');
     else host.removeAttribute('data-tc6-outlet-host');
+    syncHostOrder(host, box);
     return box || null;
   }
 
+  /* PHASE6_RAIL_FIX_V1：左側 rail（nav.tabs）實際上位於 .protected 裡，
+     而 outlet-host 時 .protected 的其餘子節點會被隱藏、rail 保留（見
+     workspace.css）。outlet 以 prepend 掛進 main 後 DOM 順序是
+     [outlet, .protected]，平板寬度（rail 是靜態頁籤列）時頁籤列會跑到
+     內容下方；桌面寬度 rail 是 fixed 不受順序影響。
+     這裡只把 .protected 移到 outlet 之前（冪等、不用標記），
+     回宿主時 outlet 被移除、.protected 回到 main 的唯一位置，不需還原動作。
+     rail 本身不移動，避免 `.protected nav.tabs` 的既有樣式作用域失效。 */
+  function syncHostOrder(host, box) {
+    if (!box) return;
+    const prot = host.querySelector(':scope > .protected');
+    if (prot && box.previousElementSibling !== prot) host.insertBefore(prot, box);
+  }
   /* ── 8. 生命週期 ─────────────────────────────────────────────────────── */
 
   /** 中止目前頁面、作廢進行中的掛載，並回傳新的序號。 */

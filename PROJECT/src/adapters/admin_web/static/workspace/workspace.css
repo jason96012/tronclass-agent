@@ -246,8 +246,14 @@ html[data-tc6-shell] body > .tc6-page-head {
    光暈都留在原地，因此不得出現整頁重載、白屏或第二個 Header。
    ══════════════════════════════════════════════════════════════════════════ */
 
-/* 有掛載容器時，宿主 dashboard 的六個分頁整塊讓位（由控制器負責加／移除）。 */
-main[data-tc6-outlet-host] > .protected {display:none}
+/* 有掛載容器時，宿主 dashboard 的六個分頁讓位（由控制器負責加／移除）。
+   PHASE6_RAIL_FIX_V1：左側 rail（nav.tabs）就在 .protected 裡，原本整塊
+   display:none 會把 position:fixed 的 rail 也藏掉（祖先 none 連 fixed 子孫
+   一起隱藏），使掛載頁面左側出現空白欄。改成只隱藏 .protected 的其餘子節點、
+   保留 rail 本身；rail 的桌面樣式全部掛在 `.protected nav.tabs` 下，
+   位置不動才能不掉樣式。平板寬度 rail 是靜態頁籤列，排序由
+   navigation.js 的 syncHostOrder 把 .protected 移到 outlet 之前處理。 */
+main[data-tc6-outlet-host] > .protected > :not(nav.tabs) {display:none}
 
 .tc6-outlet {
   display:block;
@@ -476,4 +482,13 @@ main[data-tc6-outlet-host] > .protected {display:none}
   :is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(.skel,.badge,.chip,.tag,.pill,.status-pill,.countdown-badge) {
     animation:none;
   }
+}
+
+/* ══ PHASE 6 P0：捲動定位不被 sticky header 遮住（PHASE6_SCROLL_MARGIN_V1）══
+   錨點跳轉／捲動還原（scrollIntoView、fragment）時，目標卡片會貼齊視窗頂端，
+   直接被 62px（手機 56px）的 sticky header 蓋住。給內容區的 section／card
+   補 scroll-margin-top，讓定位點停在 header 下方。scrollTo() 的絕對像素
+   捲動還原不受此影響（那是既有行為）。 */
+:is(html[data-tc6-shell],html[data-workspace-route]) :is([data-tc6-page],[data-workspace-content]) :is(section,.card) {
+  scroll-margin-top:calc(var(--tc6-header-h) + 16px);
 }
