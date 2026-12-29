@@ -23,6 +23,7 @@
 - [x] console-sweep：62 route-combos — pageerror=0、console error=0、資源 404=0
   （修正過程中發現並補齊 harness 映射：js/ 白名單 4 檔、AI 白名單 10 檔、
   `dashboard-ui.js` 與 `dashboard-extras.css` concat bundle、`/admin/mock` 307）
+- [x] viewer（非管理員）權限 UI：data-admin=0 → resetRollcalls 隱藏、啟動器無「系統維護」、管理入口過濾，viewer/admin 兩態 0 pageerror（viewer-check.js 8/8 PASS）
 - [x] routes.json ERR_ABORTED（password/passkey）= navigation.js 刻意的防護式可選 fetch，預期雜訊
 - [ ] 真實 API 資料流（loading/empty/error/permission）— **未驗證**：無 Rust 工具鏈 + Actions 禁用
 - [ ] Modal/表單提交後的 API 錯誤呈現 — 同上，僅完成開合與 UI 層驗證
