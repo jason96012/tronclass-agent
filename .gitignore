@@ -2,3 +2,6 @@ GIT/tronclass-v6-history.bundle
 
 *.zip
 *.bundle
+
+# visual-harness probe artifacts (screenshots/findings)
+acceptance/visual-harness/out/
