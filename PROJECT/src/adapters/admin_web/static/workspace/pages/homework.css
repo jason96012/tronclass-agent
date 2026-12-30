@@ -13,7 +13,7 @@
 html[data-theme="light"] [data-tc6-page="homework"]{color-scheme:light}
 html[data-theme="dark"] [data-tc6-page="homework"]{color-scheme:dark}
 [data-tc6-page="homework"] *{box-sizing:border-box}
-[data-tc6-page="homework"],[data-tc6-page="homework"]{margin:0;min-height:100%;background:var(--hw-bg)!important;color:var(--hw-text)!important}
+[data-tc6-page="homework"],[data-tc6-page="homework"],[data-tc6-page="homework"]{margin:0;background:transparent!important;color:var(--hw-text)!important}
 [data-tc6-page="homework"]{font-family:Inter,"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 [data-tc6-page="homework"].shell{width:min(1400px,calc(100% - 64px));margin:auto;padding:32px 0 52px}
 [data-tc6-page="homework"] .top{display:flex;align-items:center;gap:12px;margin-bottom:24px}

@@ -3,6 +3,8 @@
    已驗證頁面首屏即生效；`data-workspace-route` 只出現在少數有呼叫 decorate() 的頁面，
    兩者都開放出同一組變數，讓漸進式上線期間新舊頁面拿到相同色票。 */
 :is(html[data-tc6-shell], html[data-workspace-route]) {
+  /* DS-BASE_V1：內容畫布基底色（與 Golden Reference 的 --ov-base 對齊）。
+     各頁根／outlet 改透明後，由 html 畫布＋.tc6-ambient 光暈呈現底色。 */
   --tc6-paper:#fdfdfe;
   --tc6-ink:#22232b;
   --tc6-muted:#606473;
@@ -274,8 +276,14 @@ main[data-tc6-outlet-host] > .protected > :not(nav.tabs) {display:none}
    不在列舉內，維持 PHASE6_RAIL_FIX_V1 的行為。 */
 main[data-tc6-outlet-host] > .protected > :is(#view-overview.active,#view-accounts.active,#view-rollcall.active,#view-timetable.active,#view-materials.active,#view-maintenance.active) {display:none!important}
 
+/* DS-BASE_V1：畫布由 theme.css「html,body{background-color:var(--bg)!important}」
+   統一繪製（--bg→--tc-bg→--ds-bg=#f0f0f3，與殼層/Golden Reference 一致）。
+   各頁根／outlet 全部透明，讓 .tc6-ambient 的極淡光暈可見——先前各頁把
+   html/body/outlet/[data-workspace-content] 塗成不透明 #f7f7fa／var(--ds-bg)，
+   手機版整屏純白、光暈被蓋。卡片維持 --ds-paper 白面（已與 --tc6-paper 對齊）。 */
 .tc6-outlet {
   display:block;
+  background:transparent;
   min-height:calc(100vh - var(--tc6-header-h) * 2);
   min-height:calc(100dvh - var(--tc6-header-h) * 2);
   outline:none;
@@ -382,13 +390,13 @@ main[data-tc6-outlet-host] > .protected > :is(#view-overview.active,#view-accoun
    11 個子頁原本各自複製 4 段相同的 DS-1.2 色碼（淺色／prefers-dark／data-theme=dark／
    light 覆寫），共 44 段、約 500 個硬寫色值。PHASE 4.6 起改由這裡宣告一次，
    頁面 CSS 只引用 var(--ds-*)，主題切換由這裡負責；值與 PHASE 4.5 完全相同。 */
-:is(html[data-tc6-shell],html[data-workspace-route]){ --tc-bg:var(--ds-bg);--tc-paper:var(--ds-paper);--tc-layer:var(--ds-layer);--tc-text:var(--ds-text);--tc-muted:var(--ds-muted);--tc-line:var(--ds-line);--ds-bg:#f7f7fa;--ds-paper:#ffffff;--ds-layer:#f4f4f7;--ds-soft2:#ececf2;--ds-line:#e7e7ec;--ds-line2:#efeff3;--ds-text:#22232b;--ds-muted:#666b7a;--ds-brand:#5349df;--ds-on-brand:#ffffff;--ds-ok:#12795a;--ds-bad:#c0322a;--ds-warn:#9a6708;--ds-info:#2f6fd0;--ds-hero-b:#f1f0fb;--ds-input:#ffffff;--ds-shadow:0 1px 2px rgba(20,22,29,.06);--ds-radius:16px; }
+:is(html[data-tc6-shell],html[data-workspace-route]){ --tc-bg:var(--ds-bg);--tc-paper:var(--ds-paper);--tc-layer:var(--ds-layer);--tc-text:var(--ds-text);--tc-muted:var(--ds-muted);--tc-line:var(--ds-line);--ds-bg:#f0f0f3;--ds-paper:#fdfdfe;--ds-layer:#f4f4f7;--ds-soft2:#ececf2;--ds-line:#e7e7ec;--ds-line2:#efeff3;--ds-text:#22232b;--ds-muted:#666b7a;--ds-brand:#5349df;--ds-on-brand:#ffffff;--ds-ok:#12795a;--ds-bad:#c0322a;--ds-warn:#9a6708;--ds-info:#2f6fd0;--ds-hero-b:#f1f0fb;--ds-input:#ffffff;--ds-shadow:0 1px 2px rgba(20,22,29,.06);--ds-radius:16px; }
 :is(html[data-tc6-shell],html[data-workspace-route])[data-theme=dark]{ --tc-bg:var(--ds-bg);--tc-paper:var(--ds-paper);--tc-layer:var(--ds-layer);--tc-text:var(--ds-text);--tc-muted:var(--ds-muted);--tc-line:var(--ds-line);--ds-bg:#14161d;--ds-paper:#1b1e28;--ds-layer:#20242f;--ds-soft2:#262b36;--ds-line:#2b3040;--ds-line2:#262b36;--ds-text:#eceef5;--ds-muted:#9aa1b2;--ds-brand:#c3baff;--ds-on-brand:#14161d;--ds-ok:#5fd6a8;--ds-bad:#ff9b93;--ds-warn:#e0b45f;--ds-info:#7cb8ff;--ds-hero-b:#1e2130;--ds-input:#20242f;--ds-shadow:0 4px 16px rgba(0,0,0,.40);--ds-radius:16px; }
 @media (prefers-color-scheme:dark){
 :is(html[data-tc6-shell],html[data-workspace-route]):not([data-theme=light]){ --tc-bg:var(--ds-bg);--tc-paper:var(--ds-paper);--tc-layer:var(--ds-layer);--tc-text:var(--ds-text);--tc-muted:var(--ds-muted);--tc-line:var(--ds-line);--ds-bg:#14161d;--ds-paper:#1b1e28;--ds-layer:#20242f;--ds-soft2:#262b36;--ds-line:#2b3040;--ds-line2:#262b36;--ds-text:#eceef5;--ds-muted:#9aa1b2;--ds-brand:#c3baff;--ds-on-brand:#14161d;--ds-ok:#5fd6a8;--ds-bad:#ff9b93;--ds-warn:#e0b45f;--ds-info:#7cb8ff;--ds-hero-b:#1e2130;--ds-input:#20242f;--ds-shadow:0 4px 16px rgba(0,0,0,.40);--ds-radius:16px; }
 }
 @media (prefers-color-scheme:light){
-:is(html[data-tc6-shell],html[data-workspace-route])[data-theme=light]{ --ds-bg:#f7f7fa;--ds-paper:#ffffff;--ds-layer:#f4f4f7;--ds-soft2:#ececf2;--ds-line:#e7e7ec;--ds-line2:#efeff3;--ds-text:#22232b;--ds-muted:#666b7a;--ds-brand:#5349df;--ds-on-brand:#ffffff;--ds-ok:#12795a;--ds-bad:#c0322a;--ds-warn:#9a6708;--ds-info:#2f6fd0;--ds-hero-b:#f1f0fb;--ds-input:#ffffff;--ds-shadow:0 1px 2px rgba(20,22,29,.06);--ds-radius:16px; }
+:is(html[data-tc6-shell],html[data-workspace-route])[data-theme=light]{ --ds-bg:#f0f0f3;--ds-paper:#fdfdfe;--ds-layer:#f4f4f7;--ds-soft2:#ececf2;--ds-line:#e7e7ec;--ds-line2:#efeff3;--ds-text:#22232b;--ds-muted:#666b7a;--ds-brand:#5349df;--ds-on-brand:#ffffff;--ds-ok:#12795a;--ds-bad:#c0322a;--ds-warn:#9a6708;--ds-info:#2f6fd0;--ds-hero-b:#f1f0fb;--ds-input:#ffffff;--ds-shadow:0 1px 2px rgba(20,22,29,.06);--ds-radius:16px; }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

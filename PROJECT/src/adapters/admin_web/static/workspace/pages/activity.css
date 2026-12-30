@@ -440,7 +440,7 @@ html:not([data-theme="light"]) body[data-tc6-page="activity"]{ --tc-bg:var(--ds-
 }
 
 /* 1c. 頁面底色與 ambient 光暈 */
-html[data-workspace-route="activity"],html[data-workspace-route="activity"] body,html[data-workspace-route="activity"] [data-tc6-page="activity"],[data-tc6-page="activity"]{ background-color:#f7f7fa; }
+html[data-workspace-route="activity"],html[data-workspace-route="activity"] body,html[data-workspace-route="activity"] [data-tc6-page="activity"],[data-tc6-page="activity"]{ background-color:transparent; }
 html[data-workspace-route="activity"][data-theme="dark"],html[data-workspace-route="activity"][data-theme="dark"] body,html[data-theme="dark"] [data-tc6-page="activity"]{ background-color:#14161d; }
 @media (prefers-color-scheme:dark){
 html:not([data-theme="light"]) [data-tc6-page="activity"]{ background-color:#14161d; }

@@ -60,7 +60,7 @@ html.tron-auth-ok [data-tc6-page="timetable"],html.dash-auth-ok [data-tc6-page="
 [data-tc6-page="timetable"] .brand-sub{font-size:13px;color:var(--muted);margin-top:3px}
 [data-tc6-page="timetable"] .top-actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 [data-tc6-page="timetable"] .page{max-width:1240px;margin:0 auto;padding:22px 18px 80px}
-[data-tc6-page="timetable"] .panel{border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--shadow);padding:18px;min-height:70vh}
+[data-tc6-page="timetable"] .panel{border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:var(--shadow);padding:18px}
 [data-tc6-page="timetable"] .head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 [data-tc6-page="timetable"] .title h1{margin:0;font-size:30px;font-weight:950;letter-spacing:-.04em}
 [data-tc6-page="timetable"] .actions,[data-tc6-page="timetable"] .template-bar,[data-tc6-page="timetable"] .edit-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -698,7 +698,8 @@ html[data-theme="dark"] [data-tc6-page="timetable"] header,html.dark-mode [data-
      （該注入在部分環境可能因 CSP nonce 等因素失效），確保底部導覽列不擋內容。 */
 @media(max-width:820px){[data-tc6-page="timetable"] .timetable-main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}}
 [data-tc6-page="timetable"] #weekBanner,[data-tc6-page="timetable"] #weekDays,[data-tc6-page="timetable"] #weekAgenda,[data-tc6-page="timetable"] #weekMore,[data-tc6-page="timetable"] #fileTools{display:none!important}
-@media(max-width:820px){[data-tc6-page="timetable"],[data-tc6-page="timetable"] .timetable-main.page,[data-tc6-page="timetable"] #panel{--ink:var(--ds-text);--sub:var(--ds-muted);--paper:var(--ds-paper);--wash:var(--ds-layer);--accent:var(--ds-brand);--edge:var(--ds-line);background-color:var(--bg)!important;color:var(--ink)!important}
+@media(max-width:820px){[data-tc6-page="timetable"],[data-tc6-page="timetable"] .timetable-main.page{--ink:var(--ds-text);--sub:var(--ds-muted);--paper:var(--ds-paper);--wash:var(--ds-layer);--accent:var(--ds-brand);--edge:var(--ds-line);background-color:transparent;color:var(--ink)!important}
+[data-tc6-page="timetable"] #panel{--ink:var(--ds-text);--sub:var(--ds-muted);--paper:var(--ds-paper);--wash:var(--ds-layer);--accent:var(--ds-brand);--edge:var(--ds-line);background-color:var(--ds-paper)!important;color:var(--ink)!important}
 /* PHASE 4.6.1：深色手機色票刪除（--ds-* 已處理） */
 [data-tc6-page="timetable"] .timetable-main.page{padding:14px 18px calc(130px + env(safe-area-inset-bottom))!important}
 [data-tc6-page="timetable"] #panel,[data-tc6-page="timetable"] #panel .head,[data-tc6-page="timetable"] #panel .title,[data-tc6-page="timetable"] #viewer{padding:0!important;margin:0!important;background-color:var(--ds-paper)!important;border:0!important;box-shadow:none!important;overflow:visible!important;width:100%!important}

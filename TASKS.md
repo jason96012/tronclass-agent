@@ -53,3 +53,15 @@
 - [x] 新程式碼安全性/生命週期/事件清理/競態：sessionStorage+URL try/catch、同源 replace、無新 listener、stash 一次性消費、grid 搬移一次性（保留 Codex 防 MutationObserver 迴圈）、bounce 先於 chrome 插入（無閃爍）
 - [x] 迴歸：probe run 11 HARD=0/nav=0、probe-interact 28/28、console-sweep 62 組合僅預期 ERR_ABORTED
 - [ ] **保留未驗證（待本機驗收）**：真實 Rust Release binary + 真實登入流程（登入後返回 next、Passkey/密碼變更/登出全流程）、獨立測試 DB 的資料態（有資料/空資料/大量資料/API 錯誤/權限拒絕）、iOS Safari（bounce 的 location.replace + sessionStorage、:has() 支援 iOS 15.4+ 需實機確認）
+
+## 6. 2026-12-30 Phase 6.3 追加視覺修復（DS-BASE_V1）
+- [x] whitescan.js（20 shell 路由 × 手機 390×844 × light/dark）：定位手機大面積純白根因
+  - 首因：11 頁根規則繪不透明 `#f7f7fa`（activity/blacklist/detection-schedule/devices/logs/notifications/rest-days/settings/shares/suspensions/update-times），蓋掉 html 畫布與 `.tc6-ambient` 光暈
+  - 次因：radar/bulletins 根繪 `var(--ds-bg)`、homework/devices/rest-days/update-times `min-height:100%`+`var(--xx-bg)!important`、timetable 手機版 `#panel` 同繪、shares 根 `min-height:100vh`、health `.shell` `min-height:100dvh`
+- [x] 修復：上述根/outlet 繪底全改透明（畫布由 theme.css `html,body{background:var(--bg)!important}` 統一）；卡片維持白面
+- [x] token 統一：`--ds-bg` #f7f7fa→#f0f0f3（=殼層畫布/Golden Reference）、`--ds-paper` #ffffff→#fdfdfe（=--tc6-paper）；settings/devices/rest-days/update-times/detection-schedule 字面淺色 token 改指向 DS 變數
+- [x] 高度收斂：shares min-height:100vh、health .shell min-height:100dvh、timetable .panel min-height:70vh 移除（內容自適應）
+- [x] 驗收：whitescan 重掃 → 殘餘 offender 僅白卡片（--ds-paper，保留項）+ radar-input（= harness 404 頁 artifact，非產品）；ambientCoveredBy 全 null（光暈全站可見）
+- [x] 截圖目視 63 張（20 路由 × 手機深淺 + 桌機 + overview Golden Reference 深淺）：health 卡貼合、radar/timetable/homework/bulletins 光暈透出、深色無回歸
+- [x] 迴歸：audit-takeover.js 150/150、probe-interact 28/28、0 pageerror
+- [ ] 真實後端資料流：仍未驗證（沙箱無 Rust 工具鏈 + egress 擋，先前已如實回報）

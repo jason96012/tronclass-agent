@@ -3,7 +3,7 @@
    獨立開啟時標在頁面容器，兩種模式共用同一份 CSS（P1-03）。 */
 /* THEME_AWARE_V2: 用 dashboard 主題變數（--card/--text/--line/...），支援深淺色。 */
 [data-tc6-page="shares"] *{box-sizing:border-box}
-[data-tc6-page="shares"],[data-tc6-page="shares"]{ margin:0; min-height:100vh; background:var(--bg,#f4f5f7); color:var(--text,#111);
+[data-tc6-page="shares"],[data-tc6-page="shares"]{ margin:0; background:transparent; color:var(--text,#111);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC",sans-serif; }
 /* 與雲端硬碟相同的藍色光暈漸層背景 */
 [data-tc6-page="shares"]{isolation:isolate}
@@ -104,7 +104,7 @@ html:not([data-theme="light"]) body [data-tc6-page="shares"]{ --tc-bg:var(--ds-b
 }
 
 /* 1c. 頁面底色與 ambient 光暈 */
-html[data-workspace-route="shares"],html[data-workspace-route="shares"] body,html[data-workspace-route="shares"] body [data-tc6-page="shares"],html[data-workspace-route="shares"] [data-tc6-page="shares"],[data-tc6-page="shares"]{ background-color:#f7f7fa; }
+html[data-workspace-route="shares"],html[data-workspace-route="shares"] body,html[data-workspace-route="shares"] body [data-tc6-page="shares"],html[data-workspace-route="shares"] [data-tc6-page="shares"],[data-tc6-page="shares"]{ background-color:transparent; }
 html[data-workspace-route="shares"][data-theme="dark"],html[data-workspace-route="shares"][data-theme="dark"] body,html[data-workspace-route="shares"][data-theme="dark"] body [data-tc6-page="shares"],html[data-theme="dark"] [data-tc6-page="shares"]{ background-color:#14161d; }
 @media (prefers-color-scheme:dark){
 html:not([data-theme="light"]) [data-tc6-page="shares"]{ background-color:#14161d; }

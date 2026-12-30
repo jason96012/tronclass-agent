@@ -3,7 +3,7 @@
    獨立開啟時標在頁面容器，兩種模式共用同一份 CSS（P1-03）。 */
 [data-tc6-page="update-times"]{
   color-scheme:light;
-  --ut-bg:#f5f7fb;--ut-card:#ffffff;--ut-soft:#f1f5f9;--ut-text:#172033;--ut-muted:#64748b;--ut-line:#d8e0eb;--ut-line-soft:#e8edf4;
+  --ut-bg:var(--ds-bg);--ut-card:var(--ds-paper);--ut-soft:#f1f5f9;--ut-text:#172033;--ut-muted:#64748b;--ut-line:#d8e0eb;--ut-line-soft:#e8edf4;
   --ut-shadow:0 10px 30px rgba(15,23,42,.07);--ut-hero-a:#eff6ff;--ut-hero-b:#e8f0ff;
   --ut-ok:#16a34a;--ut-ok-bg:rgba(22,163,74,.12);--ut-warn:#b45309;--ut-warn-bg:rgba(245,158,11,.16);--ut-bad:#dc2626;--ut-bad-bg:rgba(220,38,38,.12);--ut-idle:#64748b;--ut-idle-bg:rgba(100,116,139,.14);
 }
@@ -11,7 +11,7 @@
 html[data-theme="light"] [data-tc6-page="update-times"]{color-scheme:light;--ut-bg:#f5f7fb;--ut-card:#fff;--ut-soft:#f1f5f9;--ut-text:#172033;--ut-muted:#64748b;--ut-line:#d8e0eb;--ut-line-soft:#e8edf4;--ut-shadow:0 10px 30px rgba(15,23,42,.07);--ut-hero-a:#eff6ff;--ut-hero-b:#e8f0ff;--ut-ok:#16a34a;--ut-warn:#b45309;--ut-bad:#dc2626;--ut-idle:#64748b}
 html[data-theme="dark"] [data-tc6-page="update-times"]{color-scheme:dark;--ut-bg:#0f141d;--ut-card:#161d29;--ut-soft:#111827;--ut-text:#eef2ff;--ut-muted:#9aa4b5;--ut-line:#303948;--ut-line-soft:#252e3c;--ut-shadow:0 14px 36px rgba(0,0,0,.24);--ut-hero-a:#111d2d;--ut-hero-b:#13294b;--ut-ok:#4ade80;--ut-warn:#fbbf24;--ut-bad:#f87171;--ut-idle:#9aa4b5}
 [data-tc6-page="update-times"] *{box-sizing:border-box}
-[data-tc6-page="update-times"],[data-tc6-page="update-times"]{margin:0;min-height:100%;background:var(--ut-bg)!important;color:var(--ut-text)!important}
+[data-tc6-page="update-times"],[data-tc6-page="update-times"],[data-tc6-page="update-times"]{margin:0;background:transparent!important;color:var(--ut-text)!important}
 [data-tc6-page="update-times"]{font-family:Inter,"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 [data-tc6-page="update-times"].shell{width:min(1180px,calc(100% - 64px));margin:auto;padding:32px 0 52px}
 [data-tc6-page="update-times"] .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
@@ -101,7 +101,7 @@ html:not([data-theme="light"]) body [data-tc6-page="update-times"]{ --tc-bg:var(
 }
 
 /* 1c. 頁面底色與 ambient 光暈 */
-html[data-workspace-route="update-times"],html[data-workspace-route="update-times"] body,html[data-workspace-route="update-times"] body [data-tc6-page="update-times"],html[data-workspace-route="update-times"] [data-tc6-page="update-times"],[data-tc6-page="update-times"]{ background-color:#f7f7fa; }
+html[data-workspace-route="update-times"],html[data-workspace-route="update-times"] body,html[data-workspace-route="update-times"] body [data-tc6-page="update-times"],html[data-workspace-route="update-times"] [data-tc6-page="update-times"],[data-tc6-page="update-times"]{ background-color:transparent; }
 html[data-workspace-route="update-times"][data-theme="dark"],html[data-workspace-route="update-times"][data-theme="dark"] body,html[data-workspace-route="update-times"][data-theme="dark"] body [data-tc6-page="update-times"],html[data-theme="dark"] [data-tc6-page="update-times"]{ background-color:#14161d; }
 @media (prefers-color-scheme:dark){
 html:not([data-theme="light"]) [data-tc6-page="update-times"]{ background-color:#14161d; }

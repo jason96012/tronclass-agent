@@ -145,7 +145,7 @@ html:not([data-theme="light"]) body[data-tc6-page="notifications"]{ --tc-bg:var(
 }
 
 /* 1c. 頁面底色與 ambient 光暈 */
-html[data-workspace-route="notifications"],html[data-workspace-route="notifications"] body,html[data-workspace-route="notifications"] [data-tc6-page="notifications"],[data-tc6-page="notifications"]{ background-color:#f7f7fa; }
+html[data-workspace-route="notifications"],html[data-workspace-route="notifications"] body,html[data-workspace-route="notifications"] [data-tc6-page="notifications"],[data-tc6-page="notifications"]{ background-color:transparent; }
 html[data-workspace-route="notifications"][data-theme="dark"],html[data-workspace-route="notifications"][data-theme="dark"] body,html[data-theme="dark"] [data-tc6-page="notifications"]{ background-color:#14161d; }
 @media (prefers-color-scheme:dark){
 html:not([data-theme="light"]) [data-tc6-page="notifications"]{ background-color:#14161d; }

@@ -2,7 +2,7 @@
    所有規則都掛在 [data-tc6-page="radar"] 之下：掛載時由 shell 標在 outlet，
    獨立開啟時標在頁面容器，兩種模式共用同一份 CSS（P1-03）。 */
 /* PHASE 4.6.1：外殼通用變數（theme.css 讀 --bg 決定 body 底色；在 auth class 尚未掛上的第一幀也要有顏色） */
-[data-tc6-page="radar"]{--bg:var(--ds-bg);--card:var(--ds-paper);--soft:var(--ds-layer);--line:var(--ds-line);--text:var(--ds-text);--muted:var(--ds-muted);background-color:var(--ds-bg);color:var(--ds-text)}
+[data-tc6-page="radar"]{--bg:var(--ds-bg);--card:var(--ds-paper);--soft:var(--ds-layer);--line:var(--ds-line);--text:var(--ds-text);--muted:var(--ds-muted);background-color:transparent;color:var(--ds-text)}
 [data-tc6-page="radar"]{
   color-scheme:light dark;
   --rd-bg:var(--ds-bg);--rd-card:var(--ds-paper);--rd-soft:var(--ds-layer);--rd-soft-2:var(--ds-soft2);
