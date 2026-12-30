@@ -65,3 +65,4 @@
 - [x] 截圖目視 63 張（20 路由 × 手機深淺 + 桌機 + overview Golden Reference 深淺）：health 卡貼合、radar/timetable/homework/bulletins 光暈透出、深色無回歸
 - [x] 迴歸：audit-takeover.js 150/150、probe-interact 28/28、0 pageerror
 - [ ] 真實後端資料流：仍未驗證（沙箱無 Rust 工具鏈 + egress 擋，先前已如實回報）
+- [x] 收尾修正：`src/SHA256SUMS.txt` 為 13046fb 時代的過期 manifest（跟著 zip 出貨，導致逐檔驗證 30 個「不符」誤判為未更新）→ 已刷新為 @HEAD 全量 434 entries，zip/orphan 分支同步重建
