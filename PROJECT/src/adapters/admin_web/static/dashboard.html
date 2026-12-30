@@ -1419,19 +1419,21 @@ body.logged-in .item { border-radius: 10px; box-shadow: none; }
   }
 
   /* --- Toast 通知 ---
-     TOAST_INK_V1（phase 6.4）：背景一律是深色玻璃，但文字色先前沿用各頁自己的
-     --text／.bad／.error 變數——淺色模式下變成深字配深底（files 1.04、ai 2.89，
-     儀表板自己的 toast 也一樣）。玻璃底既然固定深色，文字／語意色一併固定為
-     深底可讀的淺色（對比 ≈10 / 6.1 / 6.6）。 */
-  .toast {
+     TOAST_INK_V1（phase 6.4）：原本 `.toast` 玻璃規則是全域的——shell 掛載頁
+     （files／ai）的 toast 也被套上深色玻璃，但它們的文字色沿用各自頁面的
+     --text／--error 變數，淺色模式下變成深字配深底（files 1.04、ai 2.89）。
+     收斂：玻璃底與深底可讀的淺色 ink（≈10 / 6.1 / 6.6）只套在儀表板自己的
+     #toast（health 等 factory 在殼內 q('toast') 也命中它）；掛載頁恢復各自的
+     toast 樣式（files --f-card／ai bg-elevated，皆有可讀 ink）。 */
+  #toast {
     backdrop-filter: blur(14px) !important;
     -webkit-backdrop-filter: blur(14px) !important;
     background: rgba(23, 32, 51, 0.88) !important;
     color: #f2f2f6 !important;
     border-color: rgba(148, 163, 184, 0.28) !important;
   }
-  .toast:is(.bad, .error) { color: #ffb3ab !important; }
-  .toast.ok { color: #8fe0b6 !important; }
+  #toast.bad { color: #ffb3ab !important; }
+  #toast.ok { color: #8fe0b6 !important; }
 
   /* --- 維護頁卡片 --- */
   .maint-final-card,

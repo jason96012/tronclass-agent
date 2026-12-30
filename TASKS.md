@@ -44,3 +44,12 @@
 - [x] 深連結 query 穿越 bounce 保留（BOUNCE_QUERY_V1）：?token=/主題/檢視參數實測保留、data-admin=0 正確
 - [x] viewer 權限 UI bounce 後迴歸：8/8 PASS
 - [x] 55 路由 title 稽核重跑：與接管前一致（39 條皆為已分類的非缺陷差異）
+
+## 6. 收尾稽核（Commit 08962ee 之後）
+- [x] STANDALONE_SHELL_BOUNCE_V1 稽核：無重導向循環（back/forward/settle/reload 實測）、歷史無污染（back→宿主、forward→原頁、無重複 entry）、深連結 query 保留、entry/登入文件不 bounce、viewer 目錄過濾不 bounce（audit-takeover B 段）
+- [x] 新增 !important 逐條稽核：OUTLET_HIDE_ID_V1（限 main[data-tc6-outlet-host]+列舉宿主視圖）、CHROME_LINK_OWNER_V1（限 .tc6-breadcrumb a/.tc6-back）、TOAST_INK_V1→收斂至 #toast、BACK_DUPLICATE_DESKTOP（無 !important）；實測頁面連結未被 chrome 色污染（D 段）
+- [x] 手機更多面板 **16 條連結入口**逐一驗證：全數位於 #mobileMoreFinalV2 的 `.more-grid[data-shared-menu]` 內（修復 MORE_GRID_HOST_V1：注入的 shares/logs/health/radar-input 原本 append 在面板根、版位錯誤）、點擊 shares/radar-input 實際掛載、viewer 過濾 9 條管理入口
+- [x] 55 路由「實際可見內容+導航狀態」稽核：150 檢查全過（shell 掛載/宿主/獨立內容 >20 可見字元、無 outlet error、aria-current、手機底部導覽、登入形狀）
+- [x] 新程式碼安全性/生命週期/事件清理/競態：sessionStorage+URL try/catch、同源 replace、無新 listener、stash 一次性消費、grid 搬移一次性（保留 Codex 防 MutationObserver 迴圈）、bounce 先於 chrome 插入（無閃爍）
+- [x] 迴歸：probe run 11 HARD=0/nav=0、probe-interact 28/28、console-sweep 62 組合僅預期 ERR_ABORTED
+- [ ] **保留未驗證（待本機驗收）**：真實 Rust Release binary + 真實登入流程（登入後返回 next、Passkey/密碼變更/登出全流程）、獨立測試 DB 的資料態（有資料/空資料/大量資料/API 錯誤/權限拒絕）、iOS Safari（bounce 的 location.replace + sessionStorage、:has() 支援 iOS 15.4+ 需實機確認）

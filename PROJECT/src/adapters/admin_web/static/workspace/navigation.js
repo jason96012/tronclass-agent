@@ -1464,9 +1464,15 @@
     // 注意：面板是 position:fixed，offsetParent 會是 null，不能用它判斷可見性。
     const shown = el => !!el && el.getClientRects().length > 0
       && getComputedStyle(el).display !== 'none';
+    // MORE_GRID_HOST_V1（phase 6.4 稽核）：SHARED_MOBILE_NAV_V2 之後，面板內已有
+    // `.more-grid[data-shared-menu]`；補注入的 4 個入口（shares/logs/health/
+    // radar-input）必須進 grid 與其他入口同版位（舊版直接 append 在面板根，
+    // 版位／樣式都與 grid 內不同）。搬移只在 parentElement !== host 時發生一次，
+    // 之後 inject() 變 no-op，不會觸發 MutationObserver 迴圈。
+    const grid = panel ? panel.querySelector('.more-grid[data-shared-menu]') : null;
     const cell = document.querySelector('#mobileSheet .sheet-grid');
-    const host = open ? panel : (shown(cell) ? cell : null);
-    if (!shown(host)) return;
+    const host = (open && grid) || (shown(cell) ? cell : null);
+    if (!host || !shown(host)) return;
     for (const [id, href, text] of ENTRIES) {
       let a = document.getElementById(id);
       if (!a) {
